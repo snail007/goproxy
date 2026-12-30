@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>首次使用必看,谢谢!!！ | GOPROXY 使用手册</title>
+  <meta name="description" content="快速开始 - 首次使用必看,谢谢!!！">
+  <link rel="icon" href="/goproxy/doc/images/logo2.png">
+  
+  <link rel="alternate" hreflang="zh-CN" href="/goproxy/guide/first-start/">
+  <link rel="alternate" hreflang="en" href="/goproxy/en/guide/first-start/">
+  <link rel="alternate" hreflang="x-default" href="/goproxy/guide/first-start/">
+  
+  
+  <script>
+    (function () {
+      var saved = localStorage.getItem('goproxy-docs-theme');
+      var valid = ['light', 'dark', 'ocean', 'sepia'];
+      if (saved && valid.indexOf(saved) !== -1) {
+        document.documentElement.setAttribute('data-theme', saved);
+      } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="/goproxy/assets/style.css">
+</head>
+<body data-base-url="/goproxy/" data-search-index="/goproxy/search-index.json" data-lang="zh">
+  <div class="read-progress" id="readProgress"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        
+        <button type="button" class="icon-btn mobile-only" id="mobileMenuBtn" aria-label="Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        
+        <a class="brand" href="/goproxy/">
+          <img src="/goproxy/doc/images/logo2.png" alt="GOPROXY" class="brand-logo">
+          <span class="brand-name">GOPROXY</span>
+          <span class="brand-badge">手册</span>
+        </a>
+        <nav class="top-nav" aria-label="Main Navigation">
+          
+            
+            <a href="/goproxy/guide/install/" class="active">快速开始</a>
+            
+          
+            
+            <a href="/goproxy/services/http/" class="">核心服务</a>
+            
+          
+            
+            <a href="/goproxy/features/kcp/" class="">通用能力</a>
+            
+          
+            
+            <a href="/goproxy/scenarios/dial-vps/" class="">典型用法</a>
+            
+          
+          <a href="https://www.goproxy.win/" target="_blank" rel="noopener">官网 ↗</a>
+          
+        </nav>
+      </div>
+
+      <div class="topbar-right">
+        <button type="button" class="search-trigger" id="openSearchBtn" aria-label="搜索手册 / 参数...">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="search-trigger-text">搜索手册 / 参数...</span>
+          <kbd class="search-kbd">⌘K</kbd>
+        </button>
+
+        
+        <a class="lang-switch-btn" href="/goproxy/en/guide/first-start/" data-switch-lang="en" title="Switch Language">EN</a>
+        
+
+        <div class="theme-switcher" id="themeSwitcher">
+          <button type="button" class="theme-btn" id="themeMenuBtn" aria-label="Theme" aria-haspopup="true" aria-expanded="false">
+            <span class="theme-dot" id="currentThemeDot"></span>
+            <span class="theme-label" id="currentThemeLabel">晴空</span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="theme-popover" id="themePopover" role="menu">
+            <button type="button" class="theme-opt" data-set-theme="light" role="menuitem">
+              <span class="swatch swatch-light"></span>
+              <span><strong>晴空 / Light</strong><small>Clean White</small></span>
+            </button>
+            <button type="button" class="theme-opt" data-set-theme="dark" role="menuitem">
+              <span class="swatch swatch-dark"></span>
+              <span><strong>暗夜 / Dark</strong><small>Deep Slate</small></span>
+            </button>
+            <button type="button" class="theme-opt" data-set-theme="ocean" role="menuitem">
+              <span class="swatch swatch-ocean"></span>
+              <span><strong>深海 / Ocean</strong><small>Nord Cyan</small></span>
+            </button>
+            <button type="button" class="theme-opt" data-set-theme="sepia" role="menuitem">
+              <span class="swatch swatch-sepia"></span>
+              <span><strong>暖纸 / Sepia</strong><small>Warm Paper</small></span>
+            </button>
+          </div>
+        </div>
+
+        <a class="icon-btn" href="https://github.com/snail007/goproxy" target="_blank" rel="noopener" aria-label="GitHub">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.18-.02-2.14-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.69 1.24 3.35.95.1-.74.4-1.24.73-1.53-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.66.79.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  
+<div class="doc-shell">
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <aside class="sidebar" id="sidebar" aria-label="Sidebar">
+    <div class="sidebar-scroll">
+      
+      <div class="side-group">
+        <div class="side-group-title">快速开始</div>
+        <ul class="side-list">
+          
+          <li>
+            <a class="side-link " href="/goproxy/guide/install/">
+              如何安装
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/guide/editions/">
+              免费版、商业版说明与 FAQ
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/guide/faq/">
+              常见问题解答（FAQ）
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link active" href="/goproxy/guide/first-start/">
+              首次使用必看
+            </a>
+          </li>
+          
+        </ul>
+      </div>
+      
+      <div class="side-group">
+        <div class="side-group-title">核心服务</div>
+        <ul class="side-list">
+          
+          <li>
+            <a class="side-link " href="/goproxy/services/http/">
+              1. HTTP 代理
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/services/tcp/">
+              2. TCP 代理
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/services/udp/">
+              3. UDP 代理
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/services/nat/">
+              4. 内网穿透
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/services/socks5/">
+              5. SOCKS5 代理
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/services/sps/">
+              6. SPS 协议转换
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/services/dns/">
+              8. 安全 DNS
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/services/cluster/">
+              11. 集群管理
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/services/reverse-proxy/">
+              12. HTTP/HTTPS 网站反向代理
+            </a>
+          </li>
+          
+        </ul>
+      </div>
+      
+      <div class="side-group">
+        <div class="side-group-title">通用能力</div>
+        <ul class="side-list">
+          
+          <li>
+            <a class="side-link " href="/goproxy/features/kcp/">
+              7. KCP 配置
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/features/api-auth/">
+              9. API 认证、限速与限流
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/features/local-auth/">
+              10. 本地认证、限速与控并发
+            </a>
+          </li>
+          
+        </ul>
+      </div>
+      
+      <div class="side-group">
+        <div class="side-group-title">典型用法</div>
+        <ul class="side-list">
+          
+          <li>
+            <a class="side-link " href="/goproxy/scenarios/dial-vps/">
+              13. 拨号 VPS
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/scenarios/multi-ip-vps/">
+              14. 多 IP 的 VPS
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/scenarios/dial-vps-cluster/">
+              15. 拨号的 VPS 集群
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/scenarios/luminati/">
+              16. 对接 Luminati
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/scenarios/auth-to-noauth/">
+              17. 认证转为无认证
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/scenarios/mirror-site/">
+              18. 镜像网站
+            </a>
+          </li>
+          
+        </ul>
+      </div>
+      
+    </div>
+  </aside>
+
+  <main class="doc-main">
+    <div class="doc-container">
+      <div class="doc-meta-bar">
+        <div class="breadcrumb">
+          <a href="/goproxy/">首页</a>
+          <span>/</span>
+          <span>快速开始</span>
+          <span>/</span>
+          <span class="current">首次使用必看</span>
+        </div>
+        <div class="meta-pills">
+          <span class="meta-pill">约 4117 字</span>
+          <span class="meta-pill">预计阅读 9 分钟</span>
+          
+        </div>
+      </div>
+
+      
+      <div class="flag-bar">
+        <span class="flag-bar-label">本页参数：</span>
+        <div class="flag-chips">
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="-t">-t</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="-p">-p</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="--forever">--forever</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="--log">--log</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="--warn">--warn</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="-C">-C</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="-s">-s</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="-c">-c</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="-n">-n</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="--help">--help</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="--daemon">--daemon</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="-g">-g</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="--lb-method">--lb-method</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="--lb-retrytime">--lb-retrytime</button>
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+        </div>
+      </div>
+      
+
+      <article class="prose" id="docContent">
+        <h1 id="heading">首次使用必看,谢谢!!！</h1>
+<h3 id="1-环境">1. 环境</h3>
+<p>该手册教程，默认系统是linux，程序是proxy；所有操作需要root权限；</p>
+<p>如果你的是windows，请使用windows版本的proxy.exe即可。</p>
+<h3 id="2-使用配置文件">2. 使用配置文件</h3>
+<p>接下来的教程都是通过命令行参数介绍使用方法，也可以通过读取配置文件获取参数。</p>
+<p>具体格式是通过@符号指定配置文件，例如:proxy @configfile.txt</p>
+<p>configfile.txt里面的格式是，第一行是子命令名称，第二行开始一行一个参数，</p>
+<p>格式:<code>参数 参数值</code>，没有参数值的直接写参数，比如:--nolog</p>
+<p>比如configfile.txt内容如下:</p>
+<div class="code-card"><div class="code-card-bar"><span class="code-lang">SHELL</span><button type="button" class="code-copy-btn" data-copy-code>复制</button></div><pre><code class="language-shell">http  
+-t tcp  
+-p :33080  
+--forever  
+</code></pre></div>
+<h3 id="3-调试输出">3. 调试输出</h3>
+<p>默认情况下，日志输出的信息不包含文件行数，某些情况下为了排除程序问题，快速定位问题，</p>
+<p>可以使用--debug参数，输出代码行数和毫秒时间。</p>
+<h3 id="4-使用日志文件">4. 使用日志文件</h3>
+<p>默认情况下，日志是直接在控制台显示出来的，如果要保存到文件，可以使用--log参数，</p>
+<p>比如: --log proxy.log，日志就会输出到proxy.log方便排除问题。</p>
+<p>默认会输出info和warn日志，如果只关注warn日志，可以使用<code>--warn</code>参数，只输出warn日志。</p>
+<h3 id="5-生成加密通讯需要的证书文件">5. 生成加密通讯需要的证书文件</h3>
+<p>http(s)代理、tcp代理、udp代理、socks5代理、内网穿透等功能和上级通讯的时候，为了安全我们采用TLS加密通讯，当然可以选择不加密通信通讯，本教程所有和上级通讯都采用加密，需要证书文件。</p>
+<p><em><strong>所有端必须使用相同的proxy.crt和proxy.key</strong></em></p>
+<p>1.通过下面的命令生成自签名的证书和key文件。<br>
+<code>proxy keygen -C proxy</code><br>
+会在当前程序目录下面生成证书文件proxy.crt和key文件proxy.key。</p>
+<p>2.通过下面的命令生，使用自签名证书proxy.crt和key文件proxy.key签发新证书:goproxy.crt和goproxy.key。<br>
+<code>proxy keygen -s -C proxy -c goproxy</code><br>
+会在当前程序目录下面生成证书文件goproxy.crt和key文件goproxy.key。</p>
+<p>3.默认情况下证书的里面的域名是随机的，可以使用<code>-n test.com</code>参数指定。</p>
+<p>4.更多用法:<code>proxy keygen --help</code>。</p>
+<h3 id="6-后台运行">6. 后台运行</h3>
+<p>默认执行proxy之后，如果要保持proxy运行，不能关闭命令行。</p>
+<p>如果想在后台运行proxy，命令行可以关闭，只需要在命令最后加上--daemon参数即可。</p>
+<p>比如:</p>
+<p><code>proxy http -t tcp -p &quot;0.0.0.0:38080&quot; --daemon</code></p>
+<h3 id="7-守护运行">7. 守护运行</h3>
+<p>守护运行参数--forever，比如: <code>proxy http --forever</code> ，</p>
+<p>proxy会fork子进程，然后监控子进程，如果子进程异常退出，5秒后重启子进程。</p>
+<p>该参数配合后台运行参数--daemon和日志参数--log，可以保障proxy一直在后台执行不会因为意外退出，</p>
+<p>而且可以通过日志文件看到proxy的输出日志内容。</p>
+<p>比如: <code>proxy http -p &quot;:9090&quot; --forever --log proxy.log --daemon</code></p>
+<h3 id="8-安全建议">8. 安全建议</h3>
+<p>当VPS在nat设备后面，vps上网卡IP都是内网IP，这个时候可以通过-g参数添加vps的外网ip防止死循环。</p>
+<p>假设你的vps外网ip是23.23.23.23，下面命令通过-g参数设置23.23.23.23</p>
+<p><code>proxy http -g &quot;23.23.23.23&quot;</code></p>
+<h3 id="9-负载均衡和高可用">9. 负载均衡和高可用</h3>
+<p>HTTP(S)\SOCKS5\SPS\TCP代理支持上级负载均衡和高可用，多个上级重复-P参数即可。</p>
+<p>负载均衡策略支持5种，可以通过<code>--lb-method</code>参数指定:</p>
+<p>roundrobin 轮流使用</p>
+<p>leastconn 使用最小连接数的</p>
+<p>leasttime 使用连接时间最小的</p>
+<p>hash 使用根据客户端地址计算出一个固定上级</p>
+<p>weight 根据每个上级的权重和连接数情况，选择出一个上级</p>
+<p>提示:</p>
+<p>1.负载均衡检查时间间隔可以通过<code>--lb-retrytime</code>设置，单位毫秒</p>
+<p>2.负载均衡连接超时时间可以通过<code>--lb-timeout</code>设置，单位毫秒</p>
+<p>3.如果负载均衡策略是权重(weight)，-P格式为:2.2.2.2:3880?w=1，1就是权重，大于0的整数。</p>
+<p>4.如果负载均衡策略是hash，默认是根据客户端地址选择上级，可以通过开关<code>--lb-hashtarget</code>使用访问的目标地址选择上级。</p>
+<p>5.TCP代理没有参数<code>--lb-hashtarget</code>.</p>
+<p>6.默认是负载均衡+高可用模式,如果使用了参数<code>--lb-onlyha</code>就只使用高可用模式,依据负载均衡策略选择一个节点,之后就一直使用这个节点,直到这个节点不再存活,那么会依据负载均衡策略再选择一个节点使用,以此循环.</p>
+<p>7.如果检查节点全部不再存活,那么每次连接都会随机选取一个节点使用.</p>
+<h3 id="10-代理跳板跳转">10. 代理跳板跳转</h3>
+<p>http(s)代理，SPS代理，内网穿透，tcp代理都支持通过中间第三方代理连接上级，</p>
+<p>参数是:--jumper，所有格式如下:</p>
+<div class="code-card"><div class="code-card-bar"><span class="code-lang">TEXT</span><button type="button" class="code-copy-btn" data-copy-code>复制</button></div><pre><code class="language-text">http://username:password@host:port  
+http://host:port  
+https://username:password@host:port  
+https://host:port  
+socks5://username:password@host:port  
+socks5://host:port  
+socks5s://username:password@host:port  
+socks5s://host:port  
+ss://method:password@host:port  
+</code></pre></div>
+<p>http，socks5代表的是普通的http和socks5代理。</p>
+<p>https，socks5s代表的是通过tls保护的http和socks5代理，</p>
+<p>也就是http代理 over TLS ， socks over TLS。</p>
+<h3 id="11-域名黑白名单">11. 域名黑白名单</h3>
+<p>socks/http(s)/sps代理都支持域名黑白名单。</p>
+<p>用--stop参数指定一个域名黑名单列表文件，那么当用户连接文件里面这些域名的时候连接就会被断开。</p>
+<p>用--only参数指定一个域名白名单列表文件，那么当用户连接文件里面这些域名之外的域名的时候连接就会被断开。</p>
+<p>如果同时设置了--stop和--only，那么只有--only会起作用。</p>
+<p>黑白域名名单文件内容格式如下:</p>
+<div class="code-card"><div class="code-card-bar"><span class="code-lang">TEXT</span><button type="button" class="code-copy-btn" data-copy-code>复制</button></div><pre><code class="language-text">**.baidu.com  
+*.taobao.com  
+a.com  
+192.168.1.1  
+192.168.*.*  
+?.qq.com  
+</code></pre></div>
+<p>说明:</p>
+<p>1.一行一个域名，域名写法支持通配符<code>*</code>和<code>?</code>，<code>*</code>代表任意个字符，<code>?</code>代表一个任意字符，</p>
+<p>2.<code>**.baidu.com</code> 匹配无论是多少级所有后缀是<code>.baidu.com</code>的域名。</p>
+<p>3.<code>*.taobao.com</code> 匹配后缀是<code>.taobao.com</code>的三级域名。</p>
+<p>4.还可以直接是IP地址。</p>
+<p>5.<code>#</code>开头的为注释。</p>
+<h3 id="12-端口黑名单">12. 端口黑名单</h3>
+<p>socks/http(s)/sps代理都支持端口黑名单。</p>
+<p>用--stop-port参数指定一个端口黑名单列表文件，那么当用户连接文件里面这些端口的时候连接就会被断开。</p>
+<p>端口黑名单文件内容格式如下:</p>
+<div class="code-card"><div class="code-card-bar"><span class="code-lang">TEXT</span><button type="button" class="code-copy-btn" data-copy-code>复制</button></div><pre><code class="language-text">3306
+22
+</code></pre></div>
+<p>说明:</p>
+<p>1.一行一个端口。<br>
+2.<code>#</code>开头的为注释。</p>
+<h3 id="13-客户端ip黑白名单">13. 客户端IP黑白名单</h3>
+<p>socks/http(s)/sps/tcp/udp/dns/内网穿透bridge/内网穿透tbridge，都支持客户端IP黑白名单。</p>
+<p>用--ip-deny参数指定一个客户端IP黑名单列表文件，那么当用户的IP在这个文件里面的时候连接就会被断开。</p>
+<p>用--ip-allow参数指定一个客户端IP白名单列表文件，那么当用户的IP不在这个文件里面的时候连接就会被断开。</p>
+<p>如果同时设置了--ip-deny和--ip-allow，那么只有--ip-allow会起作用。</p>
+<p>客户端IP黑白名单文件内容格式如下:</p>
+<div class="code-card"><div class="code-card-bar"><span class="code-lang">TEXT</span><button type="button" class="code-copy-btn" data-copy-code>复制</button></div><pre><code class="language-text">192.168.1.1  
+192.168.*.*  
+192.168.1?.*  
+</code></pre></div>
+<p>说明:</p>
+<p>1.一行一个域名，域名写法支持通配符<code>*</code>和<code>?</code>，<code>*</code>代表任意个字符，<code>?</code>代表一个任意字符。</p>
+<p>2.<code>#</code>开头的为注释。</p>
+<h3 id="14-协议加载文件">14. 协议加载文件</h3>
+<p>proxy的各种代理功能里面很多地方都有参数设置一个文件，比如：--blocked 指定一个直接走上级的域名列表文件，参数值是文件的路径，</p>
+<p>如果参数支持协议加载文件，那么文件路径不仅可以是文件路径，还可以是：</p>
+<p>a.“base64://”开头的base64编码的上面说明的文件内容，比如：base64://ajfpoajsdfa=</p>
+<p>b.”str://“开头的英文逗号分割的多个，比如：str://xxx,yyy</p>
+<p>proxy的blocked，direct，stop，only，hosts，resolve.rules，rewriter.rules，ip.allow，ip.deny 文件支持协议加载。</p>
+<h3 id="15-客户端并发连接数">15. 客户端并发连接数</h3>
+<p>socks5\sps\http代理,控制客户端并发连接数参数是:<code>--max-conns-rate</code>,控制每秒客户端的最大连接数,默认20, 0为不限制.</p>
+<h3 id="16-监听多个端口">16. 监听多个端口</h3>
+<p><code>tcp/http/socks/sps</code>支持同时监听多个端口以及范围端口。 一般情况下监听一个端口就可以，不过如果需要同时监听多个两个端口，或者范围端口，那么-p参数是支持的，<br>
+格式是：<code>-p 0.0.0.0:80,0.0.0.0:443,0.0.0.0:8000-9000,:5000-6000</code>，多个绑定用逗号分隔即可。</p>
+
+      </article>
+
+      <nav class="doc-pager" aria-label="Pagination">
+        
+        <a class="pager-card prev" href="/goproxy/guide/faq/">
+          <span class="pager-dir">← 上一页</span>
+          <span class="pager-title">常见问题解答（FAQ）</span>
+        </a>
+        
+
+        
+        <a class="pager-card next" href="/goproxy/services/http/">
+          <span class="pager-dir">下一页 →</span>
+          <span class="pager-title">1. HTTP 代理</span>
+        </a>
+        
+      </nav>
+    </div>
+  </main>
+
+  <aside class="toc-aside" aria-label="TOC">
+    <div class="toc-sticky">
+      <div class="toc-title">本页目录</div>
+      
+      <ul class="toc-list" id="tocList">
+        
+        <li class="toc-item level-3">
+          <a href="#1-%e7%8e%af%e5%a2%83" data-toc-link="1-环境">1. 环境</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#2-%e4%bd%bf%e7%94%a8%e9%85%8d%e7%bd%ae%e6%96%87%e4%bb%b6" data-toc-link="2-使用配置文件">2. 使用配置文件</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#3-%e8%b0%83%e8%af%95%e8%be%93%e5%87%ba" data-toc-link="3-调试输出">3. 调试输出</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#4-%e4%bd%bf%e7%94%a8%e6%97%a5%e5%bf%97%e6%96%87%e4%bb%b6" data-toc-link="4-使用日志文件">4. 使用日志文件</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#5-%e7%94%9f%e6%88%90%e5%8a%a0%e5%af%86%e9%80%9a%e8%ae%af%e9%9c%80%e8%a6%81%e7%9a%84%e8%af%81%e4%b9%a6%e6%96%87%e4%bb%b6" data-toc-link="5-生成加密通讯需要的证书文件">5. 生成加密通讯需要的证书文件</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#6-%e5%90%8e%e5%8f%b0%e8%bf%90%e8%a1%8c" data-toc-link="6-后台运行">6. 后台运行</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#7-%e5%ae%88%e6%8a%a4%e8%bf%90%e8%a1%8c" data-toc-link="7-守护运行">7. 守护运行</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#8-%e5%ae%89%e5%85%a8%e5%bb%ba%e8%ae%ae" data-toc-link="8-安全建议">8. 安全建议</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#9-%e8%b4%9f%e8%bd%bd%e5%9d%87%e8%a1%a1%e5%92%8c%e9%ab%98%e5%8f%af%e7%94%a8" data-toc-link="9-负载均衡和高可用">9. 负载均衡和高可用</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#10-%e4%bb%a3%e7%90%86%e8%b7%b3%e6%9d%bf%e8%b7%b3%e8%bd%ac" data-toc-link="10-代理跳板跳转">10. 代理跳板跳转</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#11-%e5%9f%9f%e5%90%8d%e9%bb%91%e7%99%bd%e5%90%8d%e5%8d%95" data-toc-link="11-域名黑白名单">11. 域名黑白名单</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#12-%e7%ab%af%e5%8f%a3%e9%bb%91%e5%90%8d%e5%8d%95" data-toc-link="12-端口黑名单">12. 端口黑名单</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#13-%e5%ae%a2%e6%88%b7%e7%ab%afip%e9%bb%91%e7%99%bd%e5%90%8d%e5%8d%95" data-toc-link="13-客户端ip黑白名单">13. 客户端IP黑白名单</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#14-%e5%8d%8f%e8%ae%ae%e5%8a%a0%e8%bd%bd%e6%96%87%e4%bb%b6" data-toc-link="14-协议加载文件">14. 协议加载文件</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#15-%e5%ae%a2%e6%88%b7%e7%ab%af%e5%b9%b6%e5%8f%91%e8%bf%9e%e6%8e%a5%e6%95%b0" data-toc-link="15-客户端并发连接数">15. 客户端并发连接数</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#16-%e7%9b%91%e5%90%ac%e5%a4%9a%e4%b8%aa%e7%ab%af%e5%8f%a3" data-toc-link="16-监听多个端口">16. 监听多个端口</a>
+        </li>
+        
+      </ul>
+      
+    </div>
+  </aside>
+</div>
+
+
+  
+  <div class="search-modal" id="searchModal" aria-hidden="true">
+    <div class="search-backdrop" data-close-search></div>
+    <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search">
+      <div class="search-input-bar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" id="searchInput" placeholder="输入关键词或参数名（如 --server-keys、--auth-timeout、bridge、sps）" autocomplete="off" spellcheck="false">
+        <button type="button" class="search-clear" id="searchClearBtn" hidden>清空</button>
+        <button type="button" class="search-esc" data-close-search>ESC</button>
+      </div>
+      <div class="search-results" id="searchResults" data-empty-text="输入关键词或参数开始检索，支持参数名优先匹配。">
+        <div class="search-empty">输入关键词或参数开始检索，支持参数名优先匹配。</div>
+      </div>
+      <div class="search-footer">
+        <span><kbd>↑</kbd><kbd>↓</kbd> Navigate</span>
+        <span><kbd>Enter</kbd> Open</span>
+        <span><kbd>Esc</kbd> Close</span>
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close">✕</button>
+    <img id="lightboxImg" src="" alt="">
+  </div>
+
+  <button type="button" class="back-top" id="backTopBtn" aria-label="Back to top">↑</button>
+
+  <script src="/goproxy/assets/app.js"></script>
+</body>
+</html>

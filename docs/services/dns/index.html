@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>8.安全DNS | GOPROXY 使用手册</title>
+  <meta name="description" content="核心服务 - 8.安全DNS">
+  <link rel="icon" href="/goproxy/doc/images/logo2.png">
+  
+  <link rel="alternate" hreflang="zh-CN" href="/goproxy/services/dns/">
+  <link rel="alternate" hreflang="en" href="/goproxy/en/services/dns/">
+  <link rel="alternate" hreflang="x-default" href="/goproxy/services/dns/">
+  
+  
+  <script>
+    (function () {
+      var saved = localStorage.getItem('goproxy-docs-theme');
+      var valid = ['light', 'dark', 'ocean', 'sepia'];
+      if (saved && valid.indexOf(saved) !== -1) {
+        document.documentElement.setAttribute('data-theme', saved);
+      } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="/goproxy/assets/style.css">
+</head>
+<body data-base-url="/goproxy/" data-search-index="/goproxy/search-index.json" data-lang="zh">
+  <div class="read-progress" id="readProgress"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        
+        <button type="button" class="icon-btn mobile-only" id="mobileMenuBtn" aria-label="Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        
+        <a class="brand" href="/goproxy/">
+          <img src="/goproxy/doc/images/logo2.png" alt="GOPROXY" class="brand-logo">
+          <span class="brand-name">GOPROXY</span>
+          <span class="brand-badge">手册</span>
+        </a>
+        <nav class="top-nav" aria-label="Main Navigation">
+          
+            
+            <a href="/goproxy/guide/install/" class="">快速开始</a>
+            
+          
+            
+            <a href="/goproxy/services/http/" class="active">核心服务</a>
+            
+          
+            
+            <a href="/goproxy/features/kcp/" class="">通用能力</a>
+            
+          
+            
+            <a href="/goproxy/scenarios/dial-vps/" class="">典型用法</a>
+            
+          
+          <a href="https://www.goproxy.win/" target="_blank" rel="noopener">官网 ↗</a>
+          
+        </nav>
+      </div>
+
+      <div class="topbar-right">
+        <button type="button" class="search-trigger" id="openSearchBtn" aria-label="搜索手册 / 参数...">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="search-trigger-text">搜索手册 / 参数...</span>
+          <kbd class="search-kbd">⌘K</kbd>
+        </button>
+
+        
+        <a class="lang-switch-btn" href="/goproxy/en/services/dns/" data-switch-lang="en" title="Switch Language">EN</a>
+        
+
+        <div class="theme-switcher" id="themeSwitcher">
+          <button type="button" class="theme-btn" id="themeMenuBtn" aria-label="Theme" aria-haspopup="true" aria-expanded="false">
+            <span class="theme-dot" id="currentThemeDot"></span>
+            <span class="theme-label" id="currentThemeLabel">晴空</span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="theme-popover" id="themePopover" role="menu">
+            <button type="button" class="theme-opt" data-set-theme="light" role="menuitem">
+              <span class="swatch swatch-light"></span>
+              <span><strong>晴空 / Light</strong><small>Clean White</small></span>
+            </button>
+            <button type="button" class="theme-opt" data-set-theme="dark" role="menuitem">
+              <span class="swatch swatch-dark"></span>
+              <span><strong>暗夜 / Dark</strong><small>Deep Slate</small></span>
+            </button>
+            <button type="button" class="theme-opt" data-set-theme="ocean" role="menuitem">
+              <span class="swatch swatch-ocean"></span>
+              <span><strong>深海 / Ocean</strong><small>Nord Cyan</small></span>
+            </button>
+            <button type="button" class="theme-opt" data-set-theme="sepia" role="menuitem">
+              <span class="swatch swatch-sepia"></span>
+              <span><strong>暖纸 / Sepia</strong><small>Warm Paper</small></span>
+            </button>
+          </div>
+        </div>
+
+        <a class="icon-btn" href="https://github.com/snail007/goproxy" target="_blank" rel="noopener" aria-label="GitHub">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.18-.02-2.14-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.69 1.24 3.35.95.1-.74.4-1.24.73-1.53-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.66.79.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  
+<div class="doc-shell">
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <aside class="sidebar" id="sidebar" aria-label="Sidebar">
+    <div class="sidebar-scroll">
+      
+      <div class="side-group">
+        <div class="side-group-title">快速开始</div>
+        <ul class="side-list">
+          
+          <li>
+            <a class="side-link " href="/goproxy/guide/install/">
+              如何安装
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/guide/editions/">
+              免费版、商业版说明与 FAQ
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/guide/faq/">
+              常见问题解答（FAQ）
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/guide/first-start/">
+              首次使用必看
+            </a>
+          </li>
+          
+        </ul>
+      </div>
+      
+      <div class="side-group">
+        <div class="side-group-title">核心服务</div>
+        <ul class="side-list">
+          
+          <li>
+            <a class="side-link " href="/goproxy/services/http/">
+              1. HTTP 代理
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/services/tcp/">
+              2. TCP 代理
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/services/udp/">
+              3. UDP 代理
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/services/nat/">
+              4. 内网穿透
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/services/socks5/">
+              5. SOCKS5 代理
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/services/sps/">
+              6. SPS 协议转换
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link active" href="/goproxy/services/dns/">
+              8. 安全 DNS
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/services/cluster/">
+              11. 集群管理
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/services/reverse-proxy/">
+              12. HTTP/HTTPS 网站反向代理
+            </a>
+          </li>
+          
+        </ul>
+      </div>
+      
+      <div class="side-group">
+        <div class="side-group-title">通用能力</div>
+        <ul class="side-list">
+          
+          <li>
+            <a class="side-link " href="/goproxy/features/kcp/">
+              7. KCP 配置
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/features/api-auth/">
+              9. API 认证、限速与限流
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/features/local-auth/">
+              10. 本地认证、限速与控并发
+            </a>
+          </li>
+          
+        </ul>
+      </div>
+      
+      <div class="side-group">
+        <div class="side-group-title">典型用法</div>
+        <ul class="side-list">
+          
+          <li>
+            <a class="side-link " href="/goproxy/scenarios/dial-vps/">
+              13. 拨号 VPS
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/scenarios/multi-ip-vps/">
+              14. 多 IP 的 VPS
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/scenarios/dial-vps-cluster/">
+              15. 拨号的 VPS 集群
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/scenarios/luminati/">
+              16. 对接 Luminati
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/scenarios/auth-to-noauth/">
+              17. 认证转为无认证
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/scenarios/mirror-site/">
+              18. 镜像网站
+            </a>
+          </li>
+          
+        </ul>
+      </div>
+      
+    </div>
+  </aside>
+
+  <main class="doc-main">
+    <div class="doc-container">
+      <div class="doc-meta-bar">
+        <div class="breadcrumb">
+          <a href="/goproxy/">首页</a>
+          <span>/</span>
+          <span>核心服务</span>
+          <span>/</span>
+          <span class="current">8. 安全 DNS</span>
+        </div>
+        <div class="meta-pills">
+          <span class="meta-pill">约 2275 字</span>
+          <span class="meta-pill">预计阅读 5 分钟</span>
+          
+        </div>
+      </div>
+
+      
+      <div class="flag-bar">
+        <span class="flag-bar-label">本页参数：</span>
+        <div class="flag-chips">
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="--hosts">--hosts</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="--forward">--forward</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="-q">-q</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="--default">--default</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="-p">-p</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="-S">-S</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="-T">-T</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="-P">-P</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="-t">-t</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="-C">-C</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="-K">-K</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="-z">-z</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="-Z">-Z</button>
+            
+          
+        </div>
+      </div>
+      
+
+      <article class="prose" id="docContent">
+        <h1 id="8dns">8.安全DNS</h1>
+<h3 id="8-1-介绍">8.1 介绍</h3>
+<p>众所周知DNS是UDP端口53提供的服务，但是随着网络的发展一些知名DNS服务器也支持TCP方式dns查询，比如谷歌的8.8.8.8，proxy的DNS防污染服务器原理就是在本地启动一个proxy的DNS代理服务器，它用TCP的方式通过上级代理进行dns查询。如果它和上级代理通讯采用加密的方式，那么就可以进行安全无污染的DNS解析，还支持独立服务，并发解析，支持增强的hosts文件功能支持灵活的并发解析转发。</p>
+<p>dns解析顺序：<br>
+1.使用参数--hosts解析。<br>
+2.要解析的域名在1中没有找到，就使用参数--forward规则解析。<br>
+3.要解析的域名在1和2中都没有找到，就使用默认--default解析，--default默认行为参数值有三种：proxy，direct，system。<br>
+三种参数值解释如下：<br>
+proxy：通过上级去连接-q参数指定的dns服务器去解析域名。<br>
+direct：通过本地网络去连接-q参数指定的dns服务器去解析域名。<br>
+system：通过系统dns去解析域名。</p>
+<p>提示：<br>
+--hosts 参数指定的host文件格式和系统hosts文件一致，而且域名支持通配符，可以参考hosts文件。<br>
+--forward 参数指定的解析转发规则文件，格式可以参考resolve.rules文件，域名支持通配符，支持为每个域名指定多个dns服务器并发解析，谁最快解析成功就用谁的解析结果。<br>
+-q 参数可以指定多个远程dns服务器，执行并发解析谁最快解析成功就用谁的解析结果，默认是：1.1.1.1，8.8.8.8，9.9.9.9，多个用逗号分割，<br>
+比如还可以带端口：1.1.1.1，8.8.8.8#53，9.9.9.9</p>
+<p>如果独立服务，不需要上级：<br>
+可以执行：<br>
+<code>proxy dns --default system -p :5353</code><br>
+or<br>
+<code>proxy dns --default direct -p :5353</code></p>
+<h3 id="8-2-使用示例">8.2 使用示例</h3>
+<h4 id="8-2-1-普通http-s-上级代理">8.2.1 普通HTTP(S)上级代理</h4>
+<p>假设有一个上级代理：2.2.2.2:33080<br>
+本地执行：<br>
+<code>proxy dns -S http -T tcp -P 2.2.2.2:33080 -p :53</code><br>
+那么本地的UDP端口53就提供了DNS解析功能。</p>
+<h4 id="8-2-2-普通socks5上级代理">8.2.2 普通SOCKS5上级代理</h4>
+<p>假设有一个上级代理：2.2.2.2:33080<br>
+本地执行：<br>
+<code>proxy dns -S socks -T tcp -P 2.2.2.2:33080 -p :53</code><br>
+那么本地的UDP端口53就提供了DNS解析功能。</p>
+<h4 id="8-2-3-tls加密的http-s-上级代理">8.2.3 TLS加密的HTTP(S)上级代理</h4>
+<p>假设有一个上级代理：2.2.2.2:33080<br>
+上级代理执行的命令是：<br>
+<code>proxy http -t tls -C proxy.crt -K proxy.key -p :33080</code><br>
+本地执行：<br>
+<code>proxy dns -S http -T tls -P 2.2.2.2:33080 -C proxy.crt -K proxy.key -p :53</code><br>
+那么本地的UDP端口53就提供了安全防污染DNS解析功能。</p>
+<h4 id="8-2-4-tls加密的socks5上级代理">8.2.4 TLS加密的SOCKS5上级代理</h4>
+<p>假设有一个上级代理：2.2.2.2:33080<br>
+上级代理执行的命令是：<br>
+<code>proxy socks -t tls -C proxy.crt -K proxy.key -p :33080</code><br>
+本地执行：<br>
+<code>proxy dns -S socks -T tls -P 2.2.2.2:33080 -C proxy.crt -K proxy.key -p :53</code><br>
+那么本地的UDP端口53就提供了安全防污染DNS解析功能。</p>
+<h4 id="8-2-5-kcp加密的http-s-上级代理">8.2.5 KCP加密的HTTP(S)上级代理</h4>
+<p>假设有一个上级代理：2.2.2.2:33080<br>
+上级代理执行的命令是：<br>
+<code>proxy http -t kcp -p :33080</code><br>
+本地执行：<br>
+<code>proxy dns -S http -T kcp -P 2.2.2.2:33080 -p :53</code><br>
+那么本地的UDP端口53就提供了安全防污染DNS解析功能。</p>
+<h4 id="8-2-6-kcp加密的socks5上级代理">8.2.6 KCP加密的SOCKS5上级代理</h4>
+<p>假设有一个上级代理：2.2.2.2:33080<br>
+上级代理执行的命令是：<br>
+<code>proxy socks -t kcp -p :33080</code><br>
+本地执行：<br>
+<code>proxy dns -S socks -T kcp -P 2.2.2.2:33080 -p :53</code><br>
+那么本地的UDP端口53就提供了安全防污染DNS解析功能。</p>
+<h4 id="8-2-7-自定义加密的http-s-上级代理">8.2.7 自定义加密的HTTP(S)上级代理</h4>
+<p>假设有一个上级代理：2.2.2.2:33080<br>
+上级代理执行的命令是：<br>
+<code>proxy http -t tcp -p :33080 -z password</code><br>
+本地执行：<br>
+<code>proxy dns -S http -T tcp -Z password -P 2.2.2.2:33080 -p :53</code><br>
+那么本地的UDP端口53就提供了安全防污染DNS解析功能。</p>
+<h4 id="8-2-8-自定义加密的socks5上级代理">8.2.8 自定义加密的SOCKS5上级代理</h4>
+<p>假设有一个上级代理：2.2.2.2:33080<br>
+上级代理执行的命令是：<br>
+<code>proxy socks -t kcp -p :33080 -z password</code><br>
+本地执行：<br>
+<code>proxy dns -S socks -T tcp -Z password -P 2.2.2.2:33080 -p :53</code><br>
+那么本地的UDP端口53就提供了安全防污染DNS解析功能。</p>
+
+      </article>
+
+      <nav class="doc-pager" aria-label="Pagination">
+        
+        <a class="pager-card prev" href="/goproxy/services/sps/">
+          <span class="pager-dir">← 上一页</span>
+          <span class="pager-title">6. SPS 协议转换</span>
+        </a>
+        
+
+        
+        <a class="pager-card next" href="/goproxy/services/cluster/">
+          <span class="pager-dir">下一页 →</span>
+          <span class="pager-title">11. 集群管理</span>
+        </a>
+        
+      </nav>
+    </div>
+  </main>
+
+  <aside class="toc-aside" aria-label="TOC">
+    <div class="toc-sticky">
+      <div class="toc-title">本页目录</div>
+      
+      <ul class="toc-list" id="tocList">
+        
+        <li class="toc-item level-3">
+          <a href="#8-1-%e4%bb%8b%e7%bb%8d" data-toc-link="8-1-介绍">8.1 介绍</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#8-2-%e4%bd%bf%e7%94%a8%e7%a4%ba%e4%be%8b" data-toc-link="8-2-使用示例">8.2 使用示例</a>
+        </li>
+        
+        <li class="toc-item level-4">
+          <a href="#8-2-1-%e6%99%ae%e9%80%9ahttp-s-%e4%b8%8a%e7%ba%a7%e4%bb%a3%e7%90%86" data-toc-link="8-2-1-普通http-s-上级代理">8.2.1 普通HTTP(S)上级代理</a>
+        </li>
+        
+        <li class="toc-item level-4">
+          <a href="#8-2-2-%e6%99%ae%e9%80%9asocks5%e4%b8%8a%e7%ba%a7%e4%bb%a3%e7%90%86" data-toc-link="8-2-2-普通socks5上级代理">8.2.2 普通SOCKS5上级代理</a>
+        </li>
+        
+        <li class="toc-item level-4">
+          <a href="#8-2-3-tls%e5%8a%a0%e5%af%86%e7%9a%84http-s-%e4%b8%8a%e7%ba%a7%e4%bb%a3%e7%90%86" data-toc-link="8-2-3-tls加密的http-s-上级代理">8.2.3 TLS加密的HTTP(S)上级代理</a>
+        </li>
+        
+        <li class="toc-item level-4">
+          <a href="#8-2-4-tls%e5%8a%a0%e5%af%86%e7%9a%84socks5%e4%b8%8a%e7%ba%a7%e4%bb%a3%e7%90%86" data-toc-link="8-2-4-tls加密的socks5上级代理">8.2.4 TLS加密的SOCKS5上级代理</a>
+        </li>
+        
+        <li class="toc-item level-4">
+          <a href="#8-2-5-kcp%e5%8a%a0%e5%af%86%e7%9a%84http-s-%e4%b8%8a%e7%ba%a7%e4%bb%a3%e7%90%86" data-toc-link="8-2-5-kcp加密的http-s-上级代理">8.2.5 KCP加密的HTTP(S)上级代理</a>
+        </li>
+        
+        <li class="toc-item level-4">
+          <a href="#8-2-6-kcp%e5%8a%a0%e5%af%86%e7%9a%84socks5%e4%b8%8a%e7%ba%a7%e4%bb%a3%e7%90%86" data-toc-link="8-2-6-kcp加密的socks5上级代理">8.2.6 KCP加密的SOCKS5上级代理</a>
+        </li>
+        
+        <li class="toc-item level-4">
+          <a href="#8-2-7-%e8%87%aa%e5%ae%9a%e4%b9%89%e5%8a%a0%e5%af%86%e7%9a%84http-s-%e4%b8%8a%e7%ba%a7%e4%bb%a3%e7%90%86" data-toc-link="8-2-7-自定义加密的http-s-上级代理">8.2.7 自定义加密的HTTP(S)上级代理</a>
+        </li>
+        
+        <li class="toc-item level-4">
+          <a href="#8-2-8-%e8%87%aa%e5%ae%9a%e4%b9%89%e5%8a%a0%e5%af%86%e7%9a%84socks5%e4%b8%8a%e7%ba%a7%e4%bb%a3%e7%90%86" data-toc-link="8-2-8-自定义加密的socks5上级代理">8.2.8 自定义加密的SOCKS5上级代理</a>
+        </li>
+        
+      </ul>
+      
+    </div>
+  </aside>
+</div>
+
+
+  
+  <div class="search-modal" id="searchModal" aria-hidden="true">
+    <div class="search-backdrop" data-close-search></div>
+    <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search">
+      <div class="search-input-bar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" id="searchInput" placeholder="输入关键词或参数名（如 --server-keys、--auth-timeout、bridge、sps）" autocomplete="off" spellcheck="false">
+        <button type="button" class="search-clear" id="searchClearBtn" hidden>清空</button>
+        <button type="button" class="search-esc" data-close-search>ESC</button>
+      </div>
+      <div class="search-results" id="searchResults" data-empty-text="输入关键词或参数开始检索，支持参数名优先匹配。">
+        <div class="search-empty">输入关键词或参数开始检索，支持参数名优先匹配。</div>
+      </div>
+      <div class="search-footer">
+        <span><kbd>↑</kbd><kbd>↓</kbd> Navigate</span>
+        <span><kbd>Enter</kbd> Open</span>
+        <span><kbd>Esc</kbd> Close</span>
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close">✕</button>
+    <img id="lightboxImg" src="" alt="">
+  </div>
+
+  <button type="button" class="back-top" id="backTopBtn" aria-label="Back to top">↑</button>
+
+  <script src="/goproxy/assets/app.js"></script>
+</body>
+</html>

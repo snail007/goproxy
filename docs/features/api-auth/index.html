@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>9.API认证，限速，控制连接数，限流量 | GOPROXY 使用手册</title>
+  <meta name="description" content="通用能力 - 9.API认证，限速，控制连接数，限流量">
+  <link rel="icon" href="/goproxy/doc/images/logo2.png">
+  
+  <link rel="alternate" hreflang="zh-CN" href="/goproxy/features/api-auth/">
+  <link rel="alternate" hreflang="en" href="/goproxy/en/features/api-auth/">
+  <link rel="alternate" hreflang="x-default" href="/goproxy/features/api-auth/">
+  
+  
+  <script>
+    (function () {
+      var saved = localStorage.getItem('goproxy-docs-theme');
+      var valid = ['light', 'dark', 'ocean', 'sepia'];
+      if (saved && valid.indexOf(saved) !== -1) {
+        document.documentElement.setAttribute('data-theme', saved);
+      } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="/goproxy/assets/style.css">
+</head>
+<body data-base-url="/goproxy/" data-search-index="/goproxy/search-index.json" data-lang="zh">
+  <div class="read-progress" id="readProgress"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        
+        <button type="button" class="icon-btn mobile-only" id="mobileMenuBtn" aria-label="Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        
+        <a class="brand" href="/goproxy/">
+          <img src="/goproxy/doc/images/logo2.png" alt="GOPROXY" class="brand-logo">
+          <span class="brand-name">GOPROXY</span>
+          <span class="brand-badge">手册</span>
+        </a>
+        <nav class="top-nav" aria-label="Main Navigation">
+          
+            
+            <a href="/goproxy/guide/install/" class="">快速开始</a>
+            
+          
+            
+            <a href="/goproxy/services/http/" class="">核心服务</a>
+            
+          
+            
+            <a href="/goproxy/features/kcp/" class="active">通用能力</a>
+            
+          
+            
+            <a href="/goproxy/scenarios/dial-vps/" class="">典型用法</a>
+            
+          
+          <a href="https://www.goproxy.win/" target="_blank" rel="noopener">官网 ↗</a>
+          
+        </nav>
+      </div>
+
+      <div class="topbar-right">
+        <button type="button" class="search-trigger" id="openSearchBtn" aria-label="搜索手册 / 参数...">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="search-trigger-text">搜索手册 / 参数...</span>
+          <kbd class="search-kbd">⌘K</kbd>
+        </button>
+
+        
+        <a class="lang-switch-btn" href="/goproxy/en/features/api-auth/" data-switch-lang="en" title="Switch Language">EN</a>
+        
+
+        <div class="theme-switcher" id="themeSwitcher">
+          <button type="button" class="theme-btn" id="themeMenuBtn" aria-label="Theme" aria-haspopup="true" aria-expanded="false">
+            <span class="theme-dot" id="currentThemeDot"></span>
+            <span class="theme-label" id="currentThemeLabel">晴空</span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="theme-popover" id="themePopover" role="menu">
+            <button type="button" class="theme-opt" data-set-theme="light" role="menuitem">
+              <span class="swatch swatch-light"></span>
+              <span><strong>晴空 / Light</strong><small>Clean White</small></span>
+            </button>
+            <button type="button" class="theme-opt" data-set-theme="dark" role="menuitem">
+              <span class="swatch swatch-dark"></span>
+              <span><strong>暗夜 / Dark</strong><small>Deep Slate</small></span>
+            </button>
+            <button type="button" class="theme-opt" data-set-theme="ocean" role="menuitem">
+              <span class="swatch swatch-ocean"></span>
+              <span><strong>深海 / Ocean</strong><small>Nord Cyan</small></span>
+            </button>
+            <button type="button" class="theme-opt" data-set-theme="sepia" role="menuitem">
+              <span class="swatch swatch-sepia"></span>
+              <span><strong>暖纸 / Sepia</strong><small>Warm Paper</small></span>
+            </button>
+          </div>
+        </div>
+
+        <a class="icon-btn" href="https://github.com/snail007/goproxy" target="_blank" rel="noopener" aria-label="GitHub">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.18-.02-2.14-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.69 1.24 3.35.95.1-.74.4-1.24.73-1.53-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.66.79.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  
+<div class="doc-shell">
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <aside class="sidebar" id="sidebar" aria-label="Sidebar">
+    <div class="sidebar-scroll">
+      
+      <div class="side-group">
+        <div class="side-group-title">快速开始</div>
+        <ul class="side-list">
+          
+          <li>
+            <a class="side-link " href="/goproxy/guide/install/">
+              如何安装
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/guide/editions/">
+              免费版、商业版说明与 FAQ
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/guide/faq/">
+              常见问题解答（FAQ）
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/guide/first-start/">
+              首次使用必看
+            </a>
+          </li>
+          
+        </ul>
+      </div>
+      
+      <div class="side-group">
+        <div class="side-group-title">核心服务</div>
+        <ul class="side-list">
+          
+          <li>
+            <a class="side-link " href="/goproxy/services/http/">
+              1. HTTP 代理
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/services/tcp/">
+              2. TCP 代理
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/services/udp/">
+              3. UDP 代理
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/services/nat/">
+              4. 内网穿透
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/services/socks5/">
+              5. SOCKS5 代理
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/services/sps/">
+              6. SPS 协议转换
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/services/dns/">
+              8. 安全 DNS
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/services/cluster/">
+              11. 集群管理
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/services/reverse-proxy/">
+              12. HTTP/HTTPS 网站反向代理
+            </a>
+          </li>
+          
+        </ul>
+      </div>
+      
+      <div class="side-group">
+        <div class="side-group-title">通用能力</div>
+        <ul class="side-list">
+          
+          <li>
+            <a class="side-link " href="/goproxy/features/kcp/">
+              7. KCP 配置
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link active" href="/goproxy/features/api-auth/">
+              9. API 认证、限速与限流
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/features/local-auth/">
+              10. 本地认证、限速与控并发
+            </a>
+          </li>
+          
+        </ul>
+      </div>
+      
+      <div class="side-group">
+        <div class="side-group-title">典型用法</div>
+        <ul class="side-list">
+          
+          <li>
+            <a class="side-link " href="/goproxy/scenarios/dial-vps/">
+              13. 拨号 VPS
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/scenarios/multi-ip-vps/">
+              14. 多 IP 的 VPS
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/scenarios/dial-vps-cluster/">
+              15. 拨号的 VPS 集群
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/scenarios/luminati/">
+              16. 对接 Luminati
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/scenarios/auth-to-noauth/">
+              17. 认证转为无认证
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/scenarios/mirror-site/">
+              18. 镜像网站
+            </a>
+          </li>
+          
+        </ul>
+      </div>
+      
+    </div>
+  </aside>
+
+  <main class="doc-main">
+    <div class="doc-container">
+      <div class="doc-meta-bar">
+        <div class="breadcrumb">
+          <a href="/goproxy/">首页</a>
+          <span>/</span>
+          <span>通用能力</span>
+          <span>/</span>
+          <span class="current">9. API 认证、限速与限流</span>
+        </div>
+        <div class="meta-pills">
+          <span class="meta-pill">约 10117 字</span>
+          <span class="meta-pill">预计阅读 24 分钟</span>
+          
+        </div>
+      </div>
+
+      
+      <div class="flag-bar">
+        <span class="flag-bar-label">本页参数：</span>
+        <div class="flag-chips">
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="--auth-url">--auth-url</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="--auth-nouser">--auth-nouser</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="--auth-cache">--auth-cache</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="--auth-fail-cache">--auth-fail-cache</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="-P">-P</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="--traffic-url">--traffic-url</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="--traffic-mode">--traffic-mode</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="--traffic-interval">--traffic-interval</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="--fast-global">--fast-global</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="--sniff-domain">--sniff-domain</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="--control-url">--control-url</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="--control-sleep">--control-sleep</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="--control-gzip">--control-gzip</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="--auth-proxy">--auth-proxy</button>
+            
+          
+            
+          
+        </div>
+      </div>
+      
+
+      <article class="prose" id="docContent">
+        <h1 id="9api">9.API认证，限速，控制连接数，限流量</h1>
+<p>proxy的http(s)/socks5/sps代理功能，支持通过API控制用户对代理对访问。</p>
+<h3 id="通过api可以干什么">通过API可以干什么？</h3>
+<ul>
+<li>用户维度，控制单个连接速率，控制最大连接数，控制连接的QPS。</li>
+<li>IP维度，控制单个连接速率，控制最大连接数，控制连接的QPS。</li>
+<li>动态上级，可以根据用户或者客户端IP，动态的从API获取其上级，支持http(s)/socks5/ss上级。</li>
+<li>认证每一个连接，无论是否要求客户端认证。</li>
+<li>缓存认证结果，时间可以设置，减轻API压力。</li>
+<li>用户维度、客户端IP维度、端口维度的总限速。</li>
+</ul>
+<h4 id="具体使用">具体使用</h4>
+<p>proxy的http(s)/socks5/sps代理API功能，通过<code>--auth-url</code>、<code>--auth-nouser</code>、<code>--auth-cache</code>、<code>--auth-fail-cache</code>4个参数控制。<br>
+参数<code>--auth-url</code>是HTTP API接口地址，客户端连接的时候，proxy会GET方式请求这url，带上下面参数，如果返回HTTP状态码204，代表认证成功，其它情况认为认证失败。</p>
+<p>一个完整的请求API的示例：<br>
+<code>http://test.com/auth.php?user=a&amp;pass=b&amp;client_addr=127.0.0.1:49892&amp;local_addr=127.0.0.1:8100&amp;target=http%3A%2F%2Fwww.baidu.com&amp;service=http&amp;sps=0</code></p>
+<h4 id="参数说明">参数说明</h4>
+<p><code>user和pass</code> 当代理开启了认证功能，这里就是客户端提供的用户名和密码。<br>
+<code>client_addr</code> 客户端访问代理时的用的地址，格式IP:端口。<br>
+<code>local_addr</code> 客户端访问的代理地址，格式IP:端口。<br>
+<code>service</code> 代理类型，分为：http、socks。<br>
+<code>sps</code> 代理是否是sps提供的，1:是，0:否。<br>
+<code>target</code>  客户端要访问的目标，如果是http(s)代理，target是访问的具体url；如果是socks5代理，target是空。</p>
+<p><strong>客户端使用socks5的udp传输时，根据协议，服务端<code>proxy</code>会通过<code>--auth-url</code>认证两次，一次是tcp，一次是udp。</strong></p>
+<h4 id="示例">示例</h4>
+<p>假设--auth-url http://127.0.0.1:333/auth.php 指向了一个php接口地址.<br>
+auth.php内容如下：</p>
+<div class="code-card"><div class="code-card-bar"><span class="code-lang">PHP</span><button type="button" class="code-copy-btn" data-copy-code>复制</button></div><pre><code class="language-php">&lt;?php  
+#设置所有的用户名密码,前面是用户名,后面是对应密码  
+$alluser=[  
+    &quot;user1&quot;=&gt;&quot;pass1&quot;,  
+    &quot;user2&quot;=&gt;&quot;pass2&quot;,  
+    &quot;user3&quot;=&gt;&quot;pass3&quot;,  
+    &quot;user4&quot;=&gt;&quot;pass4&quot;,  
+];  
+$proxy_ip=$_GET['local_addr'];   
+$user_ip=$_GET['client_addr'];  
+$service=$_GET['service'];   
+$is_sps=$_GET['sps']=='1';  
+$user=$_GET['user'];  
+$pass=$_GET['pass'];  
+$target=$_GET['target'];  
+//业务逻辑判断  
+//....  
+$ok=false;  
+foreach ($alluser as $dbuser =&gt; $dbpass) {  
+    if ($user==$dbuser&amp;&amp;$pass==$dbpass){  
+        $ok=true;  
+        break;  
+    }  
+}  
+//设置认证结果  
+if($ok){  
+    header(&quot;userconns:1000&quot;);  
+    header(&quot;ipconns:2000&quot;);  
+    header(&quot;userrate:3000&quot;);  
+    header(&quot;iprate:8000&quot;);  
+    header(&quot;userqps:5&quot;);
+    header(&quot;ipqps:2&quot;);
+    header(&quot;upstream:http://127.0.0.1:3500?parent-type=tcp&quot;);  
+    header(&quot;outgoing:1.1.1.1&quot;);  
+    header(&quot;userTotalRate:1024000&quot;);  
+    //header(&quot;ipTotalRate:10240&quot;);  
+    //header(&quot;portTotalRate:10240&quot;);  
+    //header(&quot;RotationTime:60&quot;);  
+    header(&quot;HTTP/1.1 204 No Content&quot;);  
+}
+</code></pre></div>
+<h4 id="http-header-头部字段解释">HTTP HEADER 头部字段解释</h4>
+<ul>
+<li>
+<p><code>userconns</code>：用户的最大连接数，不限制为0或者不设置这个头部。</p>
+</li>
+<li>
+<p><code>ipconns</code>：IP的最大连接数，不限制为0或者不设置这个头部。</p>
+</li>
+<li>
+<p><code>userrate</code>：用户的单个TCP连接速率限制，单位：字节/秒，不限制为0或者不设置这个头部。</p>
+</li>
+<li>
+<p><code>iprate</code>：IP的单个TCP连接速率限制，单位：字节/秒，不限制为0或者不设置这个头部。</p>
+</li>
+<li>
+<p><code>userqps</code>：用户每秒可以建立的最大连接数，不限制为0或者不设置这个头部。</p>
+</li>
+<li>
+<p><code>ipqps</code>：IP每秒可以建立的最大连接数，不限制为0或者不设置这个头部。</p>
+</li>
+<li>
+<p><code>upstream</code>：使用的上级，没有为空，或者不设置这个头部。<code>v15.3</code>版本起，SPS支持返回bridge URL，让TCP流量通过指定的内网穿透client直连目标，格式见下面的“upstream详细说明”。</p>
+</li>
+<li>
+<p><code>outgoing</code>: 使用的出口IP，这个设置，只有在upstream为空的时候才有效，这里设置的IP必须是proxy所在机器具拥有的IP，否则代理将不能正常工作。
+<code>v13.2</code>版本起，<code>outgoing</code> 支持多<code>网段</code>写法，逗号分割的多个<code>网段</code>，proxy会随机选择<code>网段</code>里面的一个IP作为出口。认证缓存开启后也会保持这个随机性。
+<code>网段</code>支持下面几种写法：</p>
+<ol>
+<li>格式：<code>192.168.1.1</code>，说明：单个IP, IPv4</li>
+<li>格式：<code>3001:cb2::</code>，说明：单个IP, IPv6</li>
+<li>格式：<code>192.168.1.1/24</code>，说明：CIDR格式网段，IPv4</li>
+<li>格式：<code>3001:cb2::/126</code>，说明：CIDR格式网段，IPv6</li>
+<li>格式：<code>192.168.1.1-192.168.1.200</code>，说明：IP范围，IPv4</li>
+<li>格式：<code>2311:ca2::-2311:ca2::10</code>，说明：IP范围，IPv6</li>
+</ol>
+<p>示例: <code>192.16.1.1,192.161.1.2,192.168.1.2-192.168.1.255</code></p>
+</li>
+<li>
+<p><code>userTotalRate</code>：用户维度，限制用户的总带宽速度（byte/s），单位是字节byte，没有留空，或者不设置这个头部。</p>
+</li>
+<li>
+<p><code>ipTotalRate</code>：客户端IP维度，限制客户端IP的总带宽速度（byte/s），单位是字节byte，没有留空，或者不设置这个头部。</p>
+</li>
+<li>
+<p><code>portTotalRate</code>：端口维度，限制一个端口的总带宽速度（byte/s），单位是字节byte，没有留空，或者不设置这个头部。</p>
+</li>
+<li>
+<p><code>RotationTime</code>：<code>（要求版本&gt;=v13.2）</code>，控制随机选择outgoing出口IP的时间间隔，单位是秒，没有留空，或者不设置这个头部。
+当API返回的outgoing是网段的时候，每次客户端连接，如果不想让proxy每次都随机选择一个IP，可以使用这个参数控制随机选择IP的时间间隔。
+如果在间隔周期内，则使用上一次随机选择的IP。 如果API没有返回头部参数 RotationTime，或者RotationTime是0，
+那么每次客户端连接，proxy都随机选择一个outgoing网段里面的一个IP作为出口。</p>
+</li>
+</ul>
+<h4 id="限速详细说明">限速详细说明</h4>
+<ol>
+<li>单个tcp限速（<code>userrate</code>、<code>iprate</code>）和总带宽速度（<code>userTotalRate</code>、<code>ipTotalRate</code>、<code>portTotalRate</code>）可以同时设置，
+比如：设置用户总带宽速度是1M/s（<code>userTotalRate</code>设置1024000），还可以同时设置单个tcp速度是100K/s（<code>userrate</code>设置102400）</li>
+<li>如果同时设置了<code>userTotalRate</code>、<code>ipTotalRate</code> 、<code>portTotalRate</code>
+，有效优先级是：<code>userTotalRate</code> -&gt; <code>ipTotalRate</code> -&gt; <code>portTotalRate</code></li>
+<li>如果同时设置了<code>userTotalRate</code>、<code>portTotalRate</code>，而且设置了<code>--auth-nouser</code>
+，那么所有没有发用户名的客户端会被认为是<code>同一个空用户名用户</code>，共用同一个限制。</li>
+</ol>
+<h4 id="提示">提示</h4>
+<ol>
+<li>默认情况下，设置了<code>--auth-url</code>
+是强制要求客户端提供用户名和密码的；如果不需要强制要求客户端提供用户名密码，并认证，可以加上<code>--auth-nouser</code>，
+每次访问仍然会访问认证地址<code>--auth-url</code>进行认证，当客户端没有发生认证信息当时候，php接口里面接收的$user认证用户名和$pass认证密码都为空。</li>
+<li>连接数限制优先级：用户认证文件连接数限制-》文件ip.limit连接数限制-》API用户连接数限制-》API的IP连接数限制-》命令行全局连接数限制。</li>
+<li>速率限制优先级：用户认证文件速率限制-》文件ip.limit速率限制-》API用户速率限制-》API的IP速率限制-》命令行全局速率限制。</li>
+<li>上级获取优先级：用户认证文件的upstream-》文件ip.limit的upstream-》API的upstream-》命令行指定的上级。</li>
+<li><code>--auth-cache</code>认证成功缓存，对认证成功结果缓存一定时间，提升性能，降低认证接口压力，--auth-cache 单位秒，默认0, 设置0是关闭缓存。</li>
+<li>默认情况下<code>--auth-cache</code>只缓存认证成功的结果，对认证失败的结果不缓存，如果需要缓存失败的认证结果一定时间，
+可以通过参数<code>-auth-fail-cache</code>设置，提升性能，降低认证接口压力，--auth-fail-cache 单位秒，默认0, 设置0是关闭缓存。</li>
+</ol>
+<h4 id="upstream详细说明">upstream详细说明</h4>
+<p>1.当参数<code>sps</code>是0的时候。<br>
+service是http时，upstream只支持http(s)代理，不支持认证，如需要认证可以用sps代替，格式：<br>
+<code>http://127.0.0.1:3100?argk=argv</code><br>
+service是socks时，upstream只支持socks5代理，格式：<br>
+<code>socks5://127.0.0.1:3100?argk=argv</code></p>
+<p>解释：<code>http://</code>，<code>socks5://</code> 是固定的，<code>127.0.0.1:3100</code>是上级的地址</p>
+<p>2.当<code>sps</code>是1的时候。<br>
+upstream支持socks5、http(s)代理，支持认证，格式：<code>protocol://a:b@2.2.2.2:33080?argk=argv</code>，具体介绍请参考SPS章节的，<strong>多个上级</strong>，<code>-P</code>参数的说明。<br>
+<code>v15.3</code>版本起还支持bridge路由，要求SPS和bridge版本均不低于<code>v15.3</code>：</p>
+<ol>
+<li>TCP：<code>bridge://BRIDGE_HOST:BRIDGE_PORT?client-key=CLIENT_KEY</code></li>
+<li>WS：<code>bridgews://BRIDGE_HOST:BRIDGE_PORT/PATH?client-key=CLIENT_KEY&amp;m=WS_METHOD&amp;k=WS_PASSWORD</code></li>
+</ol>
+<p><code>client-key</code>必填并对应client的<code>--k</code>；也可以使用<code>bridge://CLIENT_KEY@BRIDGE_HOST:BRIDGE_PORT</code>。
+TCP别名为<code>bridgetcp://</code>、<code>bridge+tcp://</code>，WS别名为<code>bridge+ws://</code>。WS参数<code>m</code>、<code>k</code>省略时分别使用<code>aes-192-cfb</code>、<code>snail007/goproxy</code>。
+此路由支持SPS提供的HTTP(S)和SOCKS5的TCP连接，不支持UDP。bridge URL不会被当作传统代理上级：SPS通过bridge选择client，client直接连接API请求对应的目标地址。
+原有upstream格式和选择逻辑保持不变。完整部署示例、session池和兼容性说明见SPS章节“通过API动态选择bridge client”。</p>
+<p>3.参数，<code>?</code>后面<code>argk=argv</code>是参数：参数名称=参数值，多个参数用<code>&amp;</code>连接。<br>
+支持的所有参数如下,和命令行同名参数意义一致。</p>
+<ol>
+<li>parent-type : 上级底层传输类型，支持 tcp,tls,ws,wss。</li>
+<li>parent-ws-method : 上级底层ws传输类型的加密方法，支持的值和命令行支持的值范围一样。</li>
+<li>parent-ws-password : 上级底层ws传输类型的加密密码，数字字母组成的密码。</li>
+<li>parent-tls-single : 上级底层tls传输类型是否是单向tls，可以是：true | false。</li>
+<li>timeout : 建立tcp连接的超时时间，数字，单位毫秒。</li>
+<li>ca : 上级底层tls传输类型的ca证书文件经过base64编码后的字符串。</li>
+<li>cert : 上级底层tls传输类型的证书文件经过base64编码后的字符串。</li>
+<li>key : 上级底层tls传输类型的证书密钥文件经过base64编码后的字符串。</li>
+<li>luminati:上级是否是luminati代理，可以是：true | false。</li>
+</ol>
+<p>4.upstream支持多个，无论sps是1还是0，都支持多个upstream，写法是多个用分号;分隔。
+当连接上级的时候默认是随机选择一个upstream。 但是支持通过weight参数设置每个upstream的权重，
+如果设置了权重全部的upstream都必须设置weight参数，weight必须大于0， 否则权重视为无效，做随机选择处理。
+认证缓存开启后也会保持这个选择逻辑。</p>
+<p>多个upstream示例：</p>
+<ol>
+<li>不设置权重示例：<code>http://127.0.0.1:3100?argk=argv;http://127.0.0.2:3100?argk=argv</code></li>
+<li>设置权重示例：<code>http://127.0.0.1:3100?argk=argv&amp;weight=10;http://127.0.0.2:3100?argk=argv&amp;weight=20</code></li>
+</ol>
+<p>权重选择逻辑：<br>
+当upstream设置了权重，会按着upstream顺序，设置每个upstream的数值范围。
+比如有两upstream，第一个权重是10，第二个权重是20，那么总数值是30，第1个upstream的数值范围是1-10，第2个upstream的数值范围是11-30，
+更多个upstream依次类推。然后每次选择的时候在1-30内随机一个数，然后选择这个数所在范围的那个upstream。</p>
+<h3 id="流量上报-流量统计-流量限制">流量上报/流量统计/流量限制</h3>
+<p>proxy的http(s)/socks5/sps/tcp/udp代理功能支持流量上报,可以通过参数<code>--traffic-url</code>设置一个http接口地址。<br>
+proxy会把连接使用的流量上报到这个地址,具体情况是,proxy发送一个HTTP到GET请求到<code>--traffic-url</code>设置的HTTP URL地址.<br>
+上报模式有两种，可以通过<code>--traffic-mode</code>参数指定，可以是<code>normal</code>普通模式上报，也可以是<code>fast</code>快速模式上报。</p>
+<ol>
+<li><code>normal</code>普通模式上报<br>
+当连接释放时,proxy会把此次连接使用的流量上报到这个<code>--traffic-url</code>地址.</li>
+<li><code>fast</code>快速模式上报<br>
+对已经建立的每个连接，proxy会<code>定时</code>把这个连接产生的流量上报到这个这个<code>--traffic-url</code>地址. <br>
+<code>定时</code>默认是5秒，可以通过参数<code>--traffic-interval</code>修改<code>定时</code>为合适的秒数。<br>
+默认情况下，快速上报是单个TCP链接维度，定时上报的，也就是说有1000个TCP链接，那么就会有1000的并发上报</li>
+<li><code>fast</code>快速模式全局上报<br>
+默认情况下，如果API接口处理并发能力不足，可以使用fast全局模式，<br>
+使用参数<code>--fast-global</code>开启，此参数只有<code>--traffic-mode=fast</code>的时候有效。fast全局模式，针对一个<code>--traffic-url</code>，<br>
+无论多少并发连接，只会开启一个定时上报，<code>定时</code>是5秒。<br>
+此模式下，上报请求方式是<code>POST</code>,<code>Content-Type</code>是<code>application/json</code>,数据是<code>JSON 数组</code>,示例：<code>[{},{}]</code>
+，数组里面的对象字段和下面的<code>请求参数说明</code>里面一致。</li>
+<li>流量上报功能结合上面的API认证功能可以实现实时控制用户的流量使用,流量统计,流量限制;流量上报到接口,接口把流量数据写入数据库,然后认证API查询数据库判断用户或者IP流量使用情况,用来确定用户是否可以认证成功.</li>
+</ol>
+<p>下面是一个完整的URL请求实例:</p>
+<p><code>http://127.0.0.1:8080/auth.php?act=traffic&amp;bytes=7627&amp;client_addr=127.0.0.1%3A63637 &amp;id=http&amp;out_local_addr=127.0.0.1%3A63640&amp;out_remote_addr=127.0.0.1%3A63639&amp;server_addr=127.0.0.1%3A33080&amp;target_addr=www.baidu.com%3A443&amp;upstream=http%3A%2F%2F127.0.0.1%3A3100&amp;username=a&amp;sniff_domain=www.baidu.com</code></p>
+<p><strong>请求参数说明</strong>: <br>
+<code>id</code>: 服务id标志。<br>
+<code>server_addr</code>: 客户端请求的代理地址,格式: <code>IP:端口</code>。<br>
+<code>client_addr</code>: 客户端地址,格式: <code>IP:端口</code>。<br>
+<code>target_addr</code>: 目标地址,格式: <code>IP:端口</code>,tcp/udp代理时,这个是空。<br>
+<code>username</code>: 代理认证用户名,tcp/udp代理时,这个是空。<br>
+<code>bytes</code>: 此次使用的流量字节数。<br>
+<code>out_local_addr</code>: 代理对外建立的TCP连接的本地地址，格式: <code>IP:端口</code>。<br>
+<code>out_remote_addr</code>: 代理对外建立的TCP连接的远程地址，格式: <code>IP:端口</code>。<br>
+<code>upstream</code>: 使用的上级，格式是标准URL格式，如果没有使用上级，这里是空。<br>
+<code>sniff_domain</code>: 只有当 sps 功能，使用参数 <code>--sniff-domain</code> 开启了嗅探功能 ，才会有这个参数。参数“sniff_domain”是嗅探到的域名，格式：域名，或者： 域名:端口；只有在客户端访问的是 http/https 网址的时候这个参数才有值，其它情况为空。</p>
+<h4 id="提示-2">提示</h4>
+<p>访问的<code>--traffic-url</code>地址接口必须返回HTTP状态码<code>204</code>，流量上报才认为上报成功，返回其它状态码将认为上报流量失败，会输出相关日志。</p>
+<h4 id="流量上报原理">流量上报原理</h4>
+<p><figure class="doc-figure"><img src="/goproxy/doc/images/traffic.png" alt="traffic" loading="lazy" data-zoomable="true"><figcaption class="doc-fig-hint">点击查看大图</figcaption></figure></p>
+<h3 id="主动断开用户连接">主动断开用户连接</h3>
+<p>proxy的http(s)/socks5/sps代理功能支持<code>控制接口</code>,可以通过参数<code>--control-url</code>指定的http接口地址, 那么proxy就会<code>定期</code>
+的把当前连接到proxy的全部用户名或客户端IP发送到此URL，具体情况是,proxy发送一个HTTP的POST请求到<code>--control-url</code>设置的HTTP URL地址.<code>定期</code>默认是30秒，可以通过<code>--control-sleep</code>
+参数修改此值。<br>
+当用户过期，或者用户流量已经用完，通过认证API只能控制用户不能新建连接，但是已经和proxy建立当连接没法立刻断开， 那么通过控制接口可以解决这个问题，控制接口会在最慢<code>定期</code>时间内通过控制接口返回的内容，结束已经无效的用户建立的连接。</p>
+<h4 id="控制接口请求说明">控制接口请求说明</h4>
+<p>proxy会向控制接口URL发送一个HTTP POST请求，<code>表单</code>数据中有三个字段：user、ip、conns，<code>conns</code>这个字段需要proxy版本大于等于<code>12.2</code>才有。</p>
+<p><code>user</code>：当前连接到proxy的用户名，多个使用英文逗号分割，比如：user1,user2</p>
+<p><code>ip</code>：当前连接到proxy的客户端ip地址，多个使用英文逗号分割，比如：1.1.1.1,2.2.2.2</p>
+<p><code>conns</code>: 当前所有正在连接到代理端口传输数据的tcp连接信息。conns值是一个json字符串，格式是一个数组，元素是一个对象，对象包含了连接的详细详细,<br>
+conns格式：<code>[{&quot;id&quot;:&quot;ab7bf1f10501d6f7&quot;,&quot;client&quot;:&quot;127.0.0.1:62112&quot;,&quot;server&quot;:&quot;127.0.0.1:9092&quot;,&quot;user&quot;:&quot;&quot;}]</code><br>
+对象字段说明：id：连接的唯一id，client：客户端IP地址和端口，server：客户端访问的代理IP和端口，user连接对应认证的用户名（如果有的话，没有为空）</p>
+<h4 id="控制接口返回数据说明">控制接口返回数据说明</h4>
+<p>控制接口返回的数据是无效的用户和IP或者连接，格式是一个json对象数据，有三个字段user、ip、conns，<code>conns</code>这个字段的处理，需要proxy版本大于等于<code>12.2</code>才可以。
+格式：<code>{&quot;user&quot;:&quot;a,b&quot;,&quot;ip&quot;:&quot;&quot;,conns:[&quot;ab7bf1f10501d6f7&quot;,&quot;cb7bf1f10501d6f7&quot;]}</code></p>
+<p><code>user</code>：当前连接到proxy的用户名，多个使用英文逗号分割，没有留空，比如：user1,user2</p>
+<p><code>ip</code>：当前连接到proxy的客户端ip地址，多个使用英文逗号分割，没有留空，比如：1.1.1.1,2.2.2.2</p>
+<p><code>conns</code>：是一个数组，元素是一个连接的id，这个id是上面<code>控制接口请求说明</code>里面的conns里面的连接对象的id字段。</p>
+<p>说明：</p>
+<ul>
+<li>返回的用户和ip已经建立的连接会被proxy断开。</li>
+<li>返回的conns匹配的连接会被proxy断开。</li>
+<li>返回的数据，如果同时包含：user或者ip，和conns，那么user或者ip会被忽略，只会断开conns匹配的连接。</li>
+<li>对应的连接被关闭的同时，如果开启了认证缓存，会清除对应的<code>用户</code>或<code>IP</code>认证缓存。</li>
+</ul>
+<h4 id="示例-2">示例</h4>
+<p>假设--control-url <code>http://127.0.0.1:33088/user/control.php</code>  指向了一个php接口地址.<br>
+control.php内容如下：</p>
+<div class="code-card"><div class="code-card-bar"><span class="code-lang">PHP</span><button type="button" class="code-copy-btn" data-copy-code>复制</button></div><pre><code class="language-php">&lt;?php  
+#接收proxy post过来的数据
+$userArr=explode(&quot;,&quot;,$_POST['user']);   
+$ipArr=$_POST['ip'];  
+$connsInfo=json_deocode($_POST['conns']);  
+
+//无效用户列表
+$badUsers=[]; 
+
+foreach ($userArr as $user) {  
+    //逻辑判断用户$user是否无效,如果无效就放入$badUsers
+    $badUsers[]=$user;
+}  
+$data=[&quot;user&quot;=&gt;implode(&quot;,&quot;$badUsers),&quot;ip&quot;=&gt;&quot;&quot;,&quot;conns&quot;=&gt;[]];
+
+echo json_encode($data);
+</code></pre></div>
+<p>如果代理连接数很大，代理control上报的POST的连接信息数据会比较大，此时可以使用参数<code>--control-gzip</code>开启gzip压缩POST的数据，
+但是服务端要解压对应的post的gzip数据，PHP示例代码如下：</p>
+<div class="code-card"><div class="code-card-bar"><span class="code-lang">PHP</span><button type="button" class="code-copy-btn" data-copy-code>复制</button></div><pre><code class="language-php">&lt;?php
+parse_str(gzdecode(file_get_contents(&quot;php://input&quot;)),$query);
+$connsArr=json_decode($query[&quot;conns&quot;]);
+$userArr=explode(&quot;,&quot;,$query[&quot;user&quot;]);
+$ipArr=explode(&quot;,&quot;,$query[&quot;ip&quot;]);
+$data=[&quot;user&quot;=&gt;&quot;&quot;,&quot;ip&quot;=&gt;&quot;&quot;,&quot;conns&quot;=&gt;[]];
+echo json_encode($data);
+</code></pre></div>
+<h3 id="使用代理">使用代理</h3>
+<p>http(s)/socks5/sps认证API(<code>--auth-url</code>)、控制API(<code>--control-url</code>)、流量上报API(<code>--traffic-url</code>)三个地址的访问，支持通过代理访问，参数是:<code>--auth-proxy</code>
+,格式和<code>--jumper</code>格式一致，详细详细请参考<code>--jumper</code>。</p>
+
+      </article>
+
+      <nav class="doc-pager" aria-label="Pagination">
+        
+        <a class="pager-card prev" href="/goproxy/features/kcp/">
+          <span class="pager-dir">← 上一页</span>
+          <span class="pager-title">7. KCP 配置</span>
+        </a>
+        
+
+        
+        <a class="pager-card next" href="/goproxy/features/local-auth/">
+          <span class="pager-dir">下一页 →</span>
+          <span class="pager-title">10. 本地认证、限速与控并发</span>
+        </a>
+        
+      </nav>
+    </div>
+  </main>
+
+  <aside class="toc-aside" aria-label="TOC">
+    <div class="toc-sticky">
+      <div class="toc-title">本页目录</div>
+      
+      <ul class="toc-list" id="tocList">
+        
+        <li class="toc-item level-3">
+          <a href="#%e9%80%9a%e8%bf%87api%e5%8f%af%e4%bb%a5%e5%b9%b2%e4%bb%80%e4%b9%88" data-toc-link="通过api可以干什么">通过API可以干什么？</a>
+        </li>
+        
+        <li class="toc-item level-4">
+          <a href="#%e5%85%b7%e4%bd%93%e4%bd%bf%e7%94%a8" data-toc-link="具体使用">具体使用</a>
+        </li>
+        
+        <li class="toc-item level-4">
+          <a href="#%e5%8f%82%e6%95%b0%e8%af%b4%e6%98%8e" data-toc-link="参数说明">参数说明</a>
+        </li>
+        
+        <li class="toc-item level-4">
+          <a href="#%e7%a4%ba%e4%be%8b" data-toc-link="示例">示例</a>
+        </li>
+        
+        <li class="toc-item level-4">
+          <a href="#http-header-%e5%a4%b4%e9%83%a8%e5%ad%97%e6%ae%b5%e8%a7%a3%e9%87%8a" data-toc-link="http-header-头部字段解释">HTTP HEADER 头部字段解释</a>
+        </li>
+        
+        <li class="toc-item level-4">
+          <a href="#%e9%99%90%e9%80%9f%e8%af%a6%e7%bb%86%e8%af%b4%e6%98%8e" data-toc-link="限速详细说明">限速详细说明</a>
+        </li>
+        
+        <li class="toc-item level-4">
+          <a href="#%e6%8f%90%e7%a4%ba" data-toc-link="提示">提示</a>
+        </li>
+        
+        <li class="toc-item level-4">
+          <a href="#upstream%e8%af%a6%e7%bb%86%e8%af%b4%e6%98%8e" data-toc-link="upstream详细说明">upstream详细说明</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#%e6%b5%81%e9%87%8f%e4%b8%8a%e6%8a%a5-%e6%b5%81%e9%87%8f%e7%bb%9f%e8%ae%a1-%e6%b5%81%e9%87%8f%e9%99%90%e5%88%b6" data-toc-link="流量上报-流量统计-流量限制">流量上报/流量统计/流量限制</a>
+        </li>
+        
+        <li class="toc-item level-4">
+          <a href="#%e6%8f%90%e7%a4%ba-2" data-toc-link="提示-2">提示</a>
+        </li>
+        
+        <li class="toc-item level-4">
+          <a href="#%e6%b5%81%e9%87%8f%e4%b8%8a%e6%8a%a5%e5%8e%9f%e7%90%86" data-toc-link="流量上报原理">流量上报原理</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#%e4%b8%bb%e5%8a%a8%e6%96%ad%e5%bc%80%e7%94%a8%e6%88%b7%e8%bf%9e%e6%8e%a5" data-toc-link="主动断开用户连接">主动断开用户连接</a>
+        </li>
+        
+        <li class="toc-item level-4">
+          <a href="#%e6%8e%a7%e5%88%b6%e6%8e%a5%e5%8f%a3%e8%af%b7%e6%b1%82%e8%af%b4%e6%98%8e" data-toc-link="控制接口请求说明">控制接口请求说明</a>
+        </li>
+        
+        <li class="toc-item level-4">
+          <a href="#%e6%8e%a7%e5%88%b6%e6%8e%a5%e5%8f%a3%e8%bf%94%e5%9b%9e%e6%95%b0%e6%8d%ae%e8%af%b4%e6%98%8e" data-toc-link="控制接口返回数据说明">控制接口返回数据说明</a>
+        </li>
+        
+        <li class="toc-item level-4">
+          <a href="#%e7%a4%ba%e4%be%8b-2" data-toc-link="示例-2">示例</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#%e4%bd%bf%e7%94%a8%e4%bb%a3%e7%90%86" data-toc-link="使用代理">使用代理</a>
+        </li>
+        
+      </ul>
+      
+    </div>
+  </aside>
+</div>
+
+
+  
+  <div class="search-modal" id="searchModal" aria-hidden="true">
+    <div class="search-backdrop" data-close-search></div>
+    <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search">
+      <div class="search-input-bar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" id="searchInput" placeholder="输入关键词或参数名（如 --server-keys、--auth-timeout、bridge、sps）" autocomplete="off" spellcheck="false">
+        <button type="button" class="search-clear" id="searchClearBtn" hidden>清空</button>
+        <button type="button" class="search-esc" data-close-search>ESC</button>
+      </div>
+      <div class="search-results" id="searchResults" data-empty-text="输入关键词或参数开始检索，支持参数名优先匹配。">
+        <div class="search-empty">输入关键词或参数开始检索，支持参数名优先匹配。</div>
+      </div>
+      <div class="search-footer">
+        <span><kbd>↑</kbd><kbd>↓</kbd> Navigate</span>
+        <span><kbd>Enter</kbd> Open</span>
+        <span><kbd>Esc</kbd> Close</span>
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close">✕</button>
+    <img id="lightboxImg" src="" alt="">
+  </div>
+
+  <button type="button" class="back-top" id="backTopBtn" aria-label="Back to top">↑</button>
+
+  <script src="/goproxy/assets/app.js"></script>
+</body>
+</html>

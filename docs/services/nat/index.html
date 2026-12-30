@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>4.内网穿透 | GOPROXY 使用手册</title>
+  <meta name="description" content="核心服务 - 4.内网穿透">
+  <link rel="icon" href="/goproxy/doc/images/logo2.png">
+  
+  <link rel="alternate" hreflang="zh-CN" href="/goproxy/services/nat/">
+  <link rel="alternate" hreflang="en" href="/goproxy/en/services/nat/">
+  <link rel="alternate" hreflang="x-default" href="/goproxy/services/nat/">
+  
+  
+  <script>
+    (function () {
+      var saved = localStorage.getItem('goproxy-docs-theme');
+      var valid = ['light', 'dark', 'ocean', 'sepia'];
+      if (saved && valid.indexOf(saved) !== -1) {
+        document.documentElement.setAttribute('data-theme', saved);
+      } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="/goproxy/assets/style.css">
+</head>
+<body data-base-url="/goproxy/" data-search-index="/goproxy/search-index.json" data-lang="zh">
+  <div class="read-progress" id="readProgress"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        
+        <button type="button" class="icon-btn mobile-only" id="mobileMenuBtn" aria-label="Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        
+        <a class="brand" href="/goproxy/">
+          <img src="/goproxy/doc/images/logo2.png" alt="GOPROXY" class="brand-logo">
+          <span class="brand-name">GOPROXY</span>
+          <span class="brand-badge">手册</span>
+        </a>
+        <nav class="top-nav" aria-label="Main Navigation">
+          
+            
+            <a href="/goproxy/guide/install/" class="">快速开始</a>
+            
+          
+            
+            <a href="/goproxy/services/http/" class="active">核心服务</a>
+            
+          
+            
+            <a href="/goproxy/features/kcp/" class="">通用能力</a>
+            
+          
+            
+            <a href="/goproxy/scenarios/dial-vps/" class="">典型用法</a>
+            
+          
+          <a href="https://www.goproxy.win/" target="_blank" rel="noopener">官网 ↗</a>
+          
+        </nav>
+      </div>
+
+      <div class="topbar-right">
+        <button type="button" class="search-trigger" id="openSearchBtn" aria-label="搜索手册 / 参数...">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="search-trigger-text">搜索手册 / 参数...</span>
+          <kbd class="search-kbd">⌘K</kbd>
+        </button>
+
+        
+        <a class="lang-switch-btn" href="/goproxy/en/services/nat/" data-switch-lang="en" title="Switch Language">EN</a>
+        
+
+        <div class="theme-switcher" id="themeSwitcher">
+          <button type="button" class="theme-btn" id="themeMenuBtn" aria-label="Theme" aria-haspopup="true" aria-expanded="false">
+            <span class="theme-dot" id="currentThemeDot"></span>
+            <span class="theme-label" id="currentThemeLabel">晴空</span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="theme-popover" id="themePopover" role="menu">
+            <button type="button" class="theme-opt" data-set-theme="light" role="menuitem">
+              <span class="swatch swatch-light"></span>
+              <span><strong>晴空 / Light</strong><small>Clean White</small></span>
+            </button>
+            <button type="button" class="theme-opt" data-set-theme="dark" role="menuitem">
+              <span class="swatch swatch-dark"></span>
+              <span><strong>暗夜 / Dark</strong><small>Deep Slate</small></span>
+            </button>
+            <button type="button" class="theme-opt" data-set-theme="ocean" role="menuitem">
+              <span class="swatch swatch-ocean"></span>
+              <span><strong>深海 / Ocean</strong><small>Nord Cyan</small></span>
+            </button>
+            <button type="button" class="theme-opt" data-set-theme="sepia" role="menuitem">
+              <span class="swatch swatch-sepia"></span>
+              <span><strong>暖纸 / Sepia</strong><small>Warm Paper</small></span>
+            </button>
+          </div>
+        </div>
+
+        <a class="icon-btn" href="https://github.com/snail007/goproxy" target="_blank" rel="noopener" aria-label="GitHub">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.18-.02-2.14-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.69 1.24 3.35.95.1-.74.4-1.24.73-1.53-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.66.79.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  
+<div class="doc-shell">
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <aside class="sidebar" id="sidebar" aria-label="Sidebar">
+    <div class="sidebar-scroll">
+      
+      <div class="side-group">
+        <div class="side-group-title">快速开始</div>
+        <ul class="side-list">
+          
+          <li>
+            <a class="side-link " href="/goproxy/guide/install/">
+              如何安装
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/guide/editions/">
+              免费版、商业版说明与 FAQ
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/guide/faq/">
+              常见问题解答（FAQ）
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/guide/first-start/">
+              首次使用必看
+            </a>
+          </li>
+          
+        </ul>
+      </div>
+      
+      <div class="side-group">
+        <div class="side-group-title">核心服务</div>
+        <ul class="side-list">
+          
+          <li>
+            <a class="side-link " href="/goproxy/services/http/">
+              1. HTTP 代理
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/services/tcp/">
+              2. TCP 代理
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/services/udp/">
+              3. UDP 代理
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link active" href="/goproxy/services/nat/">
+              4. 内网穿透
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/services/socks5/">
+              5. SOCKS5 代理
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/services/sps/">
+              6. SPS 协议转换
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/services/dns/">
+              8. 安全 DNS
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/services/cluster/">
+              11. 集群管理
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/services/reverse-proxy/">
+              12. HTTP/HTTPS 网站反向代理
+            </a>
+          </li>
+          
+        </ul>
+      </div>
+      
+      <div class="side-group">
+        <div class="side-group-title">通用能力</div>
+        <ul class="side-list">
+          
+          <li>
+            <a class="side-link " href="/goproxy/features/kcp/">
+              7. KCP 配置
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/features/api-auth/">
+              9. API 认证、限速与限流
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/features/local-auth/">
+              10. 本地认证、限速与控并发
+            </a>
+          </li>
+          
+        </ul>
+      </div>
+      
+      <div class="side-group">
+        <div class="side-group-title">典型用法</div>
+        <ul class="side-list">
+          
+          <li>
+            <a class="side-link " href="/goproxy/scenarios/dial-vps/">
+              13. 拨号 VPS
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/scenarios/multi-ip-vps/">
+              14. 多 IP 的 VPS
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/scenarios/dial-vps-cluster/">
+              15. 拨号的 VPS 集群
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/scenarios/luminati/">
+              16. 对接 Luminati
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/scenarios/auth-to-noauth/">
+              17. 认证转为无认证
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/scenarios/mirror-site/">
+              18. 镜像网站
+            </a>
+          </li>
+          
+        </ul>
+      </div>
+      
+    </div>
+  </aside>
+
+  <main class="doc-main">
+    <div class="doc-container">
+      <div class="doc-meta-bar">
+        <div class="breadcrumb">
+          <a href="/goproxy/">首页</a>
+          <span>/</span>
+          <span>核心服务</span>
+          <span>/</span>
+          <span class="current">4. 内网穿透</span>
+        </div>
+        <div class="meta-pills">
+          <span class="meta-pill">约 15905 字</span>
+          <span class="meta-pill">预计阅读 37 分钟</span>
+          
+        </div>
+      </div>
+
+      
+      <div class="flag-bar">
+        <span class="flag-bar-label">本页参数：</span>
+        <div class="flag-chips">
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="-p">-p</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="-C">-C</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="-K">-K</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="-r">-r</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="-P">-P</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="--udp">--udp</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="-J">-J</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="--http-host">--http-host</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="--server-id">--server-id</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="--p2p">--p2p</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="--auth-url">--auth-url</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="--server-keys">--server-keys</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="--server-key">--server-key</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="--client-keys">--client-keys</button>
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+        </div>
+      </div>
+      
+
+      <article class="prose" id="docContent">
+        <h1 id="4">4.内网穿透</h1>
+<h3 id="4-1-原理说明">4.1、原理说明</h3>
+<p>内网穿透，分为两个版本，“多链接版本”和“多路复用版本”，一般像web服务这种不是长时间连接的服务建议用“多链接版本”，如果是要保持长时间连接建议使用“多路复用版本”。</p>
+<ol>
+<li>多链接版本，对应的子命令是tserver，tclient，tbridge。</li>
+<li>多路复用版本，对应的子命令是server，client，bridge。</li>
+<li>多链接版本和多路复用版本的参数和使用方式完全一样。</li>
+<li>多路复用版本的server，client可以开启压缩传输，参数是--c。</li>
+<li>server，client要么都开启压缩，要么都不开启，不能只开一个。</li>
+</ol>
+<p>下面的教程以“多路复用版本”为例子，说明使用方法。<br>
+内网穿透由三部分组成:client端，server端，bridge端；client和server主动连接bridge端进行桥接。</p>
+<h3 id="4-2-tcp普通用法">4.2、TCP普通用法</h3>
+<p>背景:</p>
+<ul>
+<li>公司机器A提供了web服务80端口</li>
+<li>有VPS一个，公网IP:22.22.22.22</li>
+</ul>
+<p>需求:<br>
+在家里能够通过访问VPS的28080端口访问到公司机器A的80端口</p>
+<p>步骤:</p>
+<ol>
+<li>
+<p>在vps上执行<br>
+<code>proxy bridge -p &quot;:33080&quot; -C proxy.crt -K proxy.key</code><br>
+<code>proxy server -r &quot;:28080@:80&quot; -P &quot;127.0.0.1:33080&quot; -C proxy.crt -K proxy.key</code></p>
+</li>
+<li>
+<p>在公司机器A上面执行<br>
+<code>proxy client -P &quot;22.22.22.22:33080&quot; -C proxy.crt -K proxy.key</code></p>
+</li>
+<li>
+<p>完成</p>
+</li>
+</ol>
+<h3 id="4-3-微信接口本地开发">4.3、微信接口本地开发</h3>
+<p>背景:</p>
+<ul>
+<li>自己的笔记本提供了nginx服务80端口</li>
+<li>有VPS一个，公网IP:22.22.22.22</li>
+</ul>
+<p>需求:<br>
+在微信的开发帐号的网页回调接口配置里面填写地址:http://22.22.22.22/calback.php<br>
+然后就可以访问到笔记本的80端口下面的calback.php，如果需要绑定域名，可以用自己的域名<br>
+比如:wx-dev.xxx.com解析到22.22.22.22，然后在自己笔记本的nginx里<br>
+配置域名wx-dev.xxx.com到具体的目录即可。</p>
+<p>步骤:</p>
+<ol>
+<li>
+<p>在vps上执行，确保vps的80端口没被其它程序占用。<br>
+<code>proxy bridge -p &quot;:33080&quot; -C proxy.crt -K proxy.key</code><br>
+<code>proxy server -r &quot;:80@:80&quot; -P &quot;22.22.22.22:33080&quot; -C proxy.crt -K proxy.key</code></p>
+</li>
+<li>
+<p>在自己笔记本上面执行<br>
+<code>proxy client -P &quot;22.22.22.22:33080&quot; -C proxy.crt -K proxy.key</code></p>
+</li>
+<li>
+<p>完成</p>
+</li>
+</ol>
+<h3 id="4-4-udp普通用法">4.4、UDP普通用法</h3>
+<p>背景:</p>
+<ul>
+<li>公司机器A提供了DNS解析服务，UDP:53端口</li>
+<li>有VPS一个，公网IP:22.22.22.22</li>
+</ul>
+<p>需求:<br>
+在家里能够通过设置本地dns为22.22.22.22，使用公司机器A进行域名解析服务。</p>
+<p>步骤:</p>
+<ol>
+<li>
+<p>在vps上执行<br>
+<code>proxy bridge -p &quot;:33080&quot; -C proxy.crt -K proxy.key</code><br>
+<code>proxy server --udp -r &quot;:53@:53&quot; -P &quot;127.0.0.1:33080&quot; -C proxy.crt -K proxy.key</code></p>
+</li>
+<li>
+<p>在公司机器A上面执行<br>
+<code>proxy client -P &quot;22.22.22.22:33080&quot; -C proxy.crt -K proxy.key</code></p>
+</li>
+<li>
+<p>完成</p>
+</li>
+</ol>
+<h3 id="4-5-高级用法一">4.5、高级用法一</h3>
+<p>背景:</p>
+<ul>
+<li>公司机器A提供了web服务80端口</li>
+<li>有VPS一个，公网IP:22.22.22.22</li>
+</ul>
+<p>需求:<br>
+为了安全，不想在VPS上能够访问到公司机器A，在家里能够通过访问本机的28080端口，<br>
+通过加密隧道访问到公司机器A的80端口。</p>
+<p>步骤:</p>
+<ol>
+<li>
+<p>在vps上执行<br>
+<code>proxy bridge -p &quot;:33080&quot; -C proxy.crt -K proxy.key</code></p>
+</li>
+<li>
+<p>在公司机器A上面执行<br>
+<code>proxy client -P &quot;22.22.22.22:33080&quot; -C proxy.crt -K proxy.key</code></p>
+</li>
+<li>
+<p>在家里电脑上执行<br>
+<code>proxy server -r &quot;:28080@:80&quot; -P &quot;22.22.22.22:33080&quot; -C proxy.crt -K proxy.key</code></p>
+</li>
+<li>
+<p>完成</p>
+</li>
+</ol>
+<h3 id="4-6-高级用法二">4.6、高级用法二</h3>
+<p>提示:<br>
+如果同时有多个client连接到同一个bridge，需要指定不同的key，可以通过--k参数设定，--k可以是任意唯一字符串，<br>
+只要在同一个bridge上唯一即可。<br>
+server连接到bridge的时候，如果同时有多个client连接到同一个bridge，需要使用--k参数选择client。<br>
+暴露多个端口重复-r参数即可.-r格式是:&quot;本地IP:本地端口@clientHOST:client端口&quot;。</p>
+<p>背景:</p>
+<ul>
+<li>公司机器A提供了web服务80端口，ftp服务21端口</li>
+<li>有VPS一个，公网IP:22.22.22.22</li>
+</ul>
+<p>需求:<br>
+在家里能够通过访问VPS的28080端口访问到公司机器A的80端口<br>
+在家里能够通过访问VPS的29090端口访问到公司机器A的21端口</p>
+<p>步骤:</p>
+<ol>
+<li>
+<p>在vps上执行<br>
+<code>proxy bridge -p &quot;:33080&quot; -C proxy.crt -K proxy.key</code><br>
+<code>proxy server -r &quot;:28080@:80&quot; -r &quot;:29090@:21&quot; --k test -P &quot;127.0.0.1:33080&quot; -C proxy.crt -K proxy.key</code></p>
+</li>
+<li>
+<p>在公司机器A上面执行<br>
+<code>proxy client --k test -P &quot;22.22.22.22:33080&quot; -C proxy.crt -K proxy.key</code></p>
+</li>
+<li>
+<p>完成</p>
+</li>
+</ol>
+<h3 id="4-7-server的-r参数">4.7.server的-r参数</h3>
+<p>-r完整格式是:<code>PROTOCOL://LOCAL_IP:LOCAL_PORT@[CLIENT_KEY]CLIENT_LOCAL_HOST:CLIENT_LOCAL_PORT</code></p>
+<p>4.7.1.协议PROTOCOL:tcp、udp、ptcp、pudp。<br>
+比如: <code>-r &quot;udp://:10053@:53&quot; -r &quot;tcp://:10800@:1080&quot; -r &quot;:8080@:80&quot;</code><br>
+如果指定了--udp参数，PROTOCOL默认为udp，那么:<code>-r &quot;:8080@:80&quot;</code>默认为udp;<br>
+如果没有指定--udp参数，PROTOCOL默认为tcp，那么:<code>-r &quot;:8080@:80&quot;</code>默认为tcp;</p>
+<p>4.7.2.CLIENT_KEY:默认是default。<br>
+比如: -r &quot;udp://:10053@[test1]:53&quot; -r &quot;tcp://:10800@[test2]:1080&quot; -r &quot;:8080@:80&quot;<br>
+如果指定了--k参数，比如--k test，那么:<code>-r &quot;:8080@:80&quot;</code>CLIENT_KEY默认为test;<br>
+如果没有指定--k参数，那么:<code>-r &quot;:8080@:80&quot;</code>CLIENT_KEY默认为default;</p>
+<p>4.7.3.LOCAL_IP为空默认是:<code>0.0.0.0</code>，CLIENT_LOCAL_HOST为空默认是:<code>127.0.0.1</code>;</p>
+<h3 id="4-8-server和client通过代理连接bridge">4.8.server和client通过代理连接bridge</h3>
+<p>有时候server或者client所在的网络不能直接访问外网，需要通过一个https或者socks5代理才能上网，那么这个时候<br>
+-J参数就可以帮助你让server或者client通过https或者socks5代理去连接bridge。<br>
+-J参数格式如下:</p>
+<p>https代理写法:<br>
+代理需要认证，用户名:username 密码:password<br>
+https://username:password@host:port<br>
+代理不需要认证<br>
+https://host:port</p>
+<p>socks5代理写法:<br>
+代理需要认证，用户名:username 密码:password<br>
+socks5://username:password@host:port<br>
+代理不需要认证<br>
+socks5://host:port</p>
+<p>host:代理的IP或者域名<br>
+port:代理的端口</p>
+<h3 id="4-9-内网穿透http服务">4.9.内网穿透HTTP服务</h3>
+<p>通常HTTP请求客户端会使用server的ip和端口去设置HOST字段，但是与期望的后端实际HOST不一样，这样就造成了tcp是通的， 但后端依赖HOST字段定位虚拟主机就不能工作.现在用<code>--http-host</code>
+参数强制设置http头部的HOST字段值为后端实际的域名和端口即可轻松解决,另外使用了<code>--http-host</code>参数之后,会在每个HTTP请求的头部增加两个头部 <code>X-Forwarded-For</code> 和 <code>X-Real-IP</code>
+值是客户端IP, 这样后端http服务就能方便的获取用户端真实IP地址。</p>
+<p><code>server</code>的--http-host参数格式如下:</p>
+<p><code>--http-host www.test.com:80@2200</code>，如果server监听多个端口，只需要重复<code>--http-host</code>参数设置每个端口的HOST即可。</p>
+<p>实例:</p>
+<p>比如client本地nginx，127.0.0.1:80提供了web服务，其中绑定了一个域名<code>local.com</code>。</p>
+<p>那么server的启动参数可以如下:</p>
+<p><code>proxy server -P :30000 -r :2500@127.0.0.1:80 --http-host local.com@2500</code></p>
+<p>解释:</p>
+<p><code>-r :2500@127.0.0.1:80</code> 和 <code>--http-host local.com:80@2500</code> 里面的2500端口是server本地监听的端口</p>
+<p>当使用http协议请求server的ip:2500端口的时候，http的头部HOST字段就会被设置为<code>local.com</code>。</p>
+<p>另外只有设置了<code>--http-host</code>参数</p>
+<h3 id="4-10-关于流量统计">4.10 关于流量统计</h3>
+<p>如果单独启动一个server对接上级是proxy-admin控制面板，需要在上级控制面板里面新建一个映射，获得个映射规则的ID，</p>
+<p>然后启动server的时候加上参数 --server-id=映射规则的ID 才能统计到流量。</p>
+<h3 id="4-11-关于p2p">4.11 关于p2p</h3>
+<p>内网穿透支持在server和client网络情况满足的情况下，server和client之间通过p2p直接连接，开启方法是：</p>
+<p>在启动bridge，server，client到时候都加上<code>--p2p</code>参数即可。server的-r参数可以针对端口是否启用p2p（ptcp和pudp）。</p>
+<p>如果server和client之间p2p打洞失败，那么会自动切换使用bridge中转传输数据。</p>
+<h3 id="4-12-客户端key白名单">4.12 客户端key白名单</h3>
+<p>内网穿透bridge可以设置客户端key白名单，参数是--client-keys，格式可以是：</p>
+<p>a.文件名,文件内容一行一个客户端key只能包含数字字母下划线，也就是客户端启动参数--k的值，只有客户端key在此白名单的客户端才能连接。# 开头的行，为注释。</p>
+<p>b.“base64://”开头的base64编码的上面a说明的文件内容，比如：base64://ajfpoajsdfa=</p>
+<p>c.”str://“开头的英文逗号分割的多个key，比如：str://default,company,school</p>
+<p>默认是空，允许所有key。</p>
+<h3 id="4-13-bridge的server-key白名单与认证api">4.13 bridge的server key白名单与认证API</h3>
+<p><code>要求版本：bridge、server和SPS &gt;= v15.4</code>。</p>
+<p>bridge的server认证与HTTP/SOCKS5/SPS代理的BasicAuth完全独立，不复用其用户、密码、缓存或生命周期。</p>
+<h4 id="认证开关与key要求">认证开关与key要求</h4>
+<p>bridge根据<code>--auth-url</code>和<code>--server-keys</code>是否非空决定server认证模式：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th><code>--auth-url</code></th>
+<th><code>--server-keys</code></th>
+<th>server/SPS是否必须传<code>--server-key</code></th>
+<th>是否请求HTTP认证API</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>空</td>
+<td>空</td>
+<td>否，使用旧协议兼容模式</td>
+<td>否</td>
+</tr>
+<tr>
+<td>空</td>
+<td>非空</td>
+<td>是，先校验server key白名单</td>
+<td>否</td>
+</tr>
+<tr>
+<td>非空</td>
+<td>空</td>
+<td>是，由认证API决定是否允许</td>
+<td>是</td>
+</tr>
+<tr>
+<td>非空</td>
+<td>非空</td>
+<td>是，白名单通过后再请求认证API</td>
+<td>是</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>--client-keys</code>仍然是独立的client key白名单，不会单独开启server认证。只要<code>--auth-url</code>或<code>--server-keys</code>任一非空，普通server和SPS就必须通过<code>--server-key</code>发送非空server key。</p>
+<p><code>--server-keys</code>格式与<code>--client-keys</code>相同，支持以下三种形式：</p>
+<ol>
+<li>文件路径，文件中每行一个key，以<code>#</code>开头的行是注释。</li>
+<li><code>base64://</code>加上文件内容的Base64编码。</li>
+<li><code>str://</code>加上英文逗号分隔的key，例如<code>str://server-a,server-b</code>。</li>
+</ol>
+<h4 id="完整启动示例">完整启动示例</h4>
+<p>仅使用静态client/server key白名单：</p>
+<div class="code-card"><div class="code-card-bar"><span class="code-lang">BASH</span><button type="button" class="code-copy-btn" data-copy-code>复制</button></div><pre><code class="language-bash"># 公网bridge
+proxy bridge -t tcp -p :33080 \
+  --client-keys &quot;str://client-a&quot; \
+  --server-keys &quot;str://server-a&quot;
+
+# 内网目标所在机器
+proxy client -T tcp -P bridge.example.com:33080 \
+  --k client-a -n 10
+
+# 对外暴露本地28080端口，并转发到client所在网络的127.0.0.1:8080
+proxy server -T tcp -P bridge.example.com:33080 \
+  --k client-a --server-key server-a -n 10 \
+  -r &quot;tcp://:28080@[client-a]127.0.0.1:8080&quot;
+</code></pre></div>
+<p>使用商业版bridge HTTP认证API。此示例不配置<code>--server-keys</code>，因此server key完全由API判断；如需本地预过滤，可以同时增加<code>--server-keys</code>：</p>
+<div class="code-card"><div class="code-card-bar"><span class="code-lang">BASH</span><button type="button" class="code-copy-btn" data-copy-code>复制</button></div><pre><code class="language-bash">proxy bridge -t tcp -p :33080 \
+  --auth-url &quot;https://auth.example.com/bridge-auth?tenant=acme&quot; \
+  --auth-code 204 --auth-timeout 3000 --auth-retry 1 \
+  --auth-cache 30 --auth-fail-cache 5
+
+proxy client -T tcp -P bridge.example.com:33080 \
+  --k client-a -n 10
+
+proxy server -T tcp -P bridge.example.com:33080 \
+  --k client-a --server-key server-a -n 10 \
+  -r &quot;tcp://:28080@[client-a]127.0.0.1:8080&quot;
+</code></pre></div>
+<p>SPS通过自己的代理认证API动态选择bridge upstream时，同样使用<code>--server-key</code>连接bridge：</p>
+<div class="code-card"><div class="code-card-bar"><span class="code-lang">BASH</span><button type="button" class="code-copy-btn" data-copy-code>复制</button></div><pre><code class="language-bash">proxy sps -t tcp -p :18080 -T tcp -S http \
+  --auth-url &quot;https://auth.example.com/sps-auth&quot; \
+  --auth-code 204 --session-count 10 \
+  --server-key server-a
+</code></pre></div>
+<p>SPS认证API返回TCP bridge：</p>
+<div class="code-card"><div class="code-card-bar"><span class="code-lang">HTTP</span><button type="button" class="code-copy-btn" data-copy-code>复制</button></div><pre><code class="language-http">HTTP/1.1 204 No Content
+Upstream: bridge://bridge.example.com:33080?client-key=client-a
+</code></pre></div>
+<p>返回带完整参数的WS bridge：</p>
+<div class="code-card"><div class="code-card-bar"><span class="code-lang">HTTP</span><button type="button" class="code-copy-btn" data-copy-code>复制</button></div><pre><code class="language-http">HTTP/1.1 204 No Content
+Upstream: bridgews://bridge.example.com:33081/bridge?client-key=client-a&amp;m=aes-192-cfb&amp;k=ws-secret&amp;edge=mobile
+</code></pre></div>
+<p>bridge upstream URL支持的全部组成项如下：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>组成项</th>
+<th>是否必填</th>
+<th>适用传输</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>scheme</td>
+<td>是</td>
+<td>TCP、WS</td>
+<td>TCP使用<code>bridge</code>，别名为<code>bridgetcp</code>、<code>bridge+tcp</code>；WS使用<code>bridgews</code>，别名为<code>bridge+ws</code></td>
+</tr>
+<tr>
+<td>host</td>
+<td>是</td>
+<td>TCP、WS</td>
+<td>bridge的域名或IP；IPv6需要写成<code>[::1]</code></td>
+</tr>
+<tr>
+<td>port</td>
+<td>是</td>
+<td>TCP、WS</td>
+<td>bridge监听端口，不能省略</td>
+</tr>
+<tr>
+<td>URL用户名</td>
+<td>否</td>
+<td>TCP、WS</td>
+<td><code>bridge://client-a@host:port</code>是<code>client-key</code>的替代写法；同时存在时查询参数优先</td>
+</tr>
+<tr>
+<td>path</td>
+<td>否</td>
+<td>WS</td>
+<td>WS握手路径，例如<code>/bridge</code>；省略时使用<code>/</code></td>
+</tr>
+<tr>
+<td><code>client-key</code></td>
+<td>是</td>
+<td>TCP、WS</td>
+<td>目标client的<code>--k</code>；未设置时才读取URL用户名</td>
+</tr>
+<tr>
+<td><code>m</code></td>
+<td>否</td>
+<td>WS</td>
+<td>WS流加密方法，默认<code>aes-192-cfb</code>，应与bridge的<code>--ws-method</code>一致</td>
+</tr>
+<tr>
+<td><code>k</code></td>
+<td>否</td>
+<td>WS</td>
+<td>WS流加密密码，默认<code>snail007/goproxy</code>，应与bridge的<code>--ws-password</code>一致</td>
+</tr>
+<tr>
+<td>其它查询参数</td>
+<td>否</td>
+<td>WS</td>
+<td>除<code>client-key</code>、<code>m</code>、<code>k</code>外，其余参数原样传入WS握手，例如<code>edge=mobile</code></td>
+</tr>
+<tr>
+<td><code>weight</code></td>
+<td>否</td>
+<td>TCP、WS</td>
+<td>仅API一次返回多个<code>;</code>分隔的upstream时用于权重选择；使用权重时每个upstream都必须设置大于0的值</td>
+</tr>
+</tbody>
+</table></div>
+<p>多个TCP bridge按权重选择的返回示例：</p>
+<div class="code-card"><div class="code-card-bar"><span class="code-lang">HTTP</span><button type="button" class="code-copy-btn" data-copy-code>复制</button></div><pre><code class="language-http">HTTP/1.1 204 No Content
+Upstream: bridge://bridge-a.example.com:33080?client-key=client-a&amp;weight=20;bridge://bridge-b.example.com:33080?client-key=client-a&amp;weight=10
+</code></pre></div>
+<p><code>--server-key</code>、<code>--session-count</code>和<code>--timeout</code>是SPS进程级参数，不写入<code>Upstream</code> URL。普通代理upstream的<code>parent-type</code>、<code>parent-ws-method</code>、<code>parent-ws-password</code>、<code>parent-tls-single</code>、<code>ca</code>、<code>cert</code>、<code>key</code>和<code>luminati</code>也不是bridge控制参数。bridge upstream只支持TCP业务流量以及TCP、WS两种bridge传输，不支持UDP、TLS、WSS和KCP。</p>
+<p>SPS命令上的<code>--auth-url</code>负责代理用户认证和动态选择upstream；bridge命令上的<code>--auth-url</code>负责bridge session/stream认证。它们是两个独立调用点，可以由同一个HTTP服务使用不同路径实现。</p>
+<h4 id="bridge认证api协议">bridge认证API协议</h4>
+<p>bridge认证API参数只在商业版中注册，包括<code>--auth-url</code>、<code>--auth-log</code>、<code>--auth-timeout</code>、<code>--auth-code</code>、<code>--auth-retry</code>、<code>--auth-cache</code>、<code>--auth-fail-cache</code>和<code>--auth-proxy</code>。</p>
+<p>bridge使用GET请求访问<code>--auth-url</code>。HTTP状态码等于<code>--auth-code</code>（默认204）表示允许；其它状态码、请求错误或超时都表示拒绝。响应不要求JSON或响应体。</p>
+<p>每条完整链路包含以下四类认证事件：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th><code>event</code></th>
+<th>触发时机</th>
+<th>主要key</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>client_session</code></td>
+<td>client建立复用session</td>
+<td><code>client_key</code></td>
+<td>此时还没有server，<code>server_key</code>为空</td>
+</tr>
+<tr>
+<td><code>server_session</code></td>
+<td>server/SPS建立复用session</td>
+<td><code>server_key</code></td>
+<td>普通server同时携带<code>client_key</code>；SPS尚未选择client时该字段为空</td>
+</tr>
+<tr>
+<td><code>server_stream</code></td>
+<td>server打开业务stream</td>
+<td><code>server_key</code>和<code>client_key</code></td>
+<td>携带目标地址及server session关联ID</td>
+</tr>
+<tr>
+<td><code>client_stream</code></td>
+<td>bridge准备向client打开stream</td>
+<td><code>client_key</code>和<code>server_key</code></td>
+<td>携带client/server两侧session关联ID</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>role</code>为<code>client</code>或<code>server</code>，<code>stage</code>为<code>session</code>或<code>stream</code>，<code>event</code>等于两者以下划线连接，例如<code>server_stream</code>。启用成功缓存后，重复事件可能直接使用缓存而不访问API。</p>
+<h4 id="api代码示例">API代码示例</h4>
+<p>下面两个Go handler分别处理bridge认证和SPS代理认证。两者使用独立的认证数据和判断逻辑；示例中的map可以替换为数据库或内部权限服务。</p>
+<p>bridge的<code>--auth-url</code>指向<code>/bridge-auth</code>。该handler校验事件与角色的关系，并分别判断client key和server key：</p>
+<div class="code-card"><div class="code-card-bar"><span class="code-lang">GO</span><button type="button" class="code-copy-btn" data-copy-code>复制</button></div><pre><code class="language-go">import (
+    &quot;log&quot;
+    &quot;net/http&quot;
+)
+
+var bridgeClientKeys = map[string]bool{&quot;client-a&quot;: true}
+var bridgeServerKeys = map[string]bool{&quot;server-a&quot;: true}
+
+func bridgeAuth(w http.ResponseWriter, r *http.Request) {
+    if r.Method != http.MethodGet {
+        w.Header().Set(&quot;Allow&quot;, http.MethodGet)
+        http.Error(w, &quot;method not allowed&quot;, http.StatusMethodNotAllowed)
+        return
+    }
+
+    q := r.URL.Query()
+    if q.Get(&quot;service&quot;) != &quot;bridge&quot; || q.Get(&quot;protocol_version&quot;) != &quot;1&quot; {
+        http.Error(w, &quot;bad request&quot;, http.StatusBadRequest)
+        return
+    }
+
+    event := q.Get(&quot;event&quot;)
+    key := q.Get(&quot;key&quot;)
+    clientKey := q.Get(&quot;client_key&quot;)
+    serverKey := q.Get(&quot;server_key&quot;)
+    targetKey := q.Get(&quot;target_key&quot;)
+    shapeOK := event == q.Get(&quot;role&quot;)+&quot;_&quot;+q.Get(&quot;stage&quot;)
+    clientOK := bridgeClientKeys[clientKey]
+    serverOK := bridgeServerKeys[serverKey]
+    isSPS := q.Get(&quot;sps&quot;) == &quot;1&quot;
+    allowed := false
+
+    switch event {
+    case &quot;client_session&quot;:
+        allowed = shapeOK &amp;&amp; key == clientKey &amp;&amp; clientOK
+    case &quot;server_session&quot;:
+        allowed = shapeOK &amp;&amp; key == serverKey &amp;&amp; serverOK &amp;&amp;
+            (isSPS || (clientOK &amp;&amp; targetKey == clientKey))
+    case &quot;server_stream&quot;:
+        allowed = shapeOK &amp;&amp; key == serverKey &amp;&amp; serverOK &amp;&amp;
+            clientOK &amp;&amp; targetKey == clientKey
+    case &quot;client_stream&quot;:
+        allowed = shapeOK &amp;&amp; key == clientKey &amp;&amp; clientOK &amp;&amp;
+            serverOK &amp;&amp; targetKey == serverKey
+    default:
+        http.Error(w, &quot;unknown event&quot;, http.StatusBadRequest)
+        return
+    }
+
+    log.Printf(&quot;event=%s allowed=%t request_id=%s machine_id=%s session_id=%s stream_id=%s&quot;,
+        event, allowed, q.Get(&quot;request_id&quot;), q.Get(&quot;machine_id&quot;),
+        q.Get(&quot;session_id&quot;), q.Get(&quot;stream_id&quot;))
+    if !allowed {
+        http.Error(w, &quot;forbidden&quot;, http.StatusForbidden)
+        return
+    }
+    w.WriteHeader(http.StatusNoContent)
+}
+</code></pre></div>
+<p>SPS的<code>--auth-url</code>指向独立的<code>/sps-auth</code>。这个handler验证代理用户名和密码，再通过<code>Upstream</code>响应头选择bridge及client key：</p>
+<div class="code-card"><div class="code-card-bar"><span class="code-lang">GO</span><button type="button" class="code-copy-btn" data-copy-code>复制</button></div><pre><code class="language-go">import &quot;net/http&quot;
+
+type spsAccount struct {
+    password string
+    upstream string
+}
+
+var spsUsers = map[string]spsAccount{
+    &quot;alice&quot;: {
+        password: &quot;secret&quot;,
+        upstream: &quot;bridge://bridge.example.com:33080?client-key=client-a&quot;,
+    },
+    &quot;bob&quot;: {
+        password: &quot;secret&quot;,
+        upstream: &quot;bridgews://bridge.example.com:33081/bridge?client-key=client-a&amp;m=aes-192-cfb&amp;k=ws-secret&amp;edge=mobile&quot;,
+    },
+}
+
+func spsAuth(w http.ResponseWriter, r *http.Request) {
+    if r.Method != http.MethodGet {
+        w.Header().Set(&quot;Allow&quot;, http.MethodGet)
+        http.Error(w, &quot;method not allowed&quot;, http.StatusMethodNotAllowed)
+        return
+    }
+
+    q := r.URL.Query()
+    account, exists := spsUsers[q.Get(&quot;user&quot;)]
+    if !exists || account.password != q.Get(&quot;pass&quot;) {
+        http.Error(w, &quot;forbidden&quot;, http.StatusForbidden)
+        return
+    }
+
+    w.Header().Set(&quot;Upstream&quot;, account.upstream)
+    w.WriteHeader(http.StatusNoContent)
+}
+</code></pre></div>
+<p>在已有HTTP服务中分别注册<code>http.HandleFunc(&quot;/bridge-auth&quot;, bridgeAuth)</code>和<code>http.HandleFunc(&quot;/sps-auth&quot;, spsAuth)</code>。对应的proxy参数为：</p>
+<div class="code-card"><div class="code-card-bar"><span class="code-lang">BASH</span><button type="button" class="code-copy-btn" data-copy-code>复制</button></div><pre><code class="language-bash">proxy bridge -t tcp -p :33080 \
+  --auth-url &quot;https://auth.example.com/bridge-auth&quot; \
+  --auth-code 204
+
+proxy sps -t tcp -p :18080 -T tcp -S http \
+  --auth-url &quot;https://auth.example.com/sps-auth&quot; \
+  --auth-code 204 --server-key server-a
+</code></pre></div>
+<p>此SPS示例要求代理客户端提供密码<code>secret</code>：用户名<code>alice</code>返回TCP bridge，用户名<code>bob</code>返回带path、<code>client-key</code>、<code>m</code>、<code>k</code>和透传参数的WS bridge。如果SPS使用<code>--auth-nouser</code>，<code>spsAuth</code>应改为根据<code>client_addr</code>、<code>target</code>等参数选择upstream。</p>
+<h4 id="请求示例">请求示例</h4>
+<p>以下示例使用同一条链路的示例ID。为便于阅读，URL只展示每类事件最关键的字段；实际请求还会携带后文参数表中的网络、机器和请求信息。查询参数顺序不固定，特殊字符会进行URL编码。</p>
+<p><code>client/session</code>：</p>
+<div class="code-card"><div class="code-card-bar"><span class="code-lang">HTTP</span><button type="button" class="code-copy-btn" data-copy-code>复制</button></div><pre><code class="language-http">GET /bridge-auth?service=bridge&amp;protocol_version=1&amp;event=client_session&amp;role=client&amp;stage=session&amp;key=client-a&amp;client_key=client-a&amp;server_key=&amp;session_id=client-a-1&amp;session_index=1&amp;client_session_id=client-a-1&amp;client_session_index=1&amp;bridge_id=bridge-prod&amp;transport=tcp&amp;conn_type=client&amp;request_id=req-001&amp;attempt=1&amp;sps=0 HTTP/1.1
+Host: auth.example.com
+Accept: application/json
+User-Agent: goproxy-bridge-auth/commercial_15.4
+</code></pre></div>
+<p><code>server/session</code>：</p>
+<div class="code-card"><div class="code-card-bar"><span class="code-lang">HTTP</span><button type="button" class="code-copy-btn" data-copy-code>复制</button></div><pre><code class="language-http">GET /bridge-auth?service=bridge&amp;protocol_version=1&amp;event=server_session&amp;role=server&amp;stage=session&amp;key=server-a&amp;client_key=client-a&amp;server_key=server-a&amp;target_key=client-a&amp;server_id=server-prod&amp;session_id=server-session-0&amp;session_index=0&amp;server_session_id=server-session-0&amp;server_session_index=0&amp;bridge_id=bridge-prod&amp;transport=tcp&amp;conn_type=server&amp;request_id=req-002&amp;attempt=1&amp;sps=0 HTTP/1.1
+Host: auth.example.com
+Accept: application/json
+User-Agent: goproxy-bridge-auth/commercial_15.4
+</code></pre></div>
+<p>SPS的<code>server/session</code>使用<code>conn_type=sps_server&amp;sps=1</code>，由于此时还没有按stream选择client，<code>client_key</code>和<code>target_key</code>为空。</p>
+<p><code>server/stream</code>：</p>
+<div class="code-card"><div class="code-card-bar"><span class="code-lang">HTTP</span><button type="button" class="code-copy-btn" data-copy-code>复制</button></div><pre><code class="language-http">GET /bridge-auth?service=bridge&amp;protocol_version=1&amp;event=server_stream&amp;role=server&amp;stage=stream&amp;key=server-a&amp;client_key=client-a&amp;server_key=server-a&amp;target_key=client-a&amp;target=tcp%3A127.0.0.1%3A8080&amp;server_id=server-prod&amp;session_id=server-session-0&amp;server_session_id=server-session-0&amp;server_session_index=0&amp;stream_id=stream-001&amp;bridge_id=bridge-prod&amp;transport=tcp&amp;conn_type=server&amp;request_id=req-003&amp;attempt=1&amp;sps=0 HTTP/1.1
+Host: auth.example.com
+Accept: application/json
+User-Agent: goproxy-bridge-auth/commercial_15.4
+</code></pre></div>
+<p><code>client/stream</code>：</p>
+<div class="code-card"><div class="code-card-bar"><span class="code-lang">HTTP</span><button type="button" class="code-copy-btn" data-copy-code>复制</button></div><pre><code class="language-http">GET /bridge-auth?service=bridge&amp;protocol_version=1&amp;event=client_stream&amp;role=client&amp;stage=stream&amp;key=client-a&amp;client_key=client-a&amp;server_key=server-a&amp;target_key=server-a&amp;target=tcp%3A127.0.0.1%3A8080&amp;server_id=server-prod&amp;session_id=client-a-1&amp;client_session_id=client-a-1&amp;client_session_index=1&amp;server_session_id=server-session-0&amp;server_session_index=0&amp;stream_id=stream-001&amp;bridge_id=bridge-prod&amp;transport=tcp&amp;conn_type=client&amp;request_id=req-004&amp;attempt=1&amp;sps=0 HTTP/1.1
+Host: auth.example.com
+Accept: application/json
+User-Agent: goproxy-bridge-auth/commercial_15.4
+</code></pre></div>
+<h4 id="响应示例">响应示例</h4>
+<p>允许请求，默认返回204且不需要响应体：</p>
+<div class="code-card"><div class="code-card-bar"><span class="code-lang">HTTP</span><button type="button" class="code-copy-btn" data-copy-code>复制</button></div><pre><code class="language-http">HTTP/1.1 204 No Content
+Content-Length: 0
+</code></pre></div>
+<p>拒绝请求可以返回403。任何不等于<code>--auth-code</code>的状态码都会被bridge视为认证失败：</p>
+<div class="code-card"><div class="code-card-bar"><span class="code-lang">HTTP</span><button type="button" class="code-copy-btn" data-copy-code>复制</button></div><pre><code class="language-http">HTTP/1.1 403 Forbidden
+Content-Type: text/plain; charset=utf-8
+
+forbidden
+</code></pre></div>
+<h4 id="get参数">GET参数</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>类别</th>
+<th>GET参数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>事件和key</td>
+<td><code>key</code>、<code>role</code>、<code>stage</code>、<code>event</code>、<code>service</code>、<code>client_key</code>、<code>server_key</code>、<code>target_key</code>、<code>target</code>、<code>sps</code></td>
+</tr>
+<tr>
+<td>网络</td>
+<td><code>client_addr</code>、<code>client_ip</code>、<code>client_port</code>、<code>remote_addr</code>、<code>remote_ip</code>、<code>remote_port</code>、<code>local_addr</code>、<code>local_ip</code>、<code>local_port</code>、<code>transport</code>、<code>conn_type</code></td>
+</tr>
+<tr>
+<td>链路标识</td>
+<td><code>server_id</code>、<code>session_id</code>、<code>session_index</code>、<code>client_session_id</code>、<code>client_session_index</code>、<code>server_session_id</code>、<code>server_session_index</code>、<code>stream_id</code>、<code>bridge_id</code></td>
+</tr>
+<tr>
+<td>bridge机器信息</td>
+<td><code>machine_id</code>、<code>hostname</code>、<code>os</code>、<code>arch</code>、<code>cpu_count</code>、<code>pid</code>、<code>go_version</code>、<code>version</code>、<code>interface_count</code></td>
+</tr>
+<tr>
+<td>请求信息</td>
+<td><code>request_id</code>、<code>attempt</code>、<code>timestamp</code>、<code>timestamp_ms</code>、<code>protocol_version</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>key</code>是当前认证角色的主key：client事件等于<code>client_key</code>，server事件等于<code>server_key</code>。<code>client_addr</code>表示当前接入bridge的远端地址，<code>remote_*</code>提供相同信息的无歧义名称。</p>
+<p><code>machine_id</code>由bridge认证功能独立生成，不复用授权模块或业务<code>server_id</code>，也不会发送原始网卡地址和系统标识。同一bridge发出的事件使用稳定的<code>machine_id</code>；每次HTTP尝试使用新的<code>request_id</code>，并通过<code>attempt</code>标识重试次数。</p>
+<p>认证key会出现在URL查询参数中，生产环境应使用HTTPS，并避免在反向代理访问日志中明文记录完整查询字符串。</p>
+<h4 id="兼容性">兼容性</h4>
+<ol>
+<li>bridge的<code>--server-keys</code>和<code>--auth-url</code>都为空，并且server/SPS不传<code>--server-key</code>时，v15.4使用旧协议，可与v15.4之前的bridge、client、server和SPS双向混用。</li>
+<li>client注册协议没有变化，因此v15.4之前的client仍可连接启用认证的新bridge，并触发client的session/stream认证。</li>
+<li>bridge的<code>--server-keys</code>或<code>--auth-url</code>任一非空时，server/SPS必须传<code>--server-key</code>；旧server/SPS会因缺少server key被拒绝。</li>
+<li>传了<code>--server-key</code>的新版server/SPS使用v15.4认证协议，不能连接v15.4之前的bridge。升级时应先升级bridge，再升级server/SPS并启用server key。</li>
+</ol>
+<h3 id="4-14-网络nat类型判断">4.14 网络NAT类型判断</h3>
+<p>nat类型判断,方便查看网络是否支持p2p，可以执行：<code>proxy tools -a nattype</code></p>
+<h3 id="4-15-查看帮助">4.15 查看帮助</h3>
+<p><code>proxy help bridge</code><br>
+<code>proxy help server</code><br>
+<code>proxy help client</code></p>
+
+      </article>
+
+      <nav class="doc-pager" aria-label="Pagination">
+        
+        <a class="pager-card prev" href="/goproxy/services/udp/">
+          <span class="pager-dir">← 上一页</span>
+          <span class="pager-title">3. UDP 代理</span>
+        </a>
+        
+
+        
+        <a class="pager-card next" href="/goproxy/services/socks5/">
+          <span class="pager-dir">下一页 →</span>
+          <span class="pager-title">5. SOCKS5 代理</span>
+        </a>
+        
+      </nav>
+    </div>
+  </main>
+
+  <aside class="toc-aside" aria-label="TOC">
+    <div class="toc-sticky">
+      <div class="toc-title">本页目录</div>
+      
+      <ul class="toc-list" id="tocList">
+        
+        <li class="toc-item level-3">
+          <a href="#4-1-%e5%8e%9f%e7%90%86%e8%af%b4%e6%98%8e" data-toc-link="4-1-原理说明">4.1、原理说明</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#4-2-tcp%e6%99%ae%e9%80%9a%e7%94%a8%e6%b3%95" data-toc-link="4-2-tcp普通用法">4.2、TCP普通用法</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#4-3-%e5%be%ae%e4%bf%a1%e6%8e%a5%e5%8f%a3%e6%9c%ac%e5%9c%b0%e5%bc%80%e5%8f%91" data-toc-link="4-3-微信接口本地开发">4.3、微信接口本地开发</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#4-4-udp%e6%99%ae%e9%80%9a%e7%94%a8%e6%b3%95" data-toc-link="4-4-udp普通用法">4.4、UDP普通用法</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#4-5-%e9%ab%98%e7%ba%a7%e7%94%a8%e6%b3%95%e4%b8%80" data-toc-link="4-5-高级用法一">4.5、高级用法一</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#4-6-%e9%ab%98%e7%ba%a7%e7%94%a8%e6%b3%95%e4%ba%8c" data-toc-link="4-6-高级用法二">4.6、高级用法二</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#4-7-server%e7%9a%84-r%e5%8f%82%e6%95%b0" data-toc-link="4-7-server的-r参数">4.7.server的-r参数</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#4-8-server%e5%92%8cclient%e9%80%9a%e8%bf%87%e4%bb%a3%e7%90%86%e8%bf%9e%e6%8e%a5bridge" data-toc-link="4-8-server和client通过代理连接bridge">4.8.server和client通过代理连接bridge</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#4-9-%e5%86%85%e7%bd%91%e7%a9%bf%e9%80%8fhttp%e6%9c%8d%e5%8a%a1" data-toc-link="4-9-内网穿透http服务">4.9.内网穿透HTTP服务</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#4-10-%e5%85%b3%e4%ba%8e%e6%b5%81%e9%87%8f%e7%bb%9f%e8%ae%a1" data-toc-link="4-10-关于流量统计">4.10 关于流量统计</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#4-11-%e5%85%b3%e4%ba%8ep2p" data-toc-link="4-11-关于p2p">4.11 关于p2p</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#4-12-%e5%ae%a2%e6%88%b7%e7%ab%afkey%e7%99%bd%e5%90%8d%e5%8d%95" data-toc-link="4-12-客户端key白名单">4.12 客户端key白名单</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#4-13-bridge%e7%9a%84server-key%e7%99%bd%e5%90%8d%e5%8d%95%e4%b8%8e%e8%ae%a4%e8%af%81api" data-toc-link="4-13-bridge的server-key白名单与认证api">4.13 bridge的server key白名单与认证API</a>
+        </li>
+        
+        <li class="toc-item level-4">
+          <a href="#%e8%ae%a4%e8%af%81%e5%bc%80%e5%85%b3%e4%b8%8ekey%e8%a6%81%e6%b1%82" data-toc-link="认证开关与key要求">认证开关与key要求</a>
+        </li>
+        
+        <li class="toc-item level-4">
+          <a href="#%e5%ae%8c%e6%95%b4%e5%90%af%e5%8a%a8%e7%a4%ba%e4%be%8b" data-toc-link="完整启动示例">完整启动示例</a>
+        </li>
+        
+        <li class="toc-item level-4">
+          <a href="#bridge%e8%ae%a4%e8%af%81api%e5%8d%8f%e8%ae%ae" data-toc-link="bridge认证api协议">bridge认证API协议</a>
+        </li>
+        
+        <li class="toc-item level-4">
+          <a href="#api%e4%bb%a3%e7%a0%81%e7%a4%ba%e4%be%8b" data-toc-link="api代码示例">API代码示例</a>
+        </li>
+        
+        <li class="toc-item level-4">
+          <a href="#%e8%af%b7%e6%b1%82%e7%a4%ba%e4%be%8b" data-toc-link="请求示例">请求示例</a>
+        </li>
+        
+        <li class="toc-item level-4">
+          <a href="#%e5%93%8d%e5%ba%94%e7%a4%ba%e4%be%8b" data-toc-link="响应示例">响应示例</a>
+        </li>
+        
+        <li class="toc-item level-4">
+          <a href="#get%e5%8f%82%e6%95%b0" data-toc-link="get参数">GET参数</a>
+        </li>
+        
+        <li class="toc-item level-4">
+          <a href="#%e5%85%bc%e5%ae%b9%e6%80%a7" data-toc-link="兼容性">兼容性</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#4-14-%e7%bd%91%e7%bb%9cnat%e7%b1%bb%e5%9e%8b%e5%88%a4%e6%96%ad" data-toc-link="4-14-网络nat类型判断">4.14 网络NAT类型判断</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#4-15-%e6%9f%a5%e7%9c%8b%e5%b8%ae%e5%8a%a9" data-toc-link="4-15-查看帮助">4.15 查看帮助</a>
+        </li>
+        
+      </ul>
+      
+    </div>
+  </aside>
+</div>
+
+
+  
+  <div class="search-modal" id="searchModal" aria-hidden="true">
+    <div class="search-backdrop" data-close-search></div>
+    <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search">
+      <div class="search-input-bar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" id="searchInput" placeholder="输入关键词或参数名（如 --server-keys、--auth-timeout、bridge、sps）" autocomplete="off" spellcheck="false">
+        <button type="button" class="search-clear" id="searchClearBtn" hidden>清空</button>
+        <button type="button" class="search-esc" data-close-search>ESC</button>
+      </div>
+      <div class="search-results" id="searchResults" data-empty-text="输入关键词或参数开始检索，支持参数名优先匹配。">
+        <div class="search-empty">输入关键词或参数开始检索，支持参数名优先匹配。</div>
+      </div>
+      <div class="search-footer">
+        <span><kbd>↑</kbd><kbd>↓</kbd> Navigate</span>
+        <span><kbd>Enter</kbd> Open</span>
+        <span><kbd>Esc</kbd> Close</span>
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close">✕</button>
+    <img id="lightboxImg" src="" alt="">
+  </div>
+
+  <button type="button" class="back-top" id="backTopBtn" aria-label="Back to top">↑</button>
+
+  <script src="/goproxy/assets/app.js"></script>
+</body>
+</html>

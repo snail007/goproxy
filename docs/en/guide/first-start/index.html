@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>First Start | GOPROXY Manual</title>
+  <meta name="description" content="Getting Started - First Start">
+  <link rel="icon" href="/goproxy/doc/images/logo2.png">
+  
+  <link rel="alternate" hreflang="zh-CN" href="/goproxy/guide/first-start/">
+  <link rel="alternate" hreflang="en" href="/goproxy/en/guide/first-start/">
+  <link rel="alternate" hreflang="x-default" href="/goproxy/guide/first-start/">
+  
+  
+  <script>
+    (function () {
+      var saved = localStorage.getItem('goproxy-docs-theme');
+      var valid = ['light', 'dark', 'ocean', 'sepia'];
+      if (saved && valid.indexOf(saved) !== -1) {
+        document.documentElement.setAttribute('data-theme', saved);
+      } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="/goproxy/assets/style.css">
+</head>
+<body data-base-url="/goproxy/" data-search-index="/goproxy/en/search-index.json" data-lang="en">
+  <div class="read-progress" id="readProgress"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        
+        <button type="button" class="icon-btn mobile-only" id="mobileMenuBtn" aria-label="Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        
+        <a class="brand" href="/goproxy/en/">
+          <img src="/goproxy/doc/images/logo2.png" alt="GOPROXY" class="brand-logo">
+          <span class="brand-name">GOPROXY</span>
+          <span class="brand-badge">Manual</span>
+        </a>
+        <nav class="top-nav" aria-label="Main Navigation">
+          
+            
+            <a href="/goproxy/en/guide/install/" class="active">Getting Started</a>
+            
+          
+            
+            <a href="/goproxy/en/services/http/" class="">Core Services</a>
+            
+          
+            
+            <a href="/goproxy/en/features/kcp/" class="">Shared Features</a>
+            
+          
+          <a href="https://www.goproxy.win/" target="_blank" rel="noopener">Website ↗</a>
+          
+        </nav>
+      </div>
+
+      <div class="topbar-right">
+        <button type="button" class="search-trigger" id="openSearchBtn" aria-label="Search docs / flags...">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="search-trigger-text">Search docs / flags...</span>
+          <kbd class="search-kbd">⌘K</kbd>
+        </button>
+
+        
+        <a class="lang-switch-btn" href="/goproxy/guide/first-start/" data-switch-lang="zh" title="Switch Language">中文</a>
+        
+
+        <div class="theme-switcher" id="themeSwitcher">
+          <button type="button" class="theme-btn" id="themeMenuBtn" aria-label="Theme" aria-haspopup="true" aria-expanded="false">
+            <span class="theme-dot" id="currentThemeDot"></span>
+            <span class="theme-label" id="currentThemeLabel">晴空</span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="theme-popover" id="themePopover" role="menu">
+            <button type="button" class="theme-opt" data-set-theme="light" role="menuitem">
+              <span class="swatch swatch-light"></span>
+              <span><strong>晴空 / Light</strong><small>Clean White</small></span>
+            </button>
+            <button type="button" class="theme-opt" data-set-theme="dark" role="menuitem">
+              <span class="swatch swatch-dark"></span>
+              <span><strong>暗夜 / Dark</strong><small>Deep Slate</small></span>
+            </button>
+            <button type="button" class="theme-opt" data-set-theme="ocean" role="menuitem">
+              <span class="swatch swatch-ocean"></span>
+              <span><strong>深海 / Ocean</strong><small>Nord Cyan</small></span>
+            </button>
+            <button type="button" class="theme-opt" data-set-theme="sepia" role="menuitem">
+              <span class="swatch swatch-sepia"></span>
+              <span><strong>暖纸 / Sepia</strong><small>Warm Paper</small></span>
+            </button>
+          </div>
+        </div>
+
+        <a class="icon-btn" href="https://github.com/snail007/goproxy" target="_blank" rel="noopener" aria-label="GitHub">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.18-.02-2.14-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.69 1.24 3.35.95.1-.74.4-1.24.73-1.53-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.66.79.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  
+<div class="doc-shell">
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <aside class="sidebar" id="sidebar" aria-label="Sidebar">
+    <div class="sidebar-scroll">
+      
+      <div class="side-group">
+        <div class="side-group-title">Getting Started</div>
+        <ul class="side-list">
+          
+          <li>
+            <a class="side-link " href="/goproxy/en/guide/install/">
+              How to Install
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/en/guide/editions/">
+              Purchase Commercial Edition
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link active" href="/goproxy/en/guide/first-start/">
+              First Start
+            </a>
+          </li>
+          
+        </ul>
+      </div>
+      
+      <div class="side-group">
+        <div class="side-group-title">Core Services</div>
+        <ul class="side-list">
+          
+          <li>
+            <a class="side-link " href="/goproxy/en/services/http/">
+              1. HTTP Proxies
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/en/services/tcp/">
+              2. TCP Proxies
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/en/services/udp/">
+              3. UDP Proxies
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/en/services/nat/">
+              4. Expose Intranet
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/en/services/socks5/">
+              5. SOCKS5 Proxies
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/en/services/sps/">
+              6. SPS Protocol Convert
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/en/services/dns/">
+              8. Security DNS
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/en/services/cluster/">
+              11. Cluster
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/en/services/reverse-proxy/">
+              12. HTTP/HTTPS Website Reverse Proxy
+            </a>
+          </li>
+          
+        </ul>
+      </div>
+      
+      <div class="side-group">
+        <div class="side-group-title">Shared Features</div>
+        <ul class="side-list">
+          
+          <li>
+            <a class="side-link " href="/goproxy/en/features/kcp/">
+              7. KCP Configuration
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/en/features/api-auth/">
+              9. API Authentication
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/en/features/local-auth/">
+              10. Authentication
+            </a>
+          </li>
+          
+        </ul>
+      </div>
+      
+    </div>
+  </aside>
+
+  <main class="doc-main">
+    <div class="doc-container">
+      <div class="doc-meta-bar">
+        <div class="breadcrumb">
+          <a href="/goproxy/en/">Home</a>
+          <span>/</span>
+          <span>Getting Started</span>
+          <span>/</span>
+          <span class="current">First Start</span>
+        </div>
+        <div class="meta-pills">
+          <span class="meta-pill">~9506 chars</span>
+          <span class="meta-pill">22 min read</span>
+          
+        </div>
+      </div>
+
+      
+      <div class="flag-bar">
+        <span class="flag-bar-label">Flags on this page:</span>
+        <div class="flag-chips">
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="--nolog">--nolog</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="-t">-t</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="-p">-p</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="--forever">--forever</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="--debug">--debug</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="--log">--log</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="--warn">--warn</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="-C">-C</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="-s">-s</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="-c">-c</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="-n">-n</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="--help">--help</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="--daemon">--daemon</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="-g">-g</button>
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+        </div>
+      </div>
+      
+
+      <article class="prose" id="docContent">
+        <h1 id="first-start">First Start</h1>
+<h3 id="1-environment">1. Environment</h3>
+<p>The manual tutorial, the default system is linux, the program is proxy; all operations require root privileges;</p>
+<p>If you are windows, please use the windows version of proxy.exe.</p>
+<h3 id="2-using-configuration-files">2. Using configuration files</h3>
+<p>The next tutorial will introduce the usage method through the command line parameters, or you can get the parameters by reading the configuration file.</p>
+<p>The specific format is to specify the configuration file by the @ symbol, for example: proxy @configfile.txt</p>
+<p>The format in configfile.txt is that the first line is the name of the subcommand, and the second line starts with one parameter per line.</p>
+<p>Format: <code>parameter Parameter value</code>, direct write parameter without parameter value, for example: --nolog</p>
+<p>For example, the contents of configfile.txt are as follows:</p>
+<div class="code-card"><div class="code-card-bar"><span class="code-lang">SHELL</span><button type="button" class="code-copy-btn" data-copy-code>Copy</button></div><pre><code class="language-shell">Http  
+-t tcp  
+-p :33080  
+--forever  
+</code></pre></div>
+<h3 id="3-debug-output">3. Debug output</h3>
+<p>By default, the information output by the log does not include the number of file lines. In some cases, in order to troubleshoot the program, the problem is quickly located.</p>
+<p>You can use the --debug parameter to output the number of lines of code and milliseconds.</p>
+<h3 id="4-using-log-files">4. Using log files</h3>
+<p>By default, the log is displayed directly in the console. If you want to save to a file, you can use the --log parameter.</p>
+<p>For example: --log proxy.log, the log will be output to the proxy.log to facilitate troubleshooting.</p>
+<p>Logging INFO and WARN by default, you can set <code>--warn</code> to output warn logging only.</p>
+<h3 id="5-generate-the-certificate-file-required-for-encrypted-communication">5. Generate the certificate file required for encrypted communication</h3>
+<p>The http, tcp, udp proxy process communicates with the upstream. For security, we use encrypted communication. Of course, we can choose not to encrypt the communication. All the communication and the upstream communication in this tutorial are encrypted, and the certificate file is required.</p>
+<ol>
+<li>
+<p>Generate a self-signed certificate and key file with the following command.<br>
+<code>proxy keygen -C proxy</code><br>
+The certificate file proxy.crt and the key file proxy.key will be generated under the current program directory.</p>
+</li>
+<li>
+<p>Use the following command to generate a new certificate using the self-signed certificate proxy.crt and the key file proxy.key: goproxy.crt and goproxy.key.<br>
+<code>proxy keygen -s -C proxy -c goproxy</code><br>
+The certificate file goproxy.crt and the key file goproxy.key will be generated under the current program directory.</p>
+</li>
+<li>
+<p>By default, the domain name inside the certificate is random and can be specified using the <code>-n test.com</code> parameter.</p>
+</li>
+<li>
+<p>More usage: <code>proxy keygen --help</code>.</p>
+</li>
+</ol>
+<h3 id="6-running-in-the-background">6. Running in the background</h3>
+<p>After the proxy is executed by default, you cannot close the command line if you want to keep the proxy running.</p>
+<p>If you want to run the proxy in the background, the command line can be closed, just add the --daemon parameter at the end of the command.</p>
+<p>For example:</p>
+<p><code>proxy http -t tcp -p &quot;0.0.0.0:38080&quot; --daemon</code></p>
+<h3 id="7-guardian-running">7. Guardian running</h3>
+<p>The daemon runs the parameter --forever, for example: <code>proxy http --forever</code> ,</p>
+<p>The proxy will fork the child process, and then monitor the child process. If the child process exits abnormally, restart the child process after 5 seconds.</p>
+<p>This parameter is matched with the background running parameter --daemon and log parameter --log, which can guarantee that the proxy will always execute in the background without accidentally exiting.</p>
+<p>And you can see the output log content of the proxy through the log file.</p>
+<p>For example: <code>proxy http -p &quot;:9090&quot; --forever --log proxy.log --daemon</code></p>
+<h3 id="8-security-advice">8. Security advice</h3>
+<p>When the VPS is behind the nat device, the vps network interface IP is the intranet IP. At this time, you can use the -g parameter to add the vps external network ip to prevent the infinite loop.</p>
+<p>Suppose your vps external network ip is 23.23.23.23. The following command sets 23.23.23.23 with the -g parameter.</p>
+<p><code>proxy http -g &quot;23.23.23.23&quot;</code></p>
+<h3 id="9-load-balancing-and-high-availability">9. Load balancing and high availability</h3>
+<p>The HTTP(S)\SOCKS5\SPS proxy supports upper-level load balancing and high availability, and multiple upstream repeat-P parameters can be used.</p>
+<p>The load balancing policy supports five types, which can be specified by the <code>--lb-method</code> parameter:</p>
+<p>Roundrobin used in turn</p>
+<p>Leastconn uses the minimum number of connections</p>
+<p>Leasttime uses the least connection time</p>
+<p>Hash uses a fixed upstream based on the client address</p>
+<p>Weight Select a upstream according to the weight and number of connections of each upstream</p>
+<p>prompt:</p>
+<ol>
+<li>
+<p>The load balancing check interval can be set by <code>--lb-retrytime</code> in milliseconds.</p>
+</li>
+<li>
+<p>The load balancing connection timeout can be set by <code>--lb-timeout</code> in milliseconds.</p>
+</li>
+<li>
+<p>If the load balancing policy is weight, the -P format is: 2.2.2.2: 3880?w=1, where 1 is the weight and an integer greater than 0.</p>
+</li>
+<li>
+<p>If the load balancing policy is hash, the default is to select the upstream based on the client address. You can select the upstream by using the destination address of the access <code>--lb-hashtarget</code>.</p>
+</li>
+<li>
+<p>The TCP proxies has no parameter <code>--lb-hashtarget</code>.</p>
+</li>
+<li>
+<p>Default is load balancing + high availability mode. If the parameter <code>--lb-onlyha</code> is used, only the high availability mode is used, then a node is selected according to the load balancing strategy, and this node will be used until it is not alive, then another node will be selected for using, thus cycling.</p>
+</li>
+<li>
+<p>If the all nodes are not alive, a random node will be selected for using.</p>
+</li>
+</ol>
+<h3 id="10-agent-springboard-jump">10. Agent springboard jump</h3>
+<p>Http (s) agent, SPS agent, intranet penetration, tcp agent support the connection of upstreams through intermediate third-party agents,</p>
+<p>The parameters are: --jumper, all the formats are as follows:</p>
+<div class="code-card"><div class="code-card-bar"><span class="code-lang">TEXT</span><button type="button" class="code-copy-btn" data-copy-code>Copy</button></div><pre><code class="language-text">http://username:password@host:port  
+http://host:port  
+https://username:password@host:port  
+https://host:port  
+socks5://username:password@host:port  
+socks5://host:port  
+socks5s://username:password@host:port  
+socks5s://host:port  
+ss://method:password@host:port  
+</code></pre></div>
+<p>Http,socks5 represents the normal http and socks5 proxy.</p>
+<p>Https,socks5s represents the http and socks5 agents protected by tls.</p>
+<p>That is http proxy over TLS, socks over TLS.</p>
+<h3 id="11-domain-name-black-and-white-list">11. Domain Name Black and White List</h3>
+<p>The socks/http(s)/sps proxy supports domain name black and white lists.</p>
+<p>Use the --stop parameter to specify a domain name blacklist file, then the connection will be disconnected when the user connects these domains in the file.</p>
+<p>Specify a domain name whitelist file with the --only parameter, then the connection will be disconnected when the user connects to a domain other than those domains in the file.</p>
+<p>If both --stop and --only are set, then only --only will work.</p>
+<p>The format of the black and white domain name list file is as follows:</p>
+<div class="code-card"><div class="code-card-bar"><span class="code-lang">TEXT</span><button type="button" class="code-copy-btn" data-copy-code>Copy</button></div><pre><code class="language-text">**.baidu.com  
+*.taobao.com  
+A.com  
+192.168.1.1  
+192.168.*.*  
+?.qq.com  
+</code></pre></div>
+<p>Description:</p>
+<ol>
+<li>One domain name per line, domain name writing supports wildcards <code>*</code> and <code>?</code>, <code>*</code> represents any number of characters, <code>?</code> represents an arbitrary character,</li>
+</ol>
+<p>2.<code>**.baidu.com</code> Matches no matter how many levels all suffixes are ..baidu.com`.</p>
+<p>3.<code>*.taobao.com</code> The matching suffix is the third-level domain name of <code>.taobao.com</code>.</p>
+<ol start="4">
+<li>It can also be an IP address directly.</li>
+</ol>
+<p>5.<code>#</code> at the beginning of the comment.</p>
+<h3 id="12-port-black-list">12. Port Black List</h3>
+<p>socks/http(s)/sps proxy all support port blacklist.</p>
+<p>Use the <code>--stop-port</code> parameter to specify a port blacklist file, then when the user connects to the ports in the file, the connection can be made.</p>
+<p>The port blacklist file content format is as follows:</p>
+<div class="code-card"><div class="code-card-bar"><span class="code-lang">TEXT</span><button type="button" class="code-copy-btn" data-copy-code>Copy</button></div><pre><code class="language-text">3306  
+22 
+</code></pre></div>
+<p>Note:</p>
+<ol>
+<li>One port per line.</li>
+<li>The ones starting with <code>#</code> are comments.</li>
+</ol>
+<h3 id="13-client-ip-blacklist-and-whitelist">13. Client IP Blacklist and Whitelist</h3>
+<p>socks/http(s)/sps/tcp/udp/dns/ intranet penetration bridge/intranet penetration tbridge, support client IP black and white list.</p>
+<p>Use the --ip-deny parameter to specify a client IP blacklist list file, then the connection will be disconnected when the user's IP is in this file.</p>
+<p>Use the --ip-allow parameter to specify a client IP whitelist file, then the connection will be disconnected when the user's IP is not in the file.</p>
+<p>If both --ip-deny and --ip-allow are set, then only --ip-allow will work.</p>
+<p>The format of the client IP blacklist and whitelist file is as follows:</p>
+<div class="code-card"><div class="code-card-bar"><span class="code-lang">TEXT</span><button type="button" class="code-copy-btn" data-copy-code>Copy</button></div><pre><code class="language-text">192.168.1.1  
+192.168.*.*  
+192.168.1?.*  
+</code></pre></div>
+<p>Description:</p>
+<ol>
+<li>One domain name per domain, domain name writing supports wildcards <code>*</code> and <code>?</code>, <code>*</code> represents any number of characters, <code>?</code> represents an arbitrary character.</li>
+</ol>
+<p>2.<code>#</code> at the beginning of the comment.</p>
+<h3 id="14-protocol-loading-file">14. Protocol loading file</h3>
+<p>There are many places in the proxy's various proxy functions to set a file. For example: --blocked Specifies a domain name list file that goes directly to the upper level. The parameter value is the path of the file.</p>
+<p>If the parameter supports the protocol loading file, the file path can be not only the file path, but also:</p>
+<p>a. The base64 encoding at the beginning of &quot;base64://&quot; indicates the contents of the above file, for example: base64://ajfpoajsdfa=</p>
+<p>b. &quot;str://&quot; at the beginning of the English comma separated multiple, such as: str://xxx, yyy</p>
+<p>The proxy's blocked, direct, stop, only, hosts, resolve.rules, rewriter.rules, ip.allow, ip.deny files support protocol loading.</p>
+<h3 id="15-concurrent-client-connections">15. Concurrent client connections</h3>
+<p>socks5\sps\http proxies, the parameter that controls the number of concurrent client connections is: <code>--max-conns-rate</code>, which controls the maximum number of client connections per second, default: 20, 0 is unlimited</p>
+<h3 id="16-listen-on-multiple-ports">16. Listen on multiple ports</h3>
+<p>&quot;tcp / http / socks / sps&quot; supports listen on multiple ports and range ports.
+Under normal circumstances, it is sufficient to listen on one port, but if you need to listen on multiple ports, the -p parameter is supported.
+The format is: <code>-p 0.0.0.0:80,0.0.0.0:443,.0.0.0.0:8000-9000,:5000-6000</code>, more The bindings can be separated by commas.</p>
+
+      </article>
+
+      <nav class="doc-pager" aria-label="Pagination">
+        
+        <a class="pager-card prev" href="/goproxy/en/guide/editions/">
+          <span class="pager-dir">← Previous</span>
+          <span class="pager-title">Purchase Commercial Edition</span>
+        </a>
+        
+
+        
+        <a class="pager-card next" href="/goproxy/en/services/http/">
+          <span class="pager-dir">Next →</span>
+          <span class="pager-title">1. HTTP Proxies</span>
+        </a>
+        
+      </nav>
+    </div>
+  </main>
+
+  <aside class="toc-aside" aria-label="TOC">
+    <div class="toc-sticky">
+      <div class="toc-title">On this page</div>
+      
+      <ul class="toc-list" id="tocList">
+        
+        <li class="toc-item level-3">
+          <a href="#1-environment" data-toc-link="1-environment">1. Environment</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#2-using-configuration-files" data-toc-link="2-using-configuration-files">2. Using configuration files</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#3-debug-output" data-toc-link="3-debug-output">3. Debug output</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#4-using-log-files" data-toc-link="4-using-log-files">4. Using log files</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#5-generate-the-certificate-file-required-for-encrypted-communication" data-toc-link="5-generate-the-certificate-file-required-for-encrypted-communication">5. Generate the certificate file required for encrypted communication</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#6-running-in-the-background" data-toc-link="6-running-in-the-background">6. Running in the background</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#7-guardian-running" data-toc-link="7-guardian-running">7. Guardian running</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#8-security-advice" data-toc-link="8-security-advice">8. Security advice</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#9-load-balancing-and-high-availability" data-toc-link="9-load-balancing-and-high-availability">9. Load balancing and high availability</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#10-agent-springboard-jump" data-toc-link="10-agent-springboard-jump">10. Agent springboard jump</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#11-domain-name-black-and-white-list" data-toc-link="11-domain-name-black-and-white-list">11. Domain Name Black and White List</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#12-port-black-list" data-toc-link="12-port-black-list">12. Port Black List</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#13-client-ip-blacklist-and-whitelist" data-toc-link="13-client-ip-blacklist-and-whitelist">13. Client IP Blacklist and Whitelist</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#14-protocol-loading-file" data-toc-link="14-protocol-loading-file">14. Protocol loading file</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#15-concurrent-client-connections" data-toc-link="15-concurrent-client-connections">15. Concurrent client connections</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#16-listen-on-multiple-ports" data-toc-link="16-listen-on-multiple-ports">16. Listen on multiple ports</a>
+        </li>
+        
+      </ul>
+      
+    </div>
+  </aside>
+</div>
+
+
+  
+  <div class="search-modal" id="searchModal" aria-hidden="true">
+    <div class="search-backdrop" data-close-search></div>
+    <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search">
+      <div class="search-input-bar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" id="searchInput" placeholder="Search keywords or CLI flags (e.g. --server-keys, --auth-timeout, bridge, sps)" autocomplete="off" spellcheck="false">
+        <button type="button" class="search-clear" id="searchClearBtn" hidden>Clear</button>
+        <button type="button" class="search-esc" data-close-search>ESC</button>
+      </div>
+      <div class="search-results" id="searchResults" data-empty-text="Type keywords or flags to search. CLI flags are ranked first.">
+        <div class="search-empty">Type keywords or flags to search. CLI flags are ranked first.</div>
+      </div>
+      <div class="search-footer">
+        <span><kbd>↑</kbd><kbd>↓</kbd> Navigate</span>
+        <span><kbd>Enter</kbd> Open</span>
+        <span><kbd>Esc</kbd> Close</span>
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close">✕</button>
+    <img id="lightboxImg" src="" alt="">
+  </div>
+
+  <button type="button" class="back-top" id="backTopBtn" aria-label="Back to top">↑</button>
+
+  <script src="/goproxy/assets/app.js"></script>
+</body>
+</html>

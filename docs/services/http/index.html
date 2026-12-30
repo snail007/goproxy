@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>1.HTTP代理 | GOPROXY 使用手册</title>
+  <meta name="description" content="核心服务 - 1.HTTP代理">
+  <link rel="icon" href="/goproxy/doc/images/logo2.png">
+  
+  <link rel="alternate" hreflang="zh-CN" href="/goproxy/services/http/">
+  <link rel="alternate" hreflang="en" href="/goproxy/en/services/http/">
+  <link rel="alternate" hreflang="x-default" href="/goproxy/services/http/">
+  
+  
+  <script>
+    (function () {
+      var saved = localStorage.getItem('goproxy-docs-theme');
+      var valid = ['light', 'dark', 'ocean', 'sepia'];
+      if (saved && valid.indexOf(saved) !== -1) {
+        document.documentElement.setAttribute('data-theme', saved);
+      } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="/goproxy/assets/style.css">
+</head>
+<body data-base-url="/goproxy/" data-search-index="/goproxy/search-index.json" data-lang="zh">
+  <div class="read-progress" id="readProgress"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        
+        <button type="button" class="icon-btn mobile-only" id="mobileMenuBtn" aria-label="Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        
+        <a class="brand" href="/goproxy/">
+          <img src="/goproxy/doc/images/logo2.png" alt="GOPROXY" class="brand-logo">
+          <span class="brand-name">GOPROXY</span>
+          <span class="brand-badge">手册</span>
+        </a>
+        <nav class="top-nav" aria-label="Main Navigation">
+          
+            
+            <a href="/goproxy/guide/install/" class="">快速开始</a>
+            
+          
+            
+            <a href="/goproxy/services/http/" class="active">核心服务</a>
+            
+          
+            
+            <a href="/goproxy/features/kcp/" class="">通用能力</a>
+            
+          
+            
+            <a href="/goproxy/scenarios/dial-vps/" class="">典型用法</a>
+            
+          
+          <a href="https://www.goproxy.win/" target="_blank" rel="noopener">官网 ↗</a>
+          
+        </nav>
+      </div>
+
+      <div class="topbar-right">
+        <button type="button" class="search-trigger" id="openSearchBtn" aria-label="搜索手册 / 参数...">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="search-trigger-text">搜索手册 / 参数...</span>
+          <kbd class="search-kbd">⌘K</kbd>
+        </button>
+
+        
+        <a class="lang-switch-btn" href="/goproxy/en/services/http/" data-switch-lang="en" title="Switch Language">EN</a>
+        
+
+        <div class="theme-switcher" id="themeSwitcher">
+          <button type="button" class="theme-btn" id="themeMenuBtn" aria-label="Theme" aria-haspopup="true" aria-expanded="false">
+            <span class="theme-dot" id="currentThemeDot"></span>
+            <span class="theme-label" id="currentThemeLabel">晴空</span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="theme-popover" id="themePopover" role="menu">
+            <button type="button" class="theme-opt" data-set-theme="light" role="menuitem">
+              <span class="swatch swatch-light"></span>
+              <span><strong>晴空 / Light</strong><small>Clean White</small></span>
+            </button>
+            <button type="button" class="theme-opt" data-set-theme="dark" role="menuitem">
+              <span class="swatch swatch-dark"></span>
+              <span><strong>暗夜 / Dark</strong><small>Deep Slate</small></span>
+            </button>
+            <button type="button" class="theme-opt" data-set-theme="ocean" role="menuitem">
+              <span class="swatch swatch-ocean"></span>
+              <span><strong>深海 / Ocean</strong><small>Nord Cyan</small></span>
+            </button>
+            <button type="button" class="theme-opt" data-set-theme="sepia" role="menuitem">
+              <span class="swatch swatch-sepia"></span>
+              <span><strong>暖纸 / Sepia</strong><small>Warm Paper</small></span>
+            </button>
+          </div>
+        </div>
+
+        <a class="icon-btn" href="https://github.com/snail007/goproxy" target="_blank" rel="noopener" aria-label="GitHub">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.18-.02-2.14-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.69 1.24 3.35.95.1-.74.4-1.24.73-1.53-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.66.79.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  
+<div class="doc-shell">
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <aside class="sidebar" id="sidebar" aria-label="Sidebar">
+    <div class="sidebar-scroll">
+      
+      <div class="side-group">
+        <div class="side-group-title">快速开始</div>
+        <ul class="side-list">
+          
+          <li>
+            <a class="side-link " href="/goproxy/guide/install/">
+              如何安装
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/guide/editions/">
+              免费版、商业版说明与 FAQ
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/guide/faq/">
+              常见问题解答（FAQ）
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/guide/first-start/">
+              首次使用必看
+            </a>
+          </li>
+          
+        </ul>
+      </div>
+      
+      <div class="side-group">
+        <div class="side-group-title">核心服务</div>
+        <ul class="side-list">
+          
+          <li>
+            <a class="side-link active" href="/goproxy/services/http/">
+              1. HTTP 代理
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/services/tcp/">
+              2. TCP 代理
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/services/udp/">
+              3. UDP 代理
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/services/nat/">
+              4. 内网穿透
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/services/socks5/">
+              5. SOCKS5 代理
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/services/sps/">
+              6. SPS 协议转换
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/services/dns/">
+              8. 安全 DNS
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/services/cluster/">
+              11. 集群管理
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/services/reverse-proxy/">
+              12. HTTP/HTTPS 网站反向代理
+            </a>
+          </li>
+          
+        </ul>
+      </div>
+      
+      <div class="side-group">
+        <div class="side-group-title">通用能力</div>
+        <ul class="side-list">
+          
+          <li>
+            <a class="side-link " href="/goproxy/features/kcp/">
+              7. KCP 配置
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/features/api-auth/">
+              9. API 认证、限速与限流
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/features/local-auth/">
+              10. 本地认证、限速与控并发
+            </a>
+          </li>
+          
+        </ul>
+      </div>
+      
+      <div class="side-group">
+        <div class="side-group-title">典型用法</div>
+        <ul class="side-list">
+          
+          <li>
+            <a class="side-link " href="/goproxy/scenarios/dial-vps/">
+              13. 拨号 VPS
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/scenarios/multi-ip-vps/">
+              14. 多 IP 的 VPS
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/scenarios/dial-vps-cluster/">
+              15. 拨号的 VPS 集群
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/scenarios/luminati/">
+              16. 对接 Luminati
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/scenarios/auth-to-noauth/">
+              17. 认证转为无认证
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/scenarios/mirror-site/">
+              18. 镜像网站
+            </a>
+          </li>
+          
+        </ul>
+      </div>
+      
+    </div>
+  </aside>
+
+  <main class="doc-main">
+    <div class="doc-container">
+      <div class="doc-meta-bar">
+        <div class="breadcrumb">
+          <a href="/goproxy/">首页</a>
+          <span>/</span>
+          <span>核心服务</span>
+          <span>/</span>
+          <span class="current">1. HTTP 代理</span>
+        </div>
+        <div class="meta-pills">
+          <span class="meta-pill">约 8438 字</span>
+          <span class="meta-pill">预计阅读 20 分钟</span>
+          
+        </div>
+      </div>
+
+      
+      <div class="flag-bar">
+        <span class="flag-bar-label">本页参数：</span>
+        <div class="flag-chips">
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="-t">-t</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="-p">-p</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="-T">-T</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="-P">-P</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="-b">-b</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="-d">-d</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="-C">-C</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="-K">-K</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="--always">--always</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="-u">-u</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="-A">-A</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="-S">-S</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="--kcp-key">--kcp-key</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="--dns-address">--dns-address</button>
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+        </div>
+      </div>
+      
+
+      <article class="prose" id="docContent">
+        <h1 id="1http">1.HTTP代理</h1>
+<h3 id="1-1-普通一级http代理">1.1.普通一级HTTP代理</h3>
+<p><figure class="doc-figure"><img src="/goproxy/doc/images/http-1.png" alt="1.1" loading="lazy" data-zoomable="true"><figcaption class="doc-fig-hint">点击查看大图</figcaption></figure></p>
+<p><code>proxy http -t tcp -p &quot;0.0.0.0:38080&quot;</code></p>
+<p>-p参数支持的写法：</p>
+<div class="code-card"><div class="code-card-bar"><span class="code-lang">TEXT</span><button type="button" class="code-copy-btn" data-copy-code>复制</button></div><pre><code class="language-text">  -p &quot;:8081&quot;  监听8081
+  -p &quot;:8081,:8082&quot;  监听8081和8082
+  -p &quot;:8081,:8082,:9000-9999&quot; 监听8081和8082以及9000,9001至9999，共1002个端口
+</code></pre></div>
+<h3 id="1-2-普通二级http代理">1.2.普通二级HTTP代理</h3>
+<p><figure class="doc-figure"><img src="/goproxy/doc/images/http-2.png" alt="1.2" loading="lazy" data-zoomable="true"><figcaption class="doc-fig-hint">点击查看大图</figcaption></figure></p>
+<p>使用本地端口8090，假设上级HTTP代理是<code>22.22.22.22:8080</code></p>
+<p><code>proxy http -t tcp -p &quot;0.0.0.0:8090&quot; -T tcp -P &quot;22.22.22.22:8080&quot; </code></p>
+<p>我们还可以指定网站域名的黑白名单文件，一行一个域名，匹配规则是最右匹配，比如:baidu.com，匹配的是*.*.baidu.com，黑名单的域名直接走上级代理，白名单的域名不走上级代理。</p>
+<p><code>proxy http -p &quot;0.0.0.0:8090&quot; -T tcp -P &quot;22.22.22.22:8080&quot;  -b blocked.txt -d direct.txt</code></p>
+<h3 id="1-3-http二级代理-加密">1.3.HTTP二级代理(加密)</h3>
+<blockquote>
+<p>注意: 后面二级代理使用的<code>proxy.crt</code>和<code>proxy.key</code>应与一级代理一致</p>
+</blockquote>
+<p><figure class="doc-figure"><img src="/goproxy/doc/images/http-tls-2.png" alt="1.3" loading="lazy" data-zoomable="true"><figcaption class="doc-fig-hint">点击查看大图</figcaption></figure><br>
+一级HTTP代理(VPS，IP:22.22.22.22)<br>
+<code>proxy http -t tls -p &quot;:38080&quot; -C proxy.crt -K proxy.key</code></p>
+<p>二级HTTP代理(本地Linux)<br>
+<code>proxy http -t tcp -p &quot;:8080&quot; -T tls -P &quot;22.22.22.22:38080&quot; -C proxy.crt -K proxy.key</code><br>
+那么访问本地的8080端口就是访问VPS上面的代理端口38080。</p>
+<p>二级HTTP代理(本地windows)<br>
+<code>proxy.exe http -t tcp -p &quot;:8080&quot; -T tls -P &quot;22.22.22.22:38080&quot; -C proxy.crt -K proxy.key</code><br>
+然后设置你的windos系统中，需要通过代理上网的程序的代理为http模式，地址为：127.0.0.1，端口为：8080，程序即可通过加密通道通过vps上网。</p>
+<h3 id="1-4-http三级代理-加密">1.4.HTTP三级代理(加密)</h3>
+<p><figure class="doc-figure"><img src="/goproxy/doc/images/http-tls-3.png" alt="1.3" loading="lazy" data-zoomable="true"><figcaption class="doc-fig-hint">点击查看大图</figcaption></figure><br>
+一级HTTP代理VPS_01，IP:22.22.22.22<br>
+<code>proxy http -t tls -p &quot;:38080&quot; -C proxy.crt -K proxy.key</code><br>
+二级HTTP代理VPS_02，IP:33.33.33.33<br>
+<code>proxy http -t tls -p &quot;:28080&quot; -T tls -P &quot;22.22.22.22:38080&quot; -C proxy.crt -K proxy.key</code><br>
+三级HTTP代理(本地)<br>
+<code>proxy http -t tcp -p &quot;:8080&quot; -T tls -P &quot;33.33.33.33:28080&quot; -C proxy.crt -K proxy.key</code><br>
+那么访问本地的8080端口就是访问一级HTTP代理上面的代理端口38080。</p>
+<h3 id="1-5-basic认证-api认证">1.5.Basic认证，API认证</h3>
+<p>请参考<code>9.API认证</code> 和 <code>10.本地认证</code></p>
+<h3 id="1-6-http代理流量强制走上级http代理">1.6.HTTP代理流量强制走上级HTTP代理</h3>
+<p>默认情况下，proxy会智能判断一个网站域名是否无法访问，如果无法访问才走上级HTTP代理.通过--always可以使全部HTTP代理流量强制走上级HTTP代理。<br>
+<code>proxy http --always -t tls -p &quot;:28080&quot; -T tls -P &quot;22.22.22.22:38080&quot; -C proxy.crt -K proxy.key</code></p>
+<h3 id="1-7-http-s-通过ssh中转">1.7.HTTP(S)通过SSH中转</h3>
+<p><figure class="doc-figure"><img src="/goproxy/doc/images/http-ssh-1.png" alt="1.7" loading="lazy" data-zoomable="true"><figcaption class="doc-fig-hint">点击查看大图</figcaption></figure><br>
+说明:ssh中转的原理是利用了ssh的转发功能，就是你连接上ssh之后，可以通过ssh代理访问目标地址。<br>
+假设有:vps</p>
+<ul>
+<li>IP是2.2.2.2， ssh端口是22， ssh用户名是:user， ssh用户密码是:demo</li>
+<li>用户user的ssh私钥名称是user.key</li>
+</ul>
+<h4 id="1-7-1-ssh用户名和密码的方式"><em>1.7.1 ssh用户名和密码的方式</em></h4>
+<p>本地HTTP(S)代理28080端口，执行:<br>
+<code>proxy http -T ssh -P &quot;2.2.2.2:22&quot; -u user -A demo -t tcp -p &quot;:28080&quot;</code></p>
+<h4 id="1-7-2-ssh用户名和密钥的方式"><em>1.7.2 ssh用户名和密钥的方式</em></h4>
+<p>本地HTTP(S)代理28080端口，执行:<br>
+<code>proxy http -T ssh -P &quot;2.2.2.2:22&quot; -u user -S user.key -t tcp -p &quot;:28080&quot;</code></p>
+<h3 id="1-8-kcp协议传输">1.8.KCP协议传输</h3>
+<p><figure class="doc-figure"><img src="/goproxy/doc/images/http-kcp.png" alt="1.8" loading="lazy" data-zoomable="true"><figcaption class="doc-fig-hint">点击查看大图</figcaption></figure><br>
+KCP协议需要--kcp-key参数设置一个密码用于加密解密数据</p>
+<p>一级HTTP代理(VPS，IP:22.22.22.22)<br>
+<code>proxy http -t kcp -p &quot;:38080&quot; --kcp-key mypassword</code></p>
+<p>二级HTTP代理(本地Linux)<br>
+<code>proxy http -t tcp -p &quot;:8080&quot; -T kcp -P &quot;22.22.22.22:38080&quot; --kcp-key mypassword</code><br>
+那么访问本地的8080端口就是访问VPS上面的代理端口38080，数据通过kcp协议传输，注意kcp走的是udp协议协议，所以防火墙需放开38080的udp协议。</p>
+<h3 id="1-9-http-s-反向代理">1.9 HTTP(S)反向代理</h3>
+<p><figure class="doc-figure"><img src="/goproxy/doc/images/fxdl.png" alt="1.9" loading="lazy" data-zoomable="true"><figcaption class="doc-fig-hint">点击查看大图</figcaption></figure><br>
+proxy不仅支持在其他软件里面通过设置代理的方式，为其他软件提供代理服务，而且支持直接把请求的网站域名解析到proxy监听的ip上，然后proxy监听80和443端口，那么proxy就会自动为你代理访问需要访问的HTTP(S)网站。</p>
+<p>使用方式:<br>
+在&quot;最后一级proxy代理&quot;的机器上，因为proxy要伪装成所有网站，网站默认的端口HTTP是80，HTTPS是443，让proxy监听80和443端口即可.参数-p多个地址用逗号分割。<br>
+<code>proxy http -t tcp -p :80,:443</code></p>
+<p>这个命令就在机器上启动了一个proxy代理，同时监听80和443端口，既可以当作普通的代理使用，也可以直接把需要代理的域名解析到这个机器的IP上。</p>
+<p>如果有上级代理那么参照上面教程设置上级即可，使用方式完全一样。<br>
+<code>proxy http -t tcp -p :80,:443 -T tls -P &quot;2.2.2.2:33080&quot; -C proxy.crt -K proxy.key</code></p>
+<p>注意:<br>
+proxy所在的服务器的DNS解析结果不能受到自定义的解析影响，不然就死循环了，proxy代理最好指定<code>--dns-address 8.8.8.8</code>参数。</p>
+<h3 id="1-10-http-s-透明代理">1.10 HTTP(S)透明代理</h3>
+<p>该模式需要具有一定的网络基础，相关概念不懂的请自行搜索解决。<br>
+假设proxy现在在路由器上运行，启动命令如下:<br>
+<code>proxy http -t tcp -p :33080 -T tls -P &quot;2.2.2.2:33090&quot; -C proxy.crt -K proxy.key</code></p>
+<p>然后添加iptables规则，下面是参考规则:</p>
+<div class="code-card"><div class="code-card-bar"><span class="code-lang">SHELL</span><button type="button" class="code-copy-btn" data-copy-code>复制</button></div><pre><code class="language-shell">#上级proxy服务端服务器IP地址:  
+proxy_server_ip=2.2.2.2  
+
+#路由器运行proxy监听的端口:  
+proxy_local_port=33080  
+
+#下面的就不用修改了  
+#create a new chain named PROXY  
+iptables -t nat -N PROXY  
+
+# Ignore your PROXY server's addresses  
+# It's very IMPORTANT， just be careful。  
+
+iptables -t nat -A PROXY -d $proxy_server_ip -j RETURN  
+
+# Ignore LANs IP address  
+iptables -t nat -A PROXY -d 0.0.0.0/8 -j RETURN  
+iptables -t nat -A PROXY -d 10.0.0.0/8 -j RETURN  
+iptables -t nat -A PROXY -d 127.0.0.0/8 -j RETURN  
+iptables -t nat -A PROXY -d 169.254.0.0/16 -j RETURN  
+iptables -t nat -A PROXY -d 172.16.0.0/12 -j RETURN  
+iptables -t nat -A PROXY -d 192.168.0.0/16 -j RETURN  
+iptables -t nat -A PROXY -d 224.0.0.0/4 -j RETURN  
+iptables -t nat -A PROXY -d 240.0.0.0/4 -j RETURN  
+
+# Anything to port 80 443 should be redirected to PROXY's local port  
+iptables -t nat -A PROXY -p tcp --dport 80 -j REDIRECT --to-ports $proxy_local_port  
+iptables -t nat -A PROXY -p tcp --dport 443 -j REDIRECT --to-ports $proxy_local_port  
+
+# Apply the rules to nat client  
+iptables -t nat -A PREROUTING -p tcp -j PROXY  
+# Apply the rules to localhost  
+iptables -t nat -A OUTPUT -p tcp -j PROXY  
+</code></pre></div>
+<ul>
+<li>清空整个链 iptables -F 链名比如iptables -t nat -F PROXY</li>
+<li>删除指定的用户自定义链 iptables -X 链名 比如 iptables -t nat -X PROXY</li>
+<li>从所选链中删除规则 iptables -D 链名 规则详情 比如 iptables -t nat -D PROXY -d 223.223.192.0/255.255.240.0 -j RETURN</li>
+</ul>
+<h3 id="1-11-自定义dns">1.11 自定义DNS</h3>
+<p>--dns-address和--dns-ttl参数，用于自己指定proxy访问域名的时候使用的dns（--dns-address）<br>
+以及解析结果缓存时间（--dns-ttl）秒数，避免系统dns对proxy的干扰，另外缓存功能还能减少dns解析时间提高访问速度。<br>
+比如：<br>
+<code>proxy http -p &quot;:33080&quot; --dns-address &quot;8.8.8.8:53&quot; --dns-ttl 300</code></p>
+<p><code>--dns-address</code> 支持设置多个dns地址，负载均衡，英文半角逗号分割。比如：--dns-address &quot;1.1.1.1:53,8.8.8.8:53&quot;</p>
+<p>还可以用参数<code>--dns-interface</code>指定dns解析使用的网卡，比如：<code>--dns-interface eth0</code>，dns解析就会走eth0网卡，此参数必须设置<code>--dns-address</code>才有效。</p>
+<h3 id="1-12-自定义加密">1.12 自定义加密</h3>
+<p>proxy的http(s)代理在tcp之上可以通过tls标准加密以及kcp协议加密tcp数据，除此之外还支持在tls和kcp之后进行自定义<br>
+加密，也就是说自定义加密和tls|kcp是可以联合使用的，内部采用AES256加密，使用的时候只需要自己定义一个密码即可，<br>
+加密分为两个部分，一部分是本地(-z)是否加密解密，一部分是与上级(-Z)传输是否加密解密。<br>
+自定义加密要求两端都是proxy才可以，下面分别用二级，三级为例:</p>
+<p>二级实例</p>
+<p>一级vps(ip:2.2.2.2)上执行:<br>
+<code>proxy http -t tcp -z demo_password -p :7777</code><br>
+本地二级执行:<br>
+<code>proxy http -T tcp -P 2.2.2.2:777 -Z demo_password -t tcp -p :8080</code><br>
+这样通过本地代理8080访问网站的时候就是通过与上级加密传输访问目标网站。</p>
+<p>三级实例</p>
+<p>一级vps(ip:2.2.2.2)上执行:<br>
+<code>proxy http -t tcp -z demo_password -p :7777</code><br>
+二级vps(ip:3.3.3.3)上执行:<br>
+<code>proxy http -T tcp -P 2.2.2.2:7777 -Z demo_password -t tcp -z other_password -p :8888</code><br>
+本地三级执行:<br>
+<code>proxy http -T tcp -P 3.3.3.3:8888 -Z other_password -t tcp -p :8080</code><br>
+这样通过本地代理8080访问网站的时候就是通过与上级加密传输访问目标网站。</p>
+<h3 id="1-13-压缩传输">1.13 压缩传输</h3>
+<p>proxy的http(s)代理在tcp之上可以通过tls标准加密以及kcp协议加密tcp数据，在自定义加密之前还可以对数据进行压缩，<br>
+也就是说压缩功能和自定义加密和tls|kcp是可以联合使用的，压缩分为两个部分，一部分是本地(-m)是否压缩传输，<br>
+一部分是与上级(-M)传输是否压缩。<br>
+压缩要求两端都是proxy才可以，压缩也在一定程度上保护了(加密)数据，下面分别用二级，三级为例:</p>
+<p>二级实例</p>
+<p>一级vps(ip:2.2.2.2)上执行:<br>
+<code>proxy http -t tcp -m -p :7777</code><br>
+本地二级执行:<br>
+<code>proxy http -T tcp -P 2.2.2.2:777 -M -t tcp -p :8080</code><br>
+这样通过本地代理8080访问网站的时候就是通过与上级压缩传输访问目标网站。</p>
+<p>三级实例</p>
+<p>一级vps(ip:2.2.2.2)上执行:<br>
+<code>proxy http -t tcp -m -p :7777</code><br>
+二级vps(ip:3.3.3.3)上执行:<br>
+<code>proxy http -T tcp -P 2.2.2.2:7777 -M -t tcp -m -p :8888</code><br>
+本地三级执行:<br>
+<code>proxy http -T tcp -P 3.3.3.3:8888 -M -t tcp -p :8080</code><br>
+这样通过本地代理8080访问网站的时候就是通过与上级压缩传输访问目标网站。</p>
+<h3 id="1-14-负载均衡">1.14 负载均衡</h3>
+<p>HTTP(S)代理支持上级负载均衡，多个上级重复-P参数即可。</p>
+<p><code>proxy http --lb-method=hash -T tcp -P 1.1.1.1:33080 -P 2.1.1.1:33080 -P 3.1.1.1:33080</code></p>
+<h3 id="1-14-1-设置重试间隔和超时时间">1.14.1 设置重试间隔和超时时间</h3>
+<p><code>proxy http --lb-method=leastconn --lb-retrytime 300 --lb-timeout 300 -T tcp -P 1.1.1.1:33080 -P 2.1.1.1:33080 -P 3.1.1.1:33080 -t tcp -p :33080</code></p>
+<h3 id="1-14-2-设置权重">1.14.2 设置权重</h3>
+<p><code>proxy http --lb-method=weight -T tcp -P 1.1.1.1:33080?w=1 -P 2.1.1.1:33080?w=2 -P 3.1.1.1:33080?w=1 -t tcp -p :33080</code></p>
+<h3 id="1-14-3-使用目标地址选择上级">1.14.3 使用目标地址选择上级</h3>
+<p><code>proxy http --lb-hashtarget --lb-method=hash -T tcp -P 1.1.1.1:33080 -P 2.1.1.1:33080 -P 3.1.1.1:33080 -t tcp -p :33080</code></p>
+<h3 id="1-15-限速">1.15 限速</h3>
+<p>限速100K，通过<code>-l</code>参数即可指定，比如:100K 2000K 1M . 0意味着无限制。</p>
+<p><code>proxy http -t tcp -p 2.2.2.2:33080 -l 100K</code></p>
+<h3 id="1-16-指定出口ip">1.16 指定出口IP</h3>
+<p><code>--bind-listen</code>参数，就可以开启客户端用<code>入口IP</code>连接过来的，就用<code>入口IP</code>作为<code>出口IP</code>访问目标网站的功能。如果绑定了不正确的IP会导致代理不能工作。</p>
+<p>普通多IP用法：</p>
+<p><code>proxy http -t tcp -p :33080 --bind-listen</code></p>
+<p>上面的写法适合本机有大量IP，不想一个一个单独写，比如本机有IP<code>3.3.3.3</code>,当客户端使用<code>3.3.3.3</code>连接代理，那么<code>3.3.3.3</code>就会作为客户端的出口IP， 这里的<code>3.3.3.3</code>就是<code>入口IP</code>和<code>出口IP</code>
+，你会发现<code>入口IP</code>和<code>出口IP</code>是一样的，<code>--bind-listen</code>这种模式人为不能干预<code>入口IP</code>和<code>出口IP</code>。</p>
+<p>单独用法：</p>
+<p>本机有IP：<code>5.5.5.5</code>，开一个代理端口<code>6666</code>，凡是通过<code>5.5.5.5:6666</code>端口进来的，都使用<code>5.5.5.5</code>作为出口IP。</p>
+<p>命令如下：</p>
+<p><code>proxy http -t tcp -p 5.5.5.5:6666 --bind-listen</code></p>
+<h4 id="自由指定出口ip">自由指定出口IP</h4>
+<p>上面的<code>--bind-listen</code>参数虽然可以指定出口IP，但是<code>入口IP</code>和<code>出口IP</code>不能人为干预。如果想入口IP和出口IP不一样， 可以使用<code>--bind-ip</code>参数，格式：<code>IP:端口</code>，比如： <code>1.1.1.1:8080</code>
+，<code>[2000:0:0:0:0:0:0:1]:8080</code>。 多个绑定需求，可以重复<code>--bind-ip</code>参数即可。</p>
+<p>比如本机有IP<code>5.5.5.5</code>,<code>6.6.6.6</code>，监听了<code>8888</code>和<code>7777</code>两个端口，命令如下：</p>
+<p><code>proxy http -t tcp -p :8888,:7777 --bind-ip 5.5.5.5:7777 --bind-ip 6.6.6.6:8888</code></p>
+<p>那么客户端访问<code>7777</code>端口，出口IP就是<code>5.5.5.5</code>，访问<code>8888</code>端口，出口IP就是<code>6.6.6.6</code>，如果同时设置了<code>--bind-ip</code>和<code>--bind-listen</code>,<code>--bind-ip</code>的优先级更高。</p>
+<p>另外，<code>--bind-ip</code>参数的<code>IP</code>部分，支持指定<code>网卡名称</code>，<code>通配符</code>，还能指定多个，详细说明如下：</p>
+<ul>
+<li>指定网卡名称，比如：<code>--bind-ip eth0:7777</code>，那么客户端访问<code>7777</code>端口，出口IP就是eth0网卡的IP。</li>
+<li>网卡名称支持通配符，比如：<code>--bind-ip eth0.*:7777</code>，那么客户端访问<code>7777</code>端口，出口IP就是<code>eth0.</code>开头网卡的IP中随机选择的一个。</li>
+<li>IP支持通配符，比如：<code>--bind-ip 192.168.?.*:7777</code>，那么客户端访问<code>7777</code>端口，出口IP就是机器所有IP中，匹配<code>192.168.?.*</code>的IP中随机选择的一个。</li>
+<li>还可以是网卡名称和IP的多个组合，多个使用半角逗号分割，比如：<code>--bind-ip pppoe??,192.168.?.*:7777</code>，那么客户端访问<code>7777</code>端口，出口IP就是机器网卡名称匹配<code>pppoe??</code>
+和机器所有IP中匹配<code>192.168.?.*</code>的IP中随机选择的一个。</li>
+<li>通配符<code>*</code>代表0至任意多个字符，<code>?</code>代表1个字符。</li>
+<li>如果网卡IP发生变化，也会实时生效。</li>
+<li>可以通过<code>--bind-refresh</code>参数，指定刷新本地网卡信息的间隔，默认<code>5</code>，单位秒。</li>
+</ul>
+<h3 id="1-17-证书参数使用base64数据">1.17 证书参数使用base64数据</h3>
+<p>默认情况下-C，-K参数是crt证书和key文件的路径，</p>
+<p>如果是base64://开头，那么就认为后面的数据是base64编码的，会解码后使用。</p>
+<h3 id="1-18-智能模式">1.18 智能模式</h3>
+<p>智能模式设置，可以是intelligent|direct|parent三者之一。<br>
+默认是:parent。<br>
+每个值的含义如下:<br>
+<code>--intelligent=direct</code>，不在blocked里面的目标都直连。<br>
+<code>--intelligent=parent</code>，不在direct里面的目标都走上级。<br>
+<code>--intelligent=intelligent</code>，blocked和direct里面都没有的目标，智能判断是否使用上级访问目标。</p>
+<h3 id="1-19-查看帮助">1.19 查看帮助</h3>
+<p><code>proxy help http</code></p>
+
+      </article>
+
+      <nav class="doc-pager" aria-label="Pagination">
+        
+        <a class="pager-card prev" href="/goproxy/guide/first-start/">
+          <span class="pager-dir">← 上一页</span>
+          <span class="pager-title">首次使用必看</span>
+        </a>
+        
+
+        
+        <a class="pager-card next" href="/goproxy/services/tcp/">
+          <span class="pager-dir">下一页 →</span>
+          <span class="pager-title">2. TCP 代理</span>
+        </a>
+        
+      </nav>
+    </div>
+  </main>
+
+  <aside class="toc-aside" aria-label="TOC">
+    <div class="toc-sticky">
+      <div class="toc-title">本页目录</div>
+      
+      <ul class="toc-list" id="tocList">
+        
+        <li class="toc-item level-3">
+          <a href="#1-1-%e6%99%ae%e9%80%9a%e4%b8%80%e7%ba%a7http%e4%bb%a3%e7%90%86" data-toc-link="1-1-普通一级http代理">1.1.普通一级HTTP代理</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#1-2-%e6%99%ae%e9%80%9a%e4%ba%8c%e7%ba%a7http%e4%bb%a3%e7%90%86" data-toc-link="1-2-普通二级http代理">1.2.普通二级HTTP代理</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#1-3-http%e4%ba%8c%e7%ba%a7%e4%bb%a3%e7%90%86-%e5%8a%a0%e5%af%86" data-toc-link="1-3-http二级代理-加密">1.3.HTTP二级代理(加密)</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#1-4-http%e4%b8%89%e7%ba%a7%e4%bb%a3%e7%90%86-%e5%8a%a0%e5%af%86" data-toc-link="1-4-http三级代理-加密">1.4.HTTP三级代理(加密)</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#1-5-basic%e8%ae%a4%e8%af%81-api%e8%ae%a4%e8%af%81" data-toc-link="1-5-basic认证-api认证">1.5.Basic认证，API认证</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#1-6-http%e4%bb%a3%e7%90%86%e6%b5%81%e9%87%8f%e5%bc%ba%e5%88%b6%e8%b5%b0%e4%b8%8a%e7%ba%a7http%e4%bb%a3%e7%90%86" data-toc-link="1-6-http代理流量强制走上级http代理">1.6.HTTP代理流量强制走上级HTTP代理</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#1-7-http-s-%e9%80%9a%e8%bf%87ssh%e4%b8%ad%e8%bd%ac" data-toc-link="1-7-http-s-通过ssh中转">1.7.HTTP(S)通过SSH中转</a>
+        </li>
+        
+        <li class="toc-item level-4">
+          <a href="#1-7-1-ssh%e7%94%a8%e6%88%b7%e5%90%8d%e5%92%8c%e5%af%86%e7%a0%81%e7%9a%84%e6%96%b9%e5%bc%8f" data-toc-link="1-7-1-ssh用户名和密码的方式">1.7.1 ssh用户名和密码的方式</a>
+        </li>
+        
+        <li class="toc-item level-4">
+          <a href="#1-7-2-ssh%e7%94%a8%e6%88%b7%e5%90%8d%e5%92%8c%e5%af%86%e9%92%a5%e7%9a%84%e6%96%b9%e5%bc%8f" data-toc-link="1-7-2-ssh用户名和密钥的方式">1.7.2 ssh用户名和密钥的方式</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#1-8-kcp%e5%8d%8f%e8%ae%ae%e4%bc%a0%e8%be%93" data-toc-link="1-8-kcp协议传输">1.8.KCP协议传输</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#1-9-http-s-%e5%8f%8d%e5%90%91%e4%bb%a3%e7%90%86" data-toc-link="1-9-http-s-反向代理">1.9 HTTP(S)反向代理</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#1-10-http-s-%e9%80%8f%e6%98%8e%e4%bb%a3%e7%90%86" data-toc-link="1-10-http-s-透明代理">1.10 HTTP(S)透明代理</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#1-11-%e8%87%aa%e5%ae%9a%e4%b9%89dns" data-toc-link="1-11-自定义dns">1.11 自定义DNS</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#1-12-%e8%87%aa%e5%ae%9a%e4%b9%89%e5%8a%a0%e5%af%86" data-toc-link="1-12-自定义加密">1.12 自定义加密</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#1-13-%e5%8e%8b%e7%bc%a9%e4%bc%a0%e8%be%93" data-toc-link="1-13-压缩传输">1.13 压缩传输</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#1-14-%e8%b4%9f%e8%bd%bd%e5%9d%87%e8%a1%a1" data-toc-link="1-14-负载均衡">1.14 负载均衡</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#1-14-1-%e8%ae%be%e7%bd%ae%e9%87%8d%e8%af%95%e9%97%b4%e9%9a%94%e5%92%8c%e8%b6%85%e6%97%b6%e6%97%b6%e9%97%b4" data-toc-link="1-14-1-设置重试间隔和超时时间">1.14.1 设置重试间隔和超时时间</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#1-14-2-%e8%ae%be%e7%bd%ae%e6%9d%83%e9%87%8d" data-toc-link="1-14-2-设置权重">1.14.2 设置权重</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#1-14-3-%e4%bd%bf%e7%94%a8%e7%9b%ae%e6%a0%87%e5%9c%b0%e5%9d%80%e9%80%89%e6%8b%a9%e4%b8%8a%e7%ba%a7" data-toc-link="1-14-3-使用目标地址选择上级">1.14.3 使用目标地址选择上级</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#1-15-%e9%99%90%e9%80%9f" data-toc-link="1-15-限速">1.15 限速</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#1-16-%e6%8c%87%e5%ae%9a%e5%87%ba%e5%8f%a3ip" data-toc-link="1-16-指定出口ip">1.16 指定出口IP</a>
+        </li>
+        
+        <li class="toc-item level-4">
+          <a href="#%e8%87%aa%e7%94%b1%e6%8c%87%e5%ae%9a%e5%87%ba%e5%8f%a3ip" data-toc-link="自由指定出口ip">自由指定出口IP</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#1-17-%e8%af%81%e4%b9%a6%e5%8f%82%e6%95%b0%e4%bd%bf%e7%94%a8base64%e6%95%b0%e6%8d%ae" data-toc-link="1-17-证书参数使用base64数据">1.17 证书参数使用base64数据</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#1-18-%e6%99%ba%e8%83%bd%e6%a8%a1%e5%bc%8f" data-toc-link="1-18-智能模式">1.18 智能模式</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#1-19-%e6%9f%a5%e7%9c%8b%e5%b8%ae%e5%8a%a9" data-toc-link="1-19-查看帮助">1.19 查看帮助</a>
+        </li>
+        
+      </ul>
+      
+    </div>
+  </aside>
+</div>
+
+
+  
+  <div class="search-modal" id="searchModal" aria-hidden="true">
+    <div class="search-backdrop" data-close-search></div>
+    <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search">
+      <div class="search-input-bar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" id="searchInput" placeholder="输入关键词或参数名（如 --server-keys、--auth-timeout、bridge、sps）" autocomplete="off" spellcheck="false">
+        <button type="button" class="search-clear" id="searchClearBtn" hidden>清空</button>
+        <button type="button" class="search-esc" data-close-search>ESC</button>
+      </div>
+      <div class="search-results" id="searchResults" data-empty-text="输入关键词或参数开始检索，支持参数名优先匹配。">
+        <div class="search-empty">输入关键词或参数开始检索，支持参数名优先匹配。</div>
+      </div>
+      <div class="search-footer">
+        <span><kbd>↑</kbd><kbd>↓</kbd> Navigate</span>
+        <span><kbd>Enter</kbd> Open</span>
+        <span><kbd>Esc</kbd> Close</span>
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close">✕</button>
+    <img id="lightboxImg" src="" alt="">
+  </div>
+
+  <button type="button" class="back-top" id="backTopBtn" aria-label="Back to top">↑</button>
+
+  <script src="/goproxy/assets/app.js"></script>
+</body>
+</html>

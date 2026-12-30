@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>4. Expose Intranet | GOPROXY Manual</title>
+  <meta name="description" content="Core Services - 4. Expose Intranet">
+  <link rel="icon" href="/goproxy/doc/images/logo2.png">
+  
+  <link rel="alternate" hreflang="zh-CN" href="/goproxy/services/nat/">
+  <link rel="alternate" hreflang="en" href="/goproxy/en/services/nat/">
+  <link rel="alternate" hreflang="x-default" href="/goproxy/services/nat/">
+  
+  
+  <script>
+    (function () {
+      var saved = localStorage.getItem('goproxy-docs-theme');
+      var valid = ['light', 'dark', 'ocean', 'sepia'];
+      if (saved && valid.indexOf(saved) !== -1) {
+        document.documentElement.setAttribute('data-theme', saved);
+      } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="/goproxy/assets/style.css">
+</head>
+<body data-base-url="/goproxy/" data-search-index="/goproxy/en/search-index.json" data-lang="en">
+  <div class="read-progress" id="readProgress"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        
+        <button type="button" class="icon-btn mobile-only" id="mobileMenuBtn" aria-label="Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        
+        <a class="brand" href="/goproxy/en/">
+          <img src="/goproxy/doc/images/logo2.png" alt="GOPROXY" class="brand-logo">
+          <span class="brand-name">GOPROXY</span>
+          <span class="brand-badge">Manual</span>
+        </a>
+        <nav class="top-nav" aria-label="Main Navigation">
+          
+            
+            <a href="/goproxy/en/guide/install/" class="">Getting Started</a>
+            
+          
+            
+            <a href="/goproxy/en/services/http/" class="active">Core Services</a>
+            
+          
+            
+            <a href="/goproxy/en/features/kcp/" class="">Shared Features</a>
+            
+          
+          <a href="https://www.goproxy.win/" target="_blank" rel="noopener">Website ↗</a>
+          
+        </nav>
+      </div>
+
+      <div class="topbar-right">
+        <button type="button" class="search-trigger" id="openSearchBtn" aria-label="Search docs / flags...">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="search-trigger-text">Search docs / flags...</span>
+          <kbd class="search-kbd">⌘K</kbd>
+        </button>
+
+        
+        <a class="lang-switch-btn" href="/goproxy/services/nat/" data-switch-lang="zh" title="Switch Language">中文</a>
+        
+
+        <div class="theme-switcher" id="themeSwitcher">
+          <button type="button" class="theme-btn" id="themeMenuBtn" aria-label="Theme" aria-haspopup="true" aria-expanded="false">
+            <span class="theme-dot" id="currentThemeDot"></span>
+            <span class="theme-label" id="currentThemeLabel">晴空</span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="theme-popover" id="themePopover" role="menu">
+            <button type="button" class="theme-opt" data-set-theme="light" role="menuitem">
+              <span class="swatch swatch-light"></span>
+              <span><strong>晴空 / Light</strong><small>Clean White</small></span>
+            </button>
+            <button type="button" class="theme-opt" data-set-theme="dark" role="menuitem">
+              <span class="swatch swatch-dark"></span>
+              <span><strong>暗夜 / Dark</strong><small>Deep Slate</small></span>
+            </button>
+            <button type="button" class="theme-opt" data-set-theme="ocean" role="menuitem">
+              <span class="swatch swatch-ocean"></span>
+              <span><strong>深海 / Ocean</strong><small>Nord Cyan</small></span>
+            </button>
+            <button type="button" class="theme-opt" data-set-theme="sepia" role="menuitem">
+              <span class="swatch swatch-sepia"></span>
+              <span><strong>暖纸 / Sepia</strong><small>Warm Paper</small></span>
+            </button>
+          </div>
+        </div>
+
+        <a class="icon-btn" href="https://github.com/snail007/goproxy" target="_blank" rel="noopener" aria-label="GitHub">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.18-.02-2.14-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.69 1.24 3.35.95.1-.74.4-1.24.73-1.53-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.66.79.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  
+<div class="doc-shell">
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <aside class="sidebar" id="sidebar" aria-label="Sidebar">
+    <div class="sidebar-scroll">
+      
+      <div class="side-group">
+        <div class="side-group-title">Getting Started</div>
+        <ul class="side-list">
+          
+          <li>
+            <a class="side-link " href="/goproxy/en/guide/install/">
+              How to Install
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/en/guide/editions/">
+              Purchase Commercial Edition
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/en/guide/first-start/">
+              First Start
+            </a>
+          </li>
+          
+        </ul>
+      </div>
+      
+      <div class="side-group">
+        <div class="side-group-title">Core Services</div>
+        <ul class="side-list">
+          
+          <li>
+            <a class="side-link " href="/goproxy/en/services/http/">
+              1. HTTP Proxies
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/en/services/tcp/">
+              2. TCP Proxies
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/en/services/udp/">
+              3. UDP Proxies
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link active" href="/goproxy/en/services/nat/">
+              4. Expose Intranet
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/en/services/socks5/">
+              5. SOCKS5 Proxies
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/en/services/sps/">
+              6. SPS Protocol Convert
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/en/services/dns/">
+              8. Security DNS
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/en/services/cluster/">
+              11. Cluster
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/en/services/reverse-proxy/">
+              12. HTTP/HTTPS Website Reverse Proxy
+            </a>
+          </li>
+          
+        </ul>
+      </div>
+      
+      <div class="side-group">
+        <div class="side-group-title">Shared Features</div>
+        <ul class="side-list">
+          
+          <li>
+            <a class="side-link " href="/goproxy/en/features/kcp/">
+              7. KCP Configuration
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/en/features/api-auth/">
+              9. API Authentication
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/en/features/local-auth/">
+              10. Authentication
+            </a>
+          </li>
+          
+        </ul>
+      </div>
+      
+    </div>
+  </aside>
+
+  <main class="doc-main">
+    <div class="doc-container">
+      <div class="doc-meta-bar">
+        <div class="breadcrumb">
+          <a href="/goproxy/en/">Home</a>
+          <span>/</span>
+          <span>Core Services</span>
+          <span>/</span>
+          <span class="current">4. Expose Intranet</span>
+        </div>
+        <div class="meta-pills">
+          <span class="meta-pill">~24375 chars</span>
+          <span class="meta-pill">58 min read</span>
+          
+        </div>
+      </div>
+
+      
+      <div class="flag-bar">
+        <span class="flag-bar-label">Flags on this page:</span>
+        <div class="flag-chips">
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="-p">-p</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="-C">-C</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="-K">-K</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="-r">-r</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="-P">-P</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="--udp">--udp</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="-J">-J</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="--http-host">--http-host</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="--server-id">--server-id</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="--p2p">--p2p</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="--client-keys">--client-keys</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="--auth-url">--auth-url</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="--server-keys">--server-keys</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="--server-key">--server-key</button>
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+        </div>
+      </div>
+      
+
+      <article class="prose" id="docContent">
+        <h1 id="4-expose-intranet">4. Expose Intranet</h1>
+<h3 id="4-1-principle-description">4.1 principle description</h3>
+<p>Intranet penetration, divided into two versions, &quot;multi-link version&quot; and &quot;multiplexed version&quot;, generally like a web service, this service is not a long-term connection, it is recommended to use &quot;multi-link version&quot;, if it is to keep long The time connection suggests using a &quot;multiplexed version.&quot;</p>
+<ol>
+<li>Multi-link version, the corresponding sub-command is tserver, tclient, tbridge.</li>
+<li>Multiplexed version, the corresponding subcommand is server, client, bridge.</li>
+<li>The parameters of the multi-link version and the multiplex version are exactly the same.</li>
+<li>The multiplexed version of the server, client can open the compressed transmission, the parameter is --c.</li>
+<li>server, client either open compression, or not open, can not open only one.</li>
+</ol>
+<p>The following tutorial uses the &quot;multiplexed version&quot; as an example to illustrate how to use it.<br>
+The intranet penetration consists of three parts: client, server, and bridge; client and server actively connect to the bridge for bridging.</p>
+<h3 id="4-2-tcp-common-usage">4.2 TCP common usage</h3>
+<p>Background:</p>
+<ul>
+<li>Company Machine A provides web service port 80</li>
+<li>There is a VPS, public network IP: 22.22.22.22</li>
+</ul>
+<p>Demand:<br>
+At home, you can access the port 80 of company machine A by accessing port 28080 of the VPS.</p>
+<p>Steps:<br>
+Execute on vps<br>
+<code>proxy bridge -p &quot;:33080&quot; -C proxy.crt -K proxy.key</code><br>
+<code>proxy server -r &quot;:28080@:80&quot; -P &quot;127.0.0.1:33080&quot; -C proxy.crt -K proxy.key</code></p>
+<ol>
+<li>Execute on company machine A<br>
+<code>proxy client -P &quot;22.22.22.22:33080&quot; -C proxy.crt -K proxy.key</code></li>
+</ol>
+<p>Complete</p>
+<h3 id="4-3-wechat-interface-local-development">4.3 WeChat interface local development</h3>
+<p>Background:</p>
+<ul>
+<li>Your own notebook provides nginx service port 80</li>
+<li>There is a VPS, public network IP: 22.22.22.22</li>
+</ul>
+<p>Demand:<br>
+Fill in the address in the webpage callback interface configuration of WeChat's development account: http://22.22.22.22/calback.php<br>
+Then you can access the calback.php under the 80 port of the notebook. If you need to bind the domain name, you can use your own domain name.<br>
+For example: wx-dev.xxx.com resolves to 22.22.22.22, and then in your own notebook nginx<br>
+Configure the domain name wx-dev.xxx.com to the specific directory.</p>
+<p>Steps:</p>
+<ol>
+<li>
+<p>Execute on vps to ensure that port 80 of vps is not occupied by other programs.<br>
+<code>proxy bridge -p &quot;:33080&quot; -C proxy.crt -K proxy.key</code><br>
+<code>proxy server -r &quot;:80@:80&quot; -P &quot;22.22.22.22:33080&quot; -C proxy.crt -K proxy.key</code></p>
+</li>
+<li>
+<p>Execute on your laptop<br>
+<code>proxy client -P &quot;22.22.22.22:33080&quot; -C proxy.crt -K proxy.key</code></p>
+</li>
+</ol>
+<p>Complete</p>
+<h3 id="4-4-udp-common-usage">4.4 UDP common usage</h3>
+<p>Background:</p>
+<ul>
+<li>Company Machine A provides DNS resolution service, UDP: port 53</li>
+<li>There is a VPS, public network IP: 22.22.22.22</li>
+</ul>
+<p>Demand:<br>
+At home, you can use the company machine A to perform domain name resolution services by setting the local dns to 22.22.22.22.</p>
+<p>Steps:<br>
+Execute on vps<br>
+<code>proxy bridge -p &quot;:33080&quot; -C proxy.crt -K proxy.key</code><br>
+<code>proxy server --udp -r &quot;:53@:53&quot; -P &quot;127.0.0.1:33080&quot; -C proxy.crt -K proxy.key</code></p>
+<ol>
+<li>Execute on company machine A<br>
+<code>proxy client -P &quot;22.22.22.22:33080&quot; -C proxy.crt -K proxy.key</code></li>
+</ol>
+<p>Complete</p>
+<h3 id="4-5-advanced-usage-one">4.5 advanced usage one</h3>
+<p>Background:</p>
+<ul>
+<li>Company Machine A provides web service port 80</li>
+<li>There is a VPS, public network IP: 22.22.22.22</li>
+</ul>
+<p>Demand:<br>
+In order to be safe, I don't want to have access to the company machine A on the VPS, and I can access the port 28080 of the machine at home.<br>
+Access to port 80 of company machine A via an encrypted tunnel.</p>
+<p>Steps:<br>
+Execute on vps<br>
+<code>proxy bridge -p &quot;:33080&quot; -C proxy.crt -K proxy.key</code></p>
+<ol>
+<li>
+<p>Execute on company machine A<br>
+<code>proxy client -P &quot;22.22.22.22:33080&quot; -C proxy.crt -K proxy.key</code></p>
+</li>
+<li>
+<p>Execute on your home computer<br>
+<code>proxy server -r &quot;:28080@:80&quot; -P &quot;22.22.22.22:33080&quot; -C proxy.crt -K proxy.key</code></p>
+</li>
+</ol>
+<p>Complete</p>
+<h3 id="4-6-advanced-usage-ii">4.6 Advanced Usage II</h3>
+<p>Tip:<br>
+If multiple clients are connected to the same bridge at the same time, you need to specify a different key, which can be set by the --k parameter, and --k can be any unique string.<br>
+Just be the only one on the same bridge.<br>
+When the server is connected to the bridge, if there are multiple clients connecting to the same bridge at the same time, you need to use the --k parameter to select the client.<br>
+Expose multiple ports by repeating the -r parameter. The format of -r is: &quot;local IP: local port @clientHOST:client port&quot;.</p>
+<p>Background:</p>
+<ul>
+<li>Company Machine A provides web service port 80, ftp service port 21</li>
+<li>There is a VPS, public network IP: 22.22.22.22</li>
+</ul>
+<p>Demand:<br>
+At home, you can access the port 80 of company machine A by accessing port 28080 of the VPS.<br>
+At home, I can access the 21 port of company machine A by accessing port 29090 of the VPS.</p>
+<p>Steps:<br>
+Execute on vps<br>
+<code>proxy bridge -p &quot;:33080&quot; -C proxy.crt -K proxy.key</code><br>
+<code>proxy server -r &quot;:28080@:80&quot; -r &quot;:29090@:21&quot; --k test -P &quot;127.0.0.1:33080&quot; -C proxy.crt -K proxy.key</code></p>
+<ol>
+<li>Execute on company machine A<br>
+<code>proxy client --k test -P &quot;22.22.22.22:33080&quot; -C proxy.crt -K proxy.key</code></li>
+</ol>
+<p>Complete</p>
+<h3 id="4-7-server-r-parameter">4.7.server -r parameter</h3>
+<p>The full format of -r is: <code>PROTOCOL://LOCAL_IP:LOCAL_PORT@[CLIENT_KEY]CLIENT_LOCAL_HOST:CLIENT_LOCAL_PORT</code></p>
+<p>4.7.1. Protocol PROTOCOL: tcp or udp.<br>
+For example: <code>-r &quot;udp://:10053@:53&quot; -r &quot;tcp://:10800@:1080&quot; -r &quot;:8080@:80&quot;</code><br>
+If the --udp parameter is specified, PROTOCOL defaults to udp, then:<code>-r &quot;:8080@:80&quot;</code> defaults to udp;<br>
+If the --udp parameter is not specified, PROTOCOL defaults to tcp, then: <code>-r &quot;:8080@:80&quot;</code> defaults to tcp;</p>
+<p>4.7.2. CLIENT_KEY: The default is default.<br>
+For example: -r &quot;udp://:10053@[test1]:53&quot; -r &quot;tcp://:10800@[test2]:1080&quot; -r &quot;:8080@:80&quot;<br>
+If the --k parameter is specified, such as --k test, then: <code>-r &quot;:8080@:80&quot;</code>CLIENT_KEY defaults to test;<br>
+If the --k parameter is not specified, then: <code>-r &quot;:8080@:80&quot;</code>CLIENT_KEY defaults to default;</p>
+<p>4.7.3. LOCAL_IP is empty. The default is: <code>0.0.0.0</code>, CLIENT_LOCAL_HOST is empty. The default is: <code>127.0.0.1</code>;</p>
+<h3 id="4-8-server-and-client-connect-bridge-through-proxy">4.8.server and client connect bridge through proxy</h3>
+<p>Sometimes the network where the server or client is located cannot directly access the external network. You need to use an https or socks5 proxy to access the Internet. Then this time<br>
+The -J parameter can help you to connect the server or client to the bridge via https or socks5.<br>
+The -J parameter format is as follows:</p>
+<p>Https proxy writing:<br>
+The proxy needs authentication, username: username password: password<br>
+Https://username:password@host:port<br>
+Agent does not require authentication<br>
+Https://host:port</p>
+<p>Socks5 proxy writing:<br>
+The proxy needs authentication, username: username password: password<br>
+Socks5://username:password@host:port<br>
+Agent does not require authentication<br>
+Socks5://host:port</p>
+<p>Host: the IP or domain name of the proxy<br>
+Port: the port of the proxy</p>
+<h3 id="4-9-expose-http-service">4.9. Expose HTTP service</h3>
+<p>Usually the HTTP request client will use the server's ip and port to set the HOST field, but it is not the same as the expected backend actual HOST, which causes tcp to be passed.However, the backend relies on the HOST field to locate the virtual host and it will not work. Now use the <code>--http-host</code> parameter to force the HOST field value of the http header to be the actual value of the backend.Domain names and ports can be easily solved. After using the <code>--http-host</code> parameter, two headers will be added to the header of each HTTP request. The <code>X-Forwarded-For</code> and <code>X-Real-IP</code> values are the client IP, so the backend http service can easily obtain the real IP address of the client.</p>
+<p>The format of the <code>server</code>-http-host parameter is as follows:</p>
+<p><code>--http-host www.test.com:80@2200</code>, if the server listens to multiple ports, just repeat the <code>--http-host</code> parameter to set the HOST for each port.</p>
+<p>Example:</p>
+<p>For example, the client local nginx, 127.0.0.1:80 provides a web service, which is bound to a domain name <code>local.com</code>.</p>
+<p>Then the server startup parameters can be as follows:</p>
+<p><code>proxy server -P :30000 -r :2500@127.0.0.1:80 --http-host local.com@2500</code></p>
+<p>Explanation:</p>
+<p><code>-r :2500@127.0.0.1:80</code> and <code>--http-host local.com:80@2500</code> The 2500 port is the port that the server listens locally.</p>
+<p>When the http protocol is used to request the ip:2500 port of the server, the header HOST field of http will be set to <code>local.com</code>.</p>
+<h3 id="4-10-about-traffic-statistics">4.10 About traffic statistics</h3>
+<p>If you start a server docking peer separately, it is the proxy-admin control panel. You need to create a new mapping in the upper-level control panel to obtain the ID of the mapping rule.</p>
+<p>Then start the server and add the parameter --server-id=the ID of the mapping rule to count the traffic.</p>
+<h3 id="4-11-about-p2p">4.11 About p2p</h3>
+<p>Intranet penetration support When the server and client network conditions are met, the server and client are directly connected through p2p. The opening method is:</p>
+<p>When starting the bridge, server, client, add the <code>--p2p</code> parameter. The server's -r parameter can be used to enable p2p (ptcp and pudp) for the port.</p>
+<p>If the p2p hole fails between the server and the client, the bridge transfer data is automatically switched.</p>
+<h3 id="4-12-client-key-whitelist">4.12 Client key whitelist</h3>
+<p>The intranet penetrating bridge can set the client key whitelist. The parameter is --client-keys. The format can be:</p>
+<p>a. File name, file content One client key can only contain the alphanumeric underscore, which is the value of the client startup parameter --k. Only the client key can connect to the whitelist client. The line starting with # is a comment.</p>
+<p>b. The base64 encoding at the beginning of &quot;base64://&quot; is the content of the file described in a above, for example: base64://ajfpoajsdfa=</p>
+<p>c. &quot;str://&quot; multiple keywords separated by a comma at the beginning, such as: str://default,company,school</p>
+<p>The default is empty, allowing all keys.</p>
+<h3 id="4-13-bridge-server-key-whitelist-and-authentication-api">4.13 Bridge server key whitelist and authentication API</h3>
+<p><code>Required version: bridge, server, and SPS &gt;= v15.4</code>.</p>
+<p>Bridge server authentication is independent from the BasicAuth used by HTTP, SOCKS5, and SPS proxy clients. It does not reuse their users, passwords, caches, or lifecycles.</p>
+<h4 id="authentication-modes-and-key-requirements">Authentication modes and key requirements</h4>
+<p>The bridge enters server-authentication mode when either <code>--auth-url</code> or <code>--server-keys</code> is non-empty:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th><code>--auth-url</code></th>
+<th><code>--server-keys</code></th>
+<th>Must server/SPS send <code>--server-key</code>?</th>
+<th>HTTP authentication request</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>empty</td>
+<td>empty</td>
+<td>No; legacy-compatible mode</td>
+<td>No</td>
+</tr>
+<tr>
+<td>empty</td>
+<td>non-empty</td>
+<td>Yes; check the server key whitelist first</td>
+<td>No</td>
+</tr>
+<tr>
+<td>non-empty</td>
+<td>empty</td>
+<td>Yes; the API decides whether to allow it</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>non-empty</td>
+<td>non-empty</td>
+<td>Yes; whitelist first, then the API</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>--client-keys</code> remains an independent client-key whitelist and does not enable server authentication by itself. Whenever either <code>--auth-url</code> or <code>--server-keys</code> is non-empty, a regular server and SPS must send a non-empty server key with <code>--server-key</code>.</p>
+<p><code>--server-keys</code> has the same formats as <code>--client-keys</code>:</p>
+<ol>
+<li>A file path with one key per line; lines starting with <code>#</code> are comments.</li>
+<li><code>base64://</code> followed by the Base64-encoded file contents.</li>
+<li><code>str://</code> followed by comma-separated keys, for example <code>str://server-a,server-b</code>.</li>
+</ol>
+<h4 id="complete-startup-examples">Complete startup examples</h4>
+<p>Static client/server key whitelists only:</p>
+<div class="code-card"><div class="code-card-bar"><span class="code-lang">BASH</span><button type="button" class="code-copy-btn" data-copy-code>Copy</button></div><pre><code class="language-bash"># Public bridge
+proxy bridge -t tcp -p :33080 \
+  --client-keys &quot;str://client-a&quot; \
+  --server-keys &quot;str://server-a&quot;
+
+# Machine that owns the private target
+proxy client -T tcp -P bridge.example.com:33080 \
+  --k client-a -n 10
+
+# Expose local port 28080 and forward it to 127.0.0.1:8080
+# in the client-side network.
+proxy server -T tcp -P bridge.example.com:33080 \
+  --k client-a --server-key server-a -n 10 \
+  -r &quot;tcp://:28080@[client-a]127.0.0.1:8080&quot;
+</code></pre></div>
+<p>Commercial bridge HTTP authentication API. This example omits <code>--server-keys</code>, so the API makes the complete server-key decision; add <code>--server-keys</code> when local pre-filtering is also desired:</p>
+<div class="code-card"><div class="code-card-bar"><span class="code-lang">BASH</span><button type="button" class="code-copy-btn" data-copy-code>Copy</button></div><pre><code class="language-bash">proxy bridge -t tcp -p :33080 \
+  --auth-url &quot;https://auth.example.com/bridge-auth?tenant=acme&quot; \
+  --auth-code 204 --auth-timeout 3000 --auth-retry 1 \
+  --auth-cache 30 --auth-fail-cache 5
+
+proxy client -T tcp -P bridge.example.com:33080 \
+  --k client-a -n 10
+
+proxy server -T tcp -P bridge.example.com:33080 \
+  --k client-a --server-key server-a -n 10 \
+  -r &quot;tcp://:28080@[client-a]127.0.0.1:8080&quot;
+</code></pre></div>
+<p>When SPS dynamically selects a bridge upstream through its own proxy authentication API, it uses the same <code>--server-key</code> option to connect to the bridge:</p>
+<div class="code-card"><div class="code-card-bar"><span class="code-lang">BASH</span><button type="button" class="code-copy-btn" data-copy-code>Copy</button></div><pre><code class="language-bash">proxy sps -t tcp -p :18080 -T tcp -S http \
+  --auth-url &quot;https://auth.example.com/sps-auth&quot; \
+  --auth-code 204 --session-count 10 \
+  --server-key server-a
+</code></pre></div>
+<p>The SPS authentication API can return a TCP bridge:</p>
+<div class="code-card"><div class="code-card-bar"><span class="code-lang">HTTP</span><button type="button" class="code-copy-btn" data-copy-code>Copy</button></div><pre><code class="language-http">HTTP/1.1 204 No Content
+Upstream: bridge://bridge.example.com:33080?client-key=client-a
+</code></pre></div>
+<p>It can return a WS bridge with every bridge-specific parameter:</p>
+<div class="code-card"><div class="code-card-bar"><span class="code-lang">HTTP</span><button type="button" class="code-copy-btn" data-copy-code>Copy</button></div><pre><code class="language-http">HTTP/1.1 204 No Content
+Upstream: bridgews://bridge.example.com:33081/bridge?client-key=client-a&amp;m=aes-192-cfb&amp;k=ws-secret&amp;edge=mobile
+</code></pre></div>
+<p>The complete bridge upstream URL surface is:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Required</th>
+<th>Transport</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scheme</td>
+<td>Yes</td>
+<td>TCP, WS</td>
+<td>Use <code>bridge</code> for TCP; aliases are <code>bridgetcp</code> and <code>bridge+tcp</code>. Use <code>bridgews</code> for WS; its alias is <code>bridge+ws</code></td>
+</tr>
+<tr>
+<td>Host</td>
+<td>Yes</td>
+<td>TCP, WS</td>
+<td>Bridge hostname or IP; wrap IPv6 in brackets, for example <code>[::1]</code></td>
+</tr>
+<tr>
+<td>Port</td>
+<td>Yes</td>
+<td>TCP, WS</td>
+<td>Bridge listening port; it cannot be omitted</td>
+</tr>
+<tr>
+<td>URL username</td>
+<td>No</td>
+<td>TCP, WS</td>
+<td><code>bridge://client-a@host:port</code> is an alternative source for <code>client-key</code>; the query parameter wins when both exist</td>
+</tr>
+<tr>
+<td>Path</td>
+<td>No</td>
+<td>WS</td>
+<td>WS handshake path, for example <code>/bridge</code>; <code>/</code> is used when omitted</td>
+</tr>
+<tr>
+<td><code>client-key</code></td>
+<td>Yes</td>
+<td>TCP, WS</td>
+<td>Target client's <code>--k</code>; the URL username is read only when this parameter is absent</td>
+</tr>
+<tr>
+<td><code>m</code></td>
+<td>No</td>
+<td>WS</td>
+<td>WS stream cipher; defaults to <code>aes-192-cfb</code> and must match bridge <code>--ws-method</code></td>
+</tr>
+<tr>
+<td><code>k</code></td>
+<td>No</td>
+<td>WS</td>
+<td>WS stream password; defaults to <code>snail007/goproxy</code> and must match bridge <code>--ws-password</code></td>
+</tr>
+<tr>
+<td>Other query parameters</td>
+<td>No</td>
+<td>WS</td>
+<td>Parameters other than <code>client-key</code>, <code>m</code>, and <code>k</code> are forwarded unchanged in the WS handshake, for example <code>edge=mobile</code></td>
+</tr>
+<tr>
+<td><code>weight</code></td>
+<td>No</td>
+<td>TCP, WS</td>
+<td>Used only when one API response contains multiple <code>;</code>-separated upstreams; when weighting is used, every upstream needs a value greater than zero</td>
+</tr>
+</tbody>
+</table></div>
+<p>An API response that selects between multiple TCP bridges by weight is:</p>
+<div class="code-card"><div class="code-card-bar"><span class="code-lang">HTTP</span><button type="button" class="code-copy-btn" data-copy-code>Copy</button></div><pre><code class="language-http">HTTP/1.1 204 No Content
+Upstream: bridge://bridge-a.example.com:33080?client-key=client-a&amp;weight=20;bridge://bridge-b.example.com:33080?client-key=client-a&amp;weight=10
+</code></pre></div>
+<p><code>--server-key</code>, <code>--session-count</code>, and <code>--timeout</code> are SPS process options, not <code>Upstream</code> URL parameters. The ordinary proxy-upstream parameters <code>parent-type</code>, <code>parent-ws-method</code>, <code>parent-ws-password</code>, <code>parent-tls-single</code>, <code>ca</code>, <code>cert</code>, <code>key</code>, and <code>luminati</code> are not bridge controls either. Bridge upstreams support TCP application traffic over TCP or WS bridge transports; UDP, TLS, WSS, and KCP are not supported.</p>
+<p>The <code>--auth-url</code> on SPS authenticates proxy users and selects an upstream; the <code>--auth-url</code> on bridge authenticates bridge sessions and streams. They are separate call sites and can be implemented by different paths on the same HTTP service.</p>
+<h4 id="bridge-authentication-api-protocol">Bridge authentication API protocol</h4>
+<p>The bridge API flags are registered only in commercial builds: <code>--auth-url</code>, <code>--auth-log</code>, <code>--auth-timeout</code>, <code>--auth-code</code>, <code>--auth-retry</code>, <code>--auth-cache</code>, <code>--auth-fail-cache</code>, and <code>--auth-proxy</code>.</p>
+<p>The bridge sends a GET request to <code>--auth-url</code>. A status code equal to <code>--auth-code</code> (204 by default) allows the operation; any other status, request error, or timeout rejects it. No JSON body or response body is required.</p>
+<p>Each complete tunnel has four authentication events:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th><code>event</code></th>
+<th>Trigger</th>
+<th>Main key fields</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>client_session</code></td>
+<td>Client opens a reusable session</td>
+<td><code>client_key</code></td>
+<td>No server is selected yet, so <code>server_key</code> is empty</td>
+</tr>
+<tr>
+<td><code>server_session</code></td>
+<td>Server/SPS opens a reusable session</td>
+<td><code>server_key</code></td>
+<td>A regular server also sends <code>client_key</code>; SPS may leave it empty until a stream selects a client</td>
+</tr>
+<tr>
+<td><code>server_stream</code></td>
+<td>Server opens a business stream</td>
+<td><code>server_key</code> and <code>client_key</code></td>
+<td>Includes the target and server-session IDs</td>
+</tr>
+<tr>
+<td><code>client_stream</code></td>
+<td>Bridge prepares a stream to the client</td>
+<td><code>client_key</code> and <code>server_key</code></td>
+<td>Includes both client/server session IDs</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>role</code> is <code>client</code> or <code>server</code>, <code>stage</code> is <code>session</code> or <code>stream</code>, and <code>event</code> joins them with an underscore, for example <code>server_stream</code>. A positive success cache can suppress repeated API requests.</p>
+<h4 id="api-code-examples">API code examples</h4>
+<p>The following Go handlers process bridge authentication and SPS proxy authentication separately. They use independent authentication data and policies; replace the maps with a database or internal authorization service in production.</p>
+<p>Point the bridge <code>--auth-url</code> to <code>/bridge-auth</code>. This handler validates the event/role relationship and checks the client and server keys independently:</p>
+<div class="code-card"><div class="code-card-bar"><span class="code-lang">GO</span><button type="button" class="code-copy-btn" data-copy-code>Copy</button></div><pre><code class="language-go">import (
+    &quot;log&quot;
+    &quot;net/http&quot;
+)
+
+var bridgeClientKeys = map[string]bool{&quot;client-a&quot;: true}
+var bridgeServerKeys = map[string]bool{&quot;server-a&quot;: true}
+
+func bridgeAuth(w http.ResponseWriter, r *http.Request) {
+    if r.Method != http.MethodGet {
+        w.Header().Set(&quot;Allow&quot;, http.MethodGet)
+        http.Error(w, &quot;method not allowed&quot;, http.StatusMethodNotAllowed)
+        return
+    }
+
+    q := r.URL.Query()
+    if q.Get(&quot;service&quot;) != &quot;bridge&quot; || q.Get(&quot;protocol_version&quot;) != &quot;1&quot; {
+        http.Error(w, &quot;bad request&quot;, http.StatusBadRequest)
+        return
+    }
+
+    event := q.Get(&quot;event&quot;)
+    key := q.Get(&quot;key&quot;)
+    clientKey := q.Get(&quot;client_key&quot;)
+    serverKey := q.Get(&quot;server_key&quot;)
+    targetKey := q.Get(&quot;target_key&quot;)
+    shapeOK := event == q.Get(&quot;role&quot;)+&quot;_&quot;+q.Get(&quot;stage&quot;)
+    clientOK := bridgeClientKeys[clientKey]
+    serverOK := bridgeServerKeys[serverKey]
+    isSPS := q.Get(&quot;sps&quot;) == &quot;1&quot;
+    allowed := false
+
+    switch event {
+    case &quot;client_session&quot;:
+        allowed = shapeOK &amp;&amp; key == clientKey &amp;&amp; clientOK
+    case &quot;server_session&quot;:
+        allowed = shapeOK &amp;&amp; key == serverKey &amp;&amp; serverOK &amp;&amp;
+            (isSPS || (clientOK &amp;&amp; targetKey == clientKey))
+    case &quot;server_stream&quot;:
+        allowed = shapeOK &amp;&amp; key == serverKey &amp;&amp; serverOK &amp;&amp;
+            clientOK &amp;&amp; targetKey == clientKey
+    case &quot;client_stream&quot;:
+        allowed = shapeOK &amp;&amp; key == clientKey &amp;&amp; clientOK &amp;&amp;
+            serverOK &amp;&amp; targetKey == serverKey
+    default:
+        http.Error(w, &quot;unknown event&quot;, http.StatusBadRequest)
+        return
+    }
+
+    log.Printf(&quot;event=%s allowed=%t request_id=%s machine_id=%s session_id=%s stream_id=%s&quot;,
+        event, allowed, q.Get(&quot;request_id&quot;), q.Get(&quot;machine_id&quot;),
+        q.Get(&quot;session_id&quot;), q.Get(&quot;stream_id&quot;))
+    if !allowed {
+        http.Error(w, &quot;forbidden&quot;, http.StatusForbidden)
+        return
+    }
+    w.WriteHeader(http.StatusNoContent)
+}
+</code></pre></div>
+<p>Point the SPS <code>--auth-url</code> to a separate <code>/sps-auth</code>. This handler verifies the proxy username/password and then selects the bridge and client key through the <code>Upstream</code> response header:</p>
+<div class="code-card"><div class="code-card-bar"><span class="code-lang">GO</span><button type="button" class="code-copy-btn" data-copy-code>Copy</button></div><pre><code class="language-go">import &quot;net/http&quot;
+
+type spsAccount struct {
+    password string
+    upstream string
+}
+
+var spsUsers = map[string]spsAccount{
+    &quot;alice&quot;: {
+        password: &quot;secret&quot;,
+        upstream: &quot;bridge://bridge.example.com:33080?client-key=client-a&quot;,
+    },
+    &quot;bob&quot;: {
+        password: &quot;secret&quot;,
+        upstream: &quot;bridgews://bridge.example.com:33081/bridge?client-key=client-a&amp;m=aes-192-cfb&amp;k=ws-secret&amp;edge=mobile&quot;,
+    },
+}
+
+func spsAuth(w http.ResponseWriter, r *http.Request) {
+    if r.Method != http.MethodGet {
+        w.Header().Set(&quot;Allow&quot;, http.MethodGet)
+        http.Error(w, &quot;method not allowed&quot;, http.StatusMethodNotAllowed)
+        return
+    }
+
+    q := r.URL.Query()
+    account, exists := spsUsers[q.Get(&quot;user&quot;)]
+    if !exists || account.password != q.Get(&quot;pass&quot;) {
+        http.Error(w, &quot;forbidden&quot;, http.StatusForbidden)
+        return
+    }
+
+    w.Header().Set(&quot;Upstream&quot;, account.upstream)
+    w.WriteHeader(http.StatusNoContent)
+}
+</code></pre></div>
+<p>Register <code>http.HandleFunc(&quot;/bridge-auth&quot;, bridgeAuth)</code> and <code>http.HandleFunc(&quot;/sps-auth&quot;, spsAuth)</code> in the existing HTTP service. Use the endpoints with:</p>
+<div class="code-card"><div class="code-card-bar"><span class="code-lang">BASH</span><button type="button" class="code-copy-btn" data-copy-code>Copy</button></div><pre><code class="language-bash">proxy bridge -t tcp -p :33080 \
+  --auth-url &quot;https://auth.example.com/bridge-auth&quot; \
+  --auth-code 204
+
+proxy sps -t tcp -p :18080 -T tcp -S http \
+  --auth-url &quot;https://auth.example.com/sps-auth&quot; \
+  --auth-code 204 --server-key server-a
+</code></pre></div>
+<p>In this SPS example, proxy clients use password <code>secret</code>: username <code>alice</code> returns a TCP bridge, while <code>bob</code> returns a WS bridge with its path, <code>client-key</code>, <code>m</code>, <code>k</code>, and forwarded query parameter. When SPS uses <code>--auth-nouser</code>, change <code>spsAuth</code> to select an upstream from parameters such as <code>client_addr</code> and <code>target</code>.</p>
+<h4 id="request-examples">Request examples</h4>
+<p>The following examples use IDs from one sample tunnel. For readability, each URL shows the event-specific fields; real requests also include the network, machine, and request fields listed below. Query order is not fixed, and special characters are URL-encoded.</p>
+<p><code>client/session</code>:</p>
+<div class="code-card"><div class="code-card-bar"><span class="code-lang">HTTP</span><button type="button" class="code-copy-btn" data-copy-code>Copy</button></div><pre><code class="language-http">GET /bridge-auth?service=bridge&amp;protocol_version=1&amp;event=client_session&amp;role=client&amp;stage=session&amp;key=client-a&amp;client_key=client-a&amp;server_key=&amp;session_id=client-a-1&amp;session_index=1&amp;client_session_id=client-a-1&amp;client_session_index=1&amp;bridge_id=bridge-prod&amp;transport=tcp&amp;conn_type=client&amp;request_id=req-001&amp;attempt=1&amp;sps=0 HTTP/1.1
+Host: auth.example.com
+Accept: application/json
+User-Agent: goproxy-bridge-auth/commercial_15.4
+</code></pre></div>
+<p><code>server/session</code>:</p>
+<div class="code-card"><div class="code-card-bar"><span class="code-lang">HTTP</span><button type="button" class="code-copy-btn" data-copy-code>Copy</button></div><pre><code class="language-http">GET /bridge-auth?service=bridge&amp;protocol_version=1&amp;event=server_session&amp;role=server&amp;stage=session&amp;key=server-a&amp;client_key=client-a&amp;server_key=server-a&amp;target_key=client-a&amp;server_id=server-prod&amp;session_id=server-session-0&amp;session_index=0&amp;server_session_id=server-session-0&amp;server_session_index=0&amp;bridge_id=bridge-prod&amp;transport=tcp&amp;conn_type=server&amp;request_id=req-002&amp;attempt=1&amp;sps=0 HTTP/1.1
+Host: auth.example.com
+Accept: application/json
+User-Agent: goproxy-bridge-auth/commercial_15.4
+</code></pre></div>
+<p>For SPS <code>server/session</code>, use <code>conn_type=sps_server&amp;sps=1</code>; because no client has been selected for the stream yet, <code>client_key</code> and <code>target_key</code> are empty.</p>
+<p><code>server/stream</code>:</p>
+<div class="code-card"><div class="code-card-bar"><span class="code-lang">HTTP</span><button type="button" class="code-copy-btn" data-copy-code>Copy</button></div><pre><code class="language-http">GET /bridge-auth?service=bridge&amp;protocol_version=1&amp;event=server_stream&amp;role=server&amp;stage=stream&amp;key=server-a&amp;client_key=client-a&amp;server_key=server-a&amp;target_key=client-a&amp;target=tcp%3A127.0.0.1%3A8080&amp;server_id=server-prod&amp;session_id=server-session-0&amp;server_session_id=server-session-0&amp;server_session_index=0&amp;stream_id=stream-001&amp;bridge_id=bridge-prod&amp;transport=tcp&amp;conn_type=server&amp;request_id=req-003&amp;attempt=1&amp;sps=0 HTTP/1.1
+Host: auth.example.com
+Accept: application/json
+User-Agent: goproxy-bridge-auth/commercial_15.4
+</code></pre></div>
+<p><code>client/stream</code>:</p>
+<div class="code-card"><div class="code-card-bar"><span class="code-lang">HTTP</span><button type="button" class="code-copy-btn" data-copy-code>Copy</button></div><pre><code class="language-http">GET /bridge-auth?service=bridge&amp;protocol_version=1&amp;event=client_stream&amp;role=client&amp;stage=stream&amp;key=client-a&amp;client_key=client-a&amp;server_key=server-a&amp;target_key=server-a&amp;target=tcp%3A127.0.0.1%3A8080&amp;server_id=server-prod&amp;session_id=client-a-1&amp;client_session_id=client-a-1&amp;client_session_index=1&amp;server_session_id=server-session-0&amp;server_session_index=0&amp;stream_id=stream-001&amp;bridge_id=bridge-prod&amp;transport=tcp&amp;conn_type=client&amp;request_id=req-004&amp;attempt=1&amp;sps=0 HTTP/1.1
+Host: auth.example.com
+Accept: application/json
+User-Agent: goproxy-bridge-auth/commercial_15.4
+</code></pre></div>
+<h4 id="response-examples">Response examples</h4>
+<p>Allow a request with status 204 and no body:</p>
+<div class="code-card"><div class="code-card-bar"><span class="code-lang">HTTP</span><button type="button" class="code-copy-btn" data-copy-code>Copy</button></div><pre><code class="language-http">HTTP/1.1 204 No Content
+Content-Length: 0
+</code></pre></div>
+<p>A rejected request can return 403. Any status other than <code>--auth-code</code> is treated as an authentication failure:</p>
+<div class="code-card"><div class="code-card-bar"><span class="code-lang">HTTP</span><button type="button" class="code-copy-btn" data-copy-code>Copy</button></div><pre><code class="language-http">HTTP/1.1 403 Forbidden
+Content-Type: text/plain; charset=utf-8
+
+forbidden
+</code></pre></div>
+<h4 id="get-parameters">GET parameters</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Category</th>
+<th>GET parameters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Event and keys</td>
+<td><code>key</code>, <code>role</code>, <code>stage</code>, <code>event</code>, <code>service</code>, <code>client_key</code>, <code>server_key</code>, <code>target_key</code>, <code>target</code>, <code>sps</code></td>
+</tr>
+<tr>
+<td>Network</td>
+<td><code>client_addr</code>, <code>client_ip</code>, <code>client_port</code>, <code>remote_addr</code>, <code>remote_ip</code>, <code>remote_port</code>, <code>local_addr</code>, <code>local_ip</code>, <code>local_port</code>, <code>transport</code>, <code>conn_type</code></td>
+</tr>
+<tr>
+<td>Connection IDs</td>
+<td><code>server_id</code>, <code>session_id</code>, <code>session_index</code>, <code>client_session_id</code>, <code>client_session_index</code>, <code>server_session_id</code>, <code>server_session_index</code>, <code>stream_id</code>, <code>bridge_id</code></td>
+</tr>
+<tr>
+<td>Bridge machine</td>
+<td><code>machine_id</code>, <code>hostname</code>, <code>os</code>, <code>arch</code>, <code>cpu_count</code>, <code>pid</code>, <code>go_version</code>, <code>version</code>, <code>interface_count</code></td>
+</tr>
+<tr>
+<td>Request</td>
+<td><code>request_id</code>, <code>attempt</code>, <code>timestamp</code>, <code>timestamp_ms</code>, <code>protocol_version</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>key</code> is the primary key for the current role: it equals <code>client_key</code> for client events and <code>server_key</code> for server events. <code>client_addr</code> is the remote address connected to the bridge; <code>remote_*</code> provides the same value with unambiguous names.</p>
+<p><code>machine_id</code> is generated exclusively for bridge authentication. It does not reuse licensing or business <code>server_id</code> generation and does not expose raw hardware addresses or system IDs. Events from the same bridge use a stable <code>machine_id</code>; every HTTP attempt gets a new <code>request_id</code>, while <code>attempt</code> identifies the retry number.</p>
+<p>Keys appear in URL query parameters. Use HTTPS in production and avoid logging the complete query string in reverse-proxy access logs.</p>
+<h4 id="compatibility">Compatibility</h4>
+<ol>
+<li>When both <code>--server-keys</code> and <code>--auth-url</code> are empty and server/SPS omits <code>--server-key</code>, v15.4 uses the legacy protocol and can be mixed in either direction with pre-v15.4 bridge, client, server, and SPS binaries.</li>
+<li>The client registration protocol is unchanged, so a pre-v15.4 client can still connect to an authenticated new bridge and trigger client session/stream authentication.</li>
+<li>When either <code>--server-keys</code> or <code>--auth-url</code> is non-empty, server/SPS must send <code>--server-key</code>; older server/SPS binaries are rejected because they cannot provide it.</li>
+<li>A new server/SPS with <code>--server-key</code> uses the v15.4 authentication protocol and cannot connect to a pre-v15.4 bridge. Upgrade the bridge first, then upgrade server/SPS and enable the server key.</li>
+</ol>
+<h3 id="4-14-network-nat-type-judgment">4.14 Network NAT Type Judgment</h3>
+<p>Senat type judgment, easy to check whether the network supports p2p, you can execute: <code>proxy tools -a nattype</code></p>
+<h3 id="4-15-help">4.15 Help</h3>
+<p><code>proxy help bridge</code><br>
+<code>proxy help server</code><br>
+<code>proxy help client</code></p>
+
+      </article>
+
+      <nav class="doc-pager" aria-label="Pagination">
+        
+        <a class="pager-card prev" href="/goproxy/en/services/udp/">
+          <span class="pager-dir">← Previous</span>
+          <span class="pager-title">3. UDP Proxies</span>
+        </a>
+        
+
+        
+        <a class="pager-card next" href="/goproxy/en/services/socks5/">
+          <span class="pager-dir">Next →</span>
+          <span class="pager-title">5. SOCKS5 Proxies</span>
+        </a>
+        
+      </nav>
+    </div>
+  </main>
+
+  <aside class="toc-aside" aria-label="TOC">
+    <div class="toc-sticky">
+      <div class="toc-title">On this page</div>
+      
+      <ul class="toc-list" id="tocList">
+        
+        <li class="toc-item level-3">
+          <a href="#4-1-principle-description" data-toc-link="4-1-principle-description">4.1 principle description</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#4-2-tcp-common-usage" data-toc-link="4-2-tcp-common-usage">4.2 TCP common usage</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#4-3-wechat-interface-local-development" data-toc-link="4-3-wechat-interface-local-development">4.3 WeChat interface local development</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#4-4-udp-common-usage" data-toc-link="4-4-udp-common-usage">4.4 UDP common usage</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#4-5-advanced-usage-one" data-toc-link="4-5-advanced-usage-one">4.5 advanced usage one</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#4-6-advanced-usage-ii" data-toc-link="4-6-advanced-usage-ii">4.6 Advanced Usage II</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#4-7-server-r-parameter" data-toc-link="4-7-server-r-parameter">4.7.server -r parameter</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#4-8-server-and-client-connect-bridge-through-proxy" data-toc-link="4-8-server-and-client-connect-bridge-through-proxy">4.8.server and client connect bridge through proxy</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#4-9-expose-http-service" data-toc-link="4-9-expose-http-service">4.9. Expose HTTP service</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#4-10-about-traffic-statistics" data-toc-link="4-10-about-traffic-statistics">4.10 About traffic statistics</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#4-11-about-p2p" data-toc-link="4-11-about-p2p">4.11 About p2p</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#4-12-client-key-whitelist" data-toc-link="4-12-client-key-whitelist">4.12 Client key whitelist</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#4-13-bridge-server-key-whitelist-and-authentication-api" data-toc-link="4-13-bridge-server-key-whitelist-and-authentication-api">4.13 Bridge server key whitelist and authentication API</a>
+        </li>
+        
+        <li class="toc-item level-4">
+          <a href="#authentication-modes-and-key-requirements" data-toc-link="authentication-modes-and-key-requirements">Authentication modes and key requirements</a>
+        </li>
+        
+        <li class="toc-item level-4">
+          <a href="#complete-startup-examples" data-toc-link="complete-startup-examples">Complete startup examples</a>
+        </li>
+        
+        <li class="toc-item level-4">
+          <a href="#bridge-authentication-api-protocol" data-toc-link="bridge-authentication-api-protocol">Bridge authentication API protocol</a>
+        </li>
+        
+        <li class="toc-item level-4">
+          <a href="#api-code-examples" data-toc-link="api-code-examples">API code examples</a>
+        </li>
+        
+        <li class="toc-item level-4">
+          <a href="#request-examples" data-toc-link="request-examples">Request examples</a>
+        </li>
+        
+        <li class="toc-item level-4">
+          <a href="#response-examples" data-toc-link="response-examples">Response examples</a>
+        </li>
+        
+        <li class="toc-item level-4">
+          <a href="#get-parameters" data-toc-link="get-parameters">GET parameters</a>
+        </li>
+        
+        <li class="toc-item level-4">
+          <a href="#compatibility" data-toc-link="compatibility">Compatibility</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#4-14-network-nat-type-judgment" data-toc-link="4-14-network-nat-type-judgment">4.14 Network NAT Type Judgment</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#4-15-help" data-toc-link="4-15-help">4.15 Help</a>
+        </li>
+        
+      </ul>
+      
+    </div>
+  </aside>
+</div>
+
+
+  
+  <div class="search-modal" id="searchModal" aria-hidden="true">
+    <div class="search-backdrop" data-close-search></div>
+    <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search">
+      <div class="search-input-bar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" id="searchInput" placeholder="Search keywords or CLI flags (e.g. --server-keys, --auth-timeout, bridge, sps)" autocomplete="off" spellcheck="false">
+        <button type="button" class="search-clear" id="searchClearBtn" hidden>Clear</button>
+        <button type="button" class="search-esc" data-close-search>ESC</button>
+      </div>
+      <div class="search-results" id="searchResults" data-empty-text="Type keywords or flags to search. CLI flags are ranked first.">
+        <div class="search-empty">Type keywords or flags to search. CLI flags are ranked first.</div>
+      </div>
+      <div class="search-footer">
+        <span><kbd>↑</kbd><kbd>↓</kbd> Navigate</span>
+        <span><kbd>Enter</kbd> Open</span>
+        <span><kbd>Esc</kbd> Close</span>
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close">✕</button>
+    <img id="lightboxImg" src="" alt="">
+  </div>
+
+  <button type="button" class="back-top" id="backTopBtn" aria-label="Back to top">↑</button>
+
+  <script src="/goproxy/assets/app.js"></script>
+</body>
+</html>

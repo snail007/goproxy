@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>6.SPS协议转换 | GOPROXY 使用手册</title>
+  <meta name="description" content="核心服务 - 6.SPS协议转换">
+  <link rel="icon" href="/goproxy/doc/images/logo2.png">
+  
+  <link rel="alternate" hreflang="zh-CN" href="/goproxy/services/sps/">
+  <link rel="alternate" hreflang="en" href="/goproxy/en/services/sps/">
+  <link rel="alternate" hreflang="x-default" href="/goproxy/services/sps/">
+  
+  
+  <script>
+    (function () {
+      var saved = localStorage.getItem('goproxy-docs-theme');
+      var valid = ['light', 'dark', 'ocean', 'sepia'];
+      if (saved && valid.indexOf(saved) !== -1) {
+        document.documentElement.setAttribute('data-theme', saved);
+      } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="/goproxy/assets/style.css">
+</head>
+<body data-base-url="/goproxy/" data-search-index="/goproxy/search-index.json" data-lang="zh">
+  <div class="read-progress" id="readProgress"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        
+        <button type="button" class="icon-btn mobile-only" id="mobileMenuBtn" aria-label="Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        
+        <a class="brand" href="/goproxy/">
+          <img src="/goproxy/doc/images/logo2.png" alt="GOPROXY" class="brand-logo">
+          <span class="brand-name">GOPROXY</span>
+          <span class="brand-badge">手册</span>
+        </a>
+        <nav class="top-nav" aria-label="Main Navigation">
+          
+            
+            <a href="/goproxy/guide/install/" class="">快速开始</a>
+            
+          
+            
+            <a href="/goproxy/services/http/" class="active">核心服务</a>
+            
+          
+            
+            <a href="/goproxy/features/kcp/" class="">通用能力</a>
+            
+          
+            
+            <a href="/goproxy/scenarios/dial-vps/" class="">典型用法</a>
+            
+          
+          <a href="https://www.goproxy.win/" target="_blank" rel="noopener">官网 ↗</a>
+          
+        </nav>
+      </div>
+
+      <div class="topbar-right">
+        <button type="button" class="search-trigger" id="openSearchBtn" aria-label="搜索手册 / 参数...">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="search-trigger-text">搜索手册 / 参数...</span>
+          <kbd class="search-kbd">⌘K</kbd>
+        </button>
+
+        
+        <a class="lang-switch-btn" href="/goproxy/en/services/sps/" data-switch-lang="en" title="Switch Language">EN</a>
+        
+
+        <div class="theme-switcher" id="themeSwitcher">
+          <button type="button" class="theme-btn" id="themeMenuBtn" aria-label="Theme" aria-haspopup="true" aria-expanded="false">
+            <span class="theme-dot" id="currentThemeDot"></span>
+            <span class="theme-label" id="currentThemeLabel">晴空</span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="theme-popover" id="themePopover" role="menu">
+            <button type="button" class="theme-opt" data-set-theme="light" role="menuitem">
+              <span class="swatch swatch-light"></span>
+              <span><strong>晴空 / Light</strong><small>Clean White</small></span>
+            </button>
+            <button type="button" class="theme-opt" data-set-theme="dark" role="menuitem">
+              <span class="swatch swatch-dark"></span>
+              <span><strong>暗夜 / Dark</strong><small>Deep Slate</small></span>
+            </button>
+            <button type="button" class="theme-opt" data-set-theme="ocean" role="menuitem">
+              <span class="swatch swatch-ocean"></span>
+              <span><strong>深海 / Ocean</strong><small>Nord Cyan</small></span>
+            </button>
+            <button type="button" class="theme-opt" data-set-theme="sepia" role="menuitem">
+              <span class="swatch swatch-sepia"></span>
+              <span><strong>暖纸 / Sepia</strong><small>Warm Paper</small></span>
+            </button>
+          </div>
+        </div>
+
+        <a class="icon-btn" href="https://github.com/snail007/goproxy" target="_blank" rel="noopener" aria-label="GitHub">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.18-.02-2.14-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.69 1.24 3.35.95.1-.74.4-1.24.73-1.53-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.66.79.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  
+<div class="doc-shell">
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <aside class="sidebar" id="sidebar" aria-label="Sidebar">
+    <div class="sidebar-scroll">
+      
+      <div class="side-group">
+        <div class="side-group-title">快速开始</div>
+        <ul class="side-list">
+          
+          <li>
+            <a class="side-link " href="/goproxy/guide/install/">
+              如何安装
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/guide/editions/">
+              免费版、商业版说明与 FAQ
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/guide/faq/">
+              常见问题解答（FAQ）
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/guide/first-start/">
+              首次使用必看
+            </a>
+          </li>
+          
+        </ul>
+      </div>
+      
+      <div class="side-group">
+        <div class="side-group-title">核心服务</div>
+        <ul class="side-list">
+          
+          <li>
+            <a class="side-link " href="/goproxy/services/http/">
+              1. HTTP 代理
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/services/tcp/">
+              2. TCP 代理
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/services/udp/">
+              3. UDP 代理
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/services/nat/">
+              4. 内网穿透
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/services/socks5/">
+              5. SOCKS5 代理
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link active" href="/goproxy/services/sps/">
+              6. SPS 协议转换
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/services/dns/">
+              8. 安全 DNS
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/services/cluster/">
+              11. 集群管理
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/services/reverse-proxy/">
+              12. HTTP/HTTPS 网站反向代理
+            </a>
+          </li>
+          
+        </ul>
+      </div>
+      
+      <div class="side-group">
+        <div class="side-group-title">通用能力</div>
+        <ul class="side-list">
+          
+          <li>
+            <a class="side-link " href="/goproxy/features/kcp/">
+              7. KCP 配置
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/features/api-auth/">
+              9. API 认证、限速与限流
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/features/local-auth/">
+              10. 本地认证、限速与控并发
+            </a>
+          </li>
+          
+        </ul>
+      </div>
+      
+      <div class="side-group">
+        <div class="side-group-title">典型用法</div>
+        <ul class="side-list">
+          
+          <li>
+            <a class="side-link " href="/goproxy/scenarios/dial-vps/">
+              13. 拨号 VPS
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/scenarios/multi-ip-vps/">
+              14. 多 IP 的 VPS
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/scenarios/dial-vps-cluster/">
+              15. 拨号的 VPS 集群
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/scenarios/luminati/">
+              16. 对接 Luminati
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/scenarios/auth-to-noauth/">
+              17. 认证转为无认证
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/scenarios/mirror-site/">
+              18. 镜像网站
+            </a>
+          </li>
+          
+        </ul>
+      </div>
+      
+    </div>
+  </aside>
+
+  <main class="doc-main">
+    <div class="doc-container">
+      <div class="doc-meta-bar">
+        <div class="breadcrumb">
+          <a href="/goproxy/">首页</a>
+          <span>/</span>
+          <span>核心服务</span>
+          <span>/</span>
+          <span class="current">6. SPS 协议转换</span>
+        </div>
+        <div class="meta-pills">
+          <span class="meta-pill">约 14484 字</span>
+          <span class="meta-pill">预计阅读 34 分钟</span>
+          
+        </div>
+      </div>
+
+      
+      <div class="flag-bar">
+        <span class="flag-bar-label">本页参数：</span>
+        <div class="flag-chips">
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="-p">-p</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="-S">-S</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="-T">-T</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="-P">-P</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="-t">-t</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="-h">-h</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="-j">-j</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="-C">-C</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="-K">-K</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="--kcp-key">--kcp-key</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="-H">-H</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="-J">-J</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="-a">-a</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="-F">-F</button>
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+        </div>
+      </div>
+      
+
+      <article class="prose" id="docContent">
+        <h1 id="6sps">6.SPS协议转换</h1>
+<h3 id="6-1-功能介绍">6.1 功能介绍</h3>
+<p>代理协议转换使用的是sps子命令，sps可以把已经存在的http(s)代理或者socks5代理或ss代理转换为一个端口同时支持http(s)
+和socks5和ss的代理，而且http(s)代理支持正向代理和反向代理(SNI)
+，当上级是SOCKS5时,转换后的SOCKS5或者SS代理仍然支持UDP功能；另外对于已经存在的http(s)
+代理或者socks5代理，支持tls、tcp、kcp三种模式，支持链式连接，也就是可以多个sps结点层级连接构建加密通道。</p>
+<p><code>ss</code>功能支持的加密方法为:aes-128-cfb ， aes-128-ctr ， aes-128-gcm ， aes-192-cfb ， aes-192-ctr ， aes-192-gcm ， aes-256-cfb ，
+aes-256-ctr ， aes-256-gcm ， bf-cfb ， cast5-cfb ， chacha20 ， chacha20-ietf ， chacha20-ietf-poly1305 ， des-cfb ， rc4-md5 ，
+rc4-md5-6 ， salsa20 ， xchacha20</p>
+<p>本地监听端口-p参数支持的写法：</p>
+<div class="code-card"><div class="code-card-bar"><span class="code-lang">TEXT</span><button type="button" class="code-copy-btn" data-copy-code>复制</button></div><pre><code class="language-text">  -p &quot;:8081&quot;  监听8081
+  -p &quot;:8081,:8082&quot;  监听8081和8082
+  -p &quot;:8081,:8082,:9000-9999&quot; 监听8081和8082以及9000,9001至9999，共1002个端口
+</code></pre></div>
+<p>提示:</p>
+<p>ss的udp功能默认关闭，可以通过--ssudp开启。socks5的udp功能默认关闭，可以通过--udp开启，默认是握手随机端口，可以通过固定一个端口提高性能， 通过参数--udp-port
+0设置，0代表随机选择一个空闲端口，也可以手动指定一个具体端口。</p>
+<h3 id="6-2-http-s-转http-s-socks5-ss">6.2 HTTP(S)转HTTP(S)+SOCKS5+SS</h3>
+<p>转换后的SOCKS5或者SS代理不具备UDP功能。 <br>
+假设已经存在一个普通的http(s)代理：127.0.0.1:8080，现在我们把它转为同时支持http(s)和socks5和ss的普通代理，转换后的本地端口为18080，ss加密方式:aes-192-cfb，ss密码:pass。<br>
+命令如下：<br>
+<code>proxy sps -S http -T tcp -P 127.0.0.1:8080 -t tcp -p :18080 -h aes-192-cfb -j pass</code></p>
+<p>假设已经存在一个tls的http(s)代理：127.0.0.1:8080，现在我们把它转为同时支持http(s)和socks5和ss的普通代理，转换后的本地端口为18080，tls需要证书文件，ss加密方式:
+aes-192-cfb，ss密码:pass。<br>
+命令如下：<br>
+<code>proxy sps -S http -T tls -P 127.0.0.1:8080 -t tcp -p :18080 -C proxy.crt -K proxy.key -h aes-192-cfb -j pass</code></p>
+<p>假设已经存在一个kcp的http(s)代理（密码是：demo123）：127.0.0.1:8080，现在我们把它转为同时支持http(s)和socks5和ss的普通代理，转换后的本地端口为18080，ss加密方式:
+aes-192-cfb，ss密码:pass。<br>
+命令如下：<br>
+<code>proxy sps -S http -T kcp -P 127.0.0.1:8080 -t tcp -p :18080 --kcp-key demo123 -h aes-192-cfb -j pass</code></p>
+<h3 id="6-3-socks5转http-s-socks5-ss">6.3 SOCKS5转HTTP(S)+SOCKS5+SS</h3>
+<p>如果上级是SOCKS5而且支持UDP功能，那么转换后的SOCKS5或者SS代理仍然支持UDP功能。<br>
+假设已经存在一个普通的socks5代理：127.0.0.1:8080，现在我们把它转为同时支持http(s)和socks5和ss的普通代理，转换后的本地端口为18080，ss加密方式:aes-192-cfb，ss密码:pass。<br>
+命令如下：<br>
+<code>proxy sps -S socks -T tcp -P 127.0.0.1:8080 -t tcp -p :18080 -h aes-192-cfb -j pass</code></p>
+<p>假设已经存在一个tls的socks5代理：127.0.0.1:8080，现在我们把它转为同时支持http(s)和socks5和ss的普通代理，转换后的本地端口为18080，tls需要证书文件，ss加密方式:aes-192-cfb，ss密码:
+pass。<br>
+命令如下：<br>
+<code>proxy sps -S socks -T tls -P 127.0.0.1:8080 -t tcp -p :18080 -C proxy.crt -K proxy.key -h aes-192-cfb -j pass</code></p>
+<p>假设已经存在一个kcp的socks5代理（密码是：demo123）：127.0.0.1:8080，现在我们把它转为同时支持http(s)和socks5和ss的普通代理，转换后的本地端口为18080，ss加密方式:
+aes-192-cfb，ss密码:pass。<br>
+命令如下：<br>
+<code>proxy sps -S socks -T kcp -P 127.0.0.1:8080 -t tcp -p :18080 --kcp-key demo123 -h aes-192-cfb -j pass</code></p>
+<h3 id="6-4-ss转http-s-socks5-ss">6.4 SS转HTTP(S)+SOCKS5+SS</h3>
+<p>SPS上级和本地支持ss协议，上级可以是SPS或者标准的ss服务，转换后的SOCKS5或者SS代理不具备UDP功能。<br>
+假设已经存在一个普通的SS或者SPS代理(开启了ss，加密方式:aes-256-cfb，密码:demo)：127.0.0.1:8080，现在我们把它转为同时支持http(s)
+和socks5和ss的普通代理，转换后的本地端口为18080，转换后的ss加密方式:aes-192-cfb，ss密码:pass。<br>
+命令如下：<br>
+<code>proxy sps -S ss -H aes-256-cfb -J pass -T tcp -P 127.0.0.1:8080 -t tcp -p :18080 -h aes-192-cfb -j pass</code>。</p>
+<h3 id="6-5-链式连接">6.5 链式连接</h3>
+<p><figure class="doc-figure"><img src="/goproxy/doc/images/sps-tls.png" alt="6.4" loading="lazy" data-zoomable="true"><figcaption class="doc-fig-hint">点击查看大图</figcaption></figure><br>
+上面提过多个sps结点可以层级连接构建加密通道，假设有如下vps和家里的pc电脑。<br>
+vps01：2.2.2.2<br>
+vps02：3.3.3.3<br>
+现在我们想利用pc和vps01和vps02构建一个加密通道，本例子用tls加密也可以用kcp，在pc上访问本地18080端口就是访问vps01的本地8080端口。<br>
+首先在vps01(2.2.2.2)上我们运行一个只有本地可以访问的http(s)代理，执行：<br>
+<code>proxy http -t tcp -p 127.0.0.1:8080</code></p>
+<p>然后在vps01(2.2.2.2)上运行一个sps结点，执行：<br>
+<code>proxy sps -S http -T tcp -P 127.0.0.1:8080 -t tls -p :8081 -C proxy.crt -K proxy.key</code></p>
+<p>然后在vps02(3.3.3.3)上运行一个sps结点，执行：<br>
+<code>proxy sps -S http -T tls -P 2.2.2.2:8081 -t tls -p :8082 -C proxy.crt -K proxy.key</code></p>
+<p>然后在pc上运行一个sps结点，执行：<br>
+<code>proxy sps -S http -T tls -P 3.3.3.3:8082 -t tcp -p :18080 -C proxy.crt -K proxy.key</code></p>
+<p>完成。</p>
+<h3 id="6-6-认证功能">6.6 认证功能</h3>
+<p>sps支持http(s)\socks5代理认证，可以级联认证，有四个重要的信息:<br>
+1:用户发送认证信息<code>user-auth</code>。<br>
+2:设置的本地认证信息<code>local-auth</code>。<br>
+3:设置的连接上级使用的认证信息<code>parent-auth</code>。<br>
+4:最终发送给上级的认证信息<code>auth-info-to-parent</code>。<br>
+他们的情况关系如下:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>user-auth</th>
+<th>local-auth</th>
+<th>parent-auth</th>
+<th>auth-info-to-paren</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>有/没有</td>
+<td>有</td>
+<td>有</td>
+<td>来自parent-auth</td>
+</tr>
+<tr>
+<td>有/没有</td>
+<td>没有</td>
+<td>有</td>
+<td>来自parent-auth</td>
+</tr>
+<tr>
+<td>有/没有</td>
+<td>有</td>
+<td>没有</td>
+<td>无</td>
+</tr>
+<tr>
+<td>没有</td>
+<td>没有</td>
+<td>没有</td>
+<td>无</td>
+</tr>
+<tr>
+<td>有</td>
+<td>没有</td>
+<td>没有</td>
+<td>来自user-auth</td>
+</tr>
+</tbody>
+</table></div>
+<p>对于sps代理我们可以进行用户名密码认证，认证的用户名和密码可以在命令行指定<br>
+<code>proxy sps -S http -T tcp -P 127.0.0.1:8080 -t tcp -p &quot;:33080&quot; -a &quot;user1:pass1:0:0:&quot; -a &quot;user2:pass2:0:0:&quot;</code><br>
+多个用户，重复-a参数即可。<br>
+也可以放在文件中，格式是一行一个<code>用户名:密码:连接数:速率:上级</code>，然后用-F指定。<br>
+<code>proxy sps -S http -T tcp -P 127.0.0.1:8080 -t tcp -p &quot;:33080&quot; -F auth-file.txt</code></p>
+<p>如果上级有认证，下级可以通过-A参数设置认证信息，比如:<br>
+上级:<code>proxy sps -S http -T tcp -P 127.0.0.1:8080 -t tcp -p &quot;:33080&quot; -a &quot;user1:pass1:0:0:&quot; -a &quot;user2:pass2:0:0:&quot;</code><br>
+下级:<code>proxy sps -S http -T tcp -P 127.0.0.1:8080 -A &quot;user1:pass1&quot; -t tcp -p &quot;:33080&quot; </code></p>
+<p>请更多认证细节，请参考<code>9.API认证</code> 和 <code>10.本地认证</code></p>
+<h3 id="6-7-多个上级">6.7 多个上级</h3>
+<p>如果存在多个上级，可以通过多个-P指定。</p>
+<p>比如：</p>
+<p><code>proxy sps -P http://127.0.0.1:3100  -P socks5://127.0.0.1:3200</code></p>
+<p><code>-P</code>完整格式如下：</p>
+<p><code>protocol://a:b@2.2.2.2:33080#1</code></p>
+<p>下面对每部分进行解释：</p>
+<p><code>protocol://</code> 是协议类型，可能的类型以及含有如下:</p>
+<div class="code-card"><div class="code-card-bar"><span class="code-lang">TEXT</span><button type="button" class="code-copy-btn" data-copy-code>复制</button></div><pre><code class="language-text">http  等价于 -S http -T tcp  
+https  等价于 -S http -T tls --parent-tls-single ， 也就是http(s)代理 over TLS  
+https2 等价于 -S http -T tls  
+socks5  等价于 -S socks -T tcp  
+socks5s 等价于 -S socks -T tls --parent-tls-single ， 也就是socks over TLS  
+socks5s2 等价于 -S socks -T tls  
+ss     等价于 -S ss -T tcp  
+httpws    等价于  -S http -T ws  
+httpwss   等价于  -S http -T wss  
+socks5ws  等价于  -S socks -T ws  
+socks5wss 等价于  -S socks -T wss  
+</code></pre></div>
+<p><code>a:b</code>是代理认证的用户名密码，如果是ss，<code>a</code>是加密方法，<code>b</code>是密码，没有用户名密码可以留空比如：<code>http://2.2.2.2:33080</code>，如果用户名和密码保护特殊符号可以使用urlencode进行编码。</p>
+<p><code>2.2.2.2:33080</code>是上级地址，格式是：<code>IP（或域名）:端口</code>，如果底层是ws/wss协议还可以带上路径，比如：<code>2.2.2.2:33080/ws</code>;<br>
+还能通过附加查询参数<code>m</code>和<code>k</code>设置<code>ws\wss</code>的<code>加密方法</code>和<code>密码</code>，比如：<code>2.2.2.2:33080/ws?m=aes-192-cfb&amp;k=password</code></p>
+<p><code>#1</code>多个上级的负载均衡是权重策略时候，设置的权重，很少用到。</p>
+<h3 id="6-8-自定义加密">6.8 自定义加密</h3>
+<p>proxy的sps代理在tcp之上可以通过tls标准加密以及kcp协议加密tcp数据，除此之外还支持在tls和kcp之后进行<br>
+自定义加密，也就是说自定义加密和tls|kcp是可以联合使用的，内部采用AES256加密，使用的时候只需要自己定义<br>
+一个密码即可，加密分为两个部分，一部分是本地(-z)是否加密解密，一部分是与上级(-Z)传输是否加密解密。</p>
+<p>自定义加密要求两端都是proxy才可以。</p>
+<p>下面分别用二级，三级为例:</p>
+<p>假设已经存在一个http(s)代理:<code>6.6.6.6:6666</code></p>
+<p>二级实例</p>
+<p>一级vps(ip:2.2.2.2)上执行:<br>
+<code>proxy sps -S http -T tcp -P 6.6.6.6:6666 -t tcp -z demo_password -p :7777</code><br>
+本地二级执行:<br>
+<code>proxy sps -T tcp -P 2.2.2.2:777 -Z demo_password -t tcp -p :8080</code><br>
+这样通过本地代理8080访问网站的时候就是通过与上级加密传输访问目标网站。</p>
+<p>三级实例</p>
+<p>一级vps(ip:2.2.2.2)上执行:<br>
+<code>proxy sps -S http -T tcp -P 6.6.6.6:6666 -t tcp -z demo_password -p :7777</code><br>
+二级vps(ip:3.3.3.3)上执行:<br>
+<code>proxy sps -T tcp -P 2.2.2.2:7777 -Z demo_password -t tcp -z other_password -p :8888</code><br>
+本地三级执行:<br>
+<code>proxy sps -T tcp -P 3.3.3.3:8888 -Z other_password -t tcp -p :8080</code><br>
+这样通过本地代理8080访问网站的时候就是通过与上级加密传输访问目标网站。</p>
+<h3 id="6-9-压缩传输">6.9 压缩传输</h3>
+<p>proxy的sps代理在tcp之上可以通过自定义加密和tls标准加密以及kcp协议加密tcp数据，在自定义加密之前还可以<br>
+对数据进行压缩，也就是说压缩功能和自定义加密和tls|kcp是可以联合使用的，压缩分为两个部分，<br>
+一部分是本地(-m)是否压缩传输，一部分是与上级(-M)传输是否压缩。</p>
+<p>压缩要求两端都是proxy才可以，压缩也在一定程度上保护了(加密)数据。</p>
+<p>下面分别用二级，三级为例:</p>
+<p>二级实例</p>
+<p>一级vps(ip:2.2.2.2)上执行:<br>
+<code>proxy sps -t tcp -m -p :7777</code><br>
+本地二级执行:<br>
+<code>proxy sps -T tcp -P 2.2.2.2:777 -M -t tcp -p :8080</code><br>
+这样通过本地代理8080访问网站的时候就是通过与上级压缩传输访问目标网站。</p>
+<p>三级实例</p>
+<p>一级vps(ip:2.2.2.2)上执行:<br>
+<code>proxy sps -t tcp -m -p :7777</code><br>
+二级vps(ip:3.3.3.3)上执行:<br>
+<code>proxy sps -T tcp -P 2.2.2.2:7777 -M -t tcp -m -p :8888</code><br>
+本地三级执行:<br>
+<code>proxy sps -T tcp -P 3.3.3.3:8888 -M -t tcp -p :8080</code><br>
+这样通过本地代理8080访问网站的时候就是通过与上级压缩传输访问目标网站。</p>
+<h3 id="6-10-禁用协议">6.10 禁用协议</h3>
+<p>SPS默认情况下一个端口支持http(s)和socks5两种代理协议，我们可以通过参数禁用某个协议<br>
+比如:<br>
+1.禁用HTTP(S)代理功能只保留SOCKS5代理功能，参数:<code>--disable-http</code>。<br>
+<code>proxy sps -T tcp -P 3.3.3.3:8888 -M -t tcp -p :8080 --disable-http</code></p>
+<p>1.禁用SOCKS5代理功能只保留HTTP(S)代理功能，参数:<code>--disable-socks</code>。<br>
+<code>proxy sps -T tcp -P 3.3.3.3:8888 -M -t tcp -p :8080 --disable-socks</code></p>
+<h3 id="6-11-限速">6.11 限速</h3>
+<p>假设存在SOCKS5上级:</p>
+<p><code>proxy socks -p 2.2.2.2:33080 -z password -t tcp</code></p>
+<p>sps下级，限速100K</p>
+<p><code>proxy sps -S socks -P 2.2.2.2:33080 -T tcp -Z password -l 100K -t tcp -p :33080</code></p>
+<p>通过<code>-l</code>参数即可指定，比如:100K 2000K 1M . 0意味着无限制。</p>
+<h3 id="6-12-指定出口ip">6.12 指定出口IP</h3>
+<p><code>--bind-listen</code>参数，就可以开启客户端用<code>入口IP</code>连接过来的，就用<code>入口IP</code>作为<code>出口IP</code>访问目标网站的功能。如果绑定了不正确的IP会导致代理不能工作。</p>
+<p>普通多IP用法：</p>
+<p><code>proxy sps -t tcp -p :33080 --bind-listen</code></p>
+<p>上面的写法适合本机有大量IP，不想一个一个单独写，比如本机有IP<code>3.3.3.3</code>,当客户端使用<code>3.3.3.3</code>连接代理，那么<code>3.3.3.3</code>就会作为客户端的出口IP， 这里的<code>3.3.3.3</code>就是<code>入口IP</code>和<code>出口IP</code>
+，你会发现<code>入口IP</code>和<code>出口IP</code>是一样的，<code>--bind-listen</code>这种模式人为不能干预<code>入口IP</code>和<code>出口IP</code>。</p>
+<p>单独用法：</p>
+<p>本机有IP：<code>5.5.5.5</code>，开一个代理端口<code>6666</code>，凡是通过<code>5.5.5.5:6666</code>端口进来的，都使用<code>5.5.5.5</code>作为出口IP。</p>
+<p>命令如下：</p>
+<p><code>proxy sps -t tcp -p 5.5.5.5:6666 --bind-listen</code></p>
+<h4 id="自由指定出口ip">自由指定出口IP</h4>
+<p>上面的<code>--bind-listen</code>参数虽然可以指定出口IP，但是<code>入口IP</code>和<code>出口IP</code>不能人为干预。如果想入口IP和出口IP不一样， 可以使用<code>--bind-ip</code>参数，格式：<code>IP:端口</code>，比如： <code>1.1.1.1:8080</code>
+，<code>[2000:0:0:0:0:0:0:1]:8080</code>。 多个绑定需求，可以重复<code>--bind-ip</code>参数即可。</p>
+<p>比如本机有IP<code>5.5.5.5</code>,<code>6.6.6.6</code>，监听了<code>8888</code>和<code>7777</code>两个端口，命令如下：</p>
+<p><code>proxy sps -t tcp -p :8888,:7777 --bind-ip 5.5.5.5:7777 --bind-ip 6.6.6.6:8888</code></p>
+<p>那么客户端访问<code>7777</code>端口，出口IP就是<code>5.5.5.5</code>，访问<code>8888</code>端口，出口IP就是<code>6.6.6.6</code>，如果同时设置了<code>--bind-ip</code>和<code>--bind-listen</code>,<code>--bind-ip</code>的优先级更高。</p>
+<p>另外，<code>--bind-ip</code>参数的<code>IP</code>部分，支持指定<code>网卡名称</code>，<code>通配符</code>，还能指定多个，详细说明如下：</p>
+<ul>
+<li>指定网卡名称，比如：<code>--bind-ip eth0:7777</code>，那么客户端访问<code>7777</code>端口，出口IP就是eth0网卡的IP。</li>
+<li>网卡名称支持通配符，比如：<code>--bind-ip eth0.*:7777</code>，那么客户端访问<code>7777</code>端口，出口IP就是<code>eth0.</code>开头网卡的IP中随机选择的一个。</li>
+<li>IP支持通配符，比如：<code>--bind-ip 192.168.?.*:7777</code>，那么客户端访问<code>7777</code>端口，出口IP就是机器所有IP中，匹配<code>192.168.?.*</code>的IP中随机选择的一个。</li>
+<li>还可以是网卡名称和IP的多个组合，多个使用半角逗号分割，比如：<code>--bind-ip pppoe??,192.168.?.*:7777</code>，那么客户端访问<code>7777</code>端口，出口IP就是机器网卡名称匹配<code>pppoe??</code>
+和机器所有IP中匹配<code>192.168.?.*</code>的IP中随机选择的一个。</li>
+<li>通配符<code>*</code>代表0至任意多个字符，<code>?</code>代表1个字符。</li>
+<li>如果网卡IP发生变化，也会实时生效。</li>
+<li>可以通过<code>--bind-refresh</code>参数，指定刷新本地网卡信息的间隔，默认<code>5</code>，单位秒。</li>
+</ul>
+<h4 id="提示">提示</h4>
+<ul>
+<li>sps提供的ss服务的udp功能不支持指定出口IP。</li>
+<li>sps提供的http(s)/socks5/ss均支持指定出口ip。</li>
+<li>sps提供的socks5的udp功能支持指定出口ip。</li>
+</ul>
+<h3 id="6-13-证书参数使用base64数据">6.13 证书参数使用base64数据</h3>
+<p>默认情况下-C，-K参数是crt证书和key文件的路径，</p>
+<p>如果是base64://开头，那么就认为后面的数据是base64编码的，会解码后使用。</p>
+<h3 id="6-14-独立服务">6.14 独立服务</h3>
+<p>sps一个端口可完成完整功能的代理<code>http(s)\socks\ss</code>功能。<br>
+下面这个命令，就是一键开启http(s)\ss\socks服务,同时开启socks5的udp和ss的udp功能。<br>
+<code>proxy sps -p :33080 --ssudp --udp --udp-port 0</code></p>
+<h3 id="6-15-目标重定向">6.15 目标重定向</h3>
+<p>sps功能提供的http(s)\socks5\ss代理功能，客户端通过sps代理去连接指定的“目标”，这个“目标”一般是网站也可能是任意的tcp地址，<br>
+网站”目标“一般是foo.com:80,foo.com:443，sps支持使用--rewrite参数指定一个“目标”重定向规则文件，对目标进行重定向，客户端是无感知的，<br>
+比如你对“目标”：demo.com:80重定向到192.168.0.12:80，那么客户端访问网站demo.com，其实访问的是192.168.0.12提供的网站服务。<br>
+“目标”重定向规则文件示例：</p>
+<div class="code-card"><div class="code-card-bar"><span class="code-lang">TEXT</span><button type="button" class="code-copy-btn" data-copy-code>复制</button></div><pre><code class="language-text"># example  
+www.a.com:80     10.0.0.2:8080  
+**.b.com:80      10.0.0.2:80  
+192.168.0.11:80  10.0.0.2:8080  
+</code></pre></div>
+<h3 id="6-16-固定udp功能端口">6.16 固定UDP功能端口</h3>
+<p>默认情况下sps的socks5的UDP功能的端口号是按着<code>rfc1982草案</code>要求，使用协议握手过程中随机指定，不需要提前指定。</p>
+<p>但是某些情况下，需要固定UDP功能端口，可以通过参数<code>--udp-port 端口号</code>用来固定UDP功能的端口号，比如：</p>
+<p><code>proxy sps -t tcp -p &quot;0.0.0.0:38080&quot; --udp-port 38081</code></p>
+<p>需要注意的是，sps的ss功能也有UDP功能，而且ss的UDP端口和tcp端口是一样的，所以要避免socks5的UDP端口和ss的UDP端口冲突，</p>
+<p>要指定和tcp端口不一样的端口。</p>
+<h3 id="6-17-iptables-透明代理">6.17 iptables 透明代理</h3>
+<p>sps模式支持Linux系统的iptables转发支持，也就是通常所说的iptables透明代理，如果在网关设备上进行iptables透明代理，那么对通过网关联网的设备就能实现无感知的代理。</p>
+<p>启动命令实例：</p>
+<p><code>proxy sps --redir -p :8888 -P httpws://1.1.1.1:33080</code></p>
+<p>这里假设存在一个http的上级代理1.1.1.1:33080，使用ws传输数据。</p>
+<p>然后添加iptables规则，下面是参考规则:</p>
+<div class="code-card"><div class="code-card-bar"><span class="code-lang">SHELL</span><button type="button" class="code-copy-btn" data-copy-code>复制</button></div><pre><code class="language-shell">#上级proxy服务端服务器IP地址:  
+proxy_server_ip=1.1.1.1
+
+#路由器运行proxy监听的端口:  
+proxy_local_port=33080  
+
+#下面的就不用修改了  
+#create a new chain named PROXY  
+iptables -t nat -N PROXY  
+
+# Ignore your PROXY server's addresses  
+# It's very IMPORTANT， just be careful。  
+
+iptables -t nat -A PROXY -d $proxy_server_ip -j RETURN  
+
+# Ignore LANs IP address  
+iptables -t nat -A PROXY -d 0.0.0.0/8 -j RETURN  
+iptables -t nat -A PROXY -d 10.0.0.0/8 -j RETURN  
+iptables -t nat -A PROXY -d 127.0.0.0/8 -j RETURN  
+iptables -t nat -A PROXY -d 169.254.0.0/16 -j RETURN  
+iptables -t nat -A PROXY -d 172.16.0.0/12 -j RETURN  
+iptables -t nat -A PROXY -d 192.168.0.0/16 -j RETURN  
+iptables -t nat -A PROXY -d 224.0.0.0/4 -j RETURN  
+iptables -t nat -A PROXY -d 240.0.0.0/4 -j RETURN  
+
+# Anything to port 80 443 should be redirected to PROXY's local port  
+iptables -t nat -A PROXY -p tcp  -j REDIRECT --to-ports $proxy_local_port
+# Apply the rules to nat client  
+iptables -t nat -A PREROUTING -p tcp -j PROXY  
+# Apply the rules to localhost  
+iptables -t nat -A OUTPUT -p tcp -j PROXY  
+</code></pre></div>
+<ul>
+<li>清空整个链 iptables -F 链名比如iptables -t nat -F PROXY</li>
+<li>删除指定的用户自定义链 iptables -X 链名 比如 iptables -t nat -X PROXY</li>
+<li>从所选链中删除规则 iptables -D 链名 规则详情 比如 iptables -t nat -D PROXY -d 223.223.192.0/255.255.240.0 -j RETURN</li>
+</ul>
+<h3 id="6-19-udp兼容模式">6.19 UDP兼容模式</h3>
+<p>默认情况下，proxy的socks5代理的UDP功能是按着socks5 RFC 1928 规范实现的，但是存在某些不遵守规范的socks5客户端，
+为了兼容这些客户端，可以加上--udp-compat参数，用于打开socks5 udp功能的兼容模式。</p>
+<p>另外可以：使用-udp-gc参数，用来设置UDP最大空闲时间，超过这个时间，UDP会被释放。</p>
+<h3 id="6-20-自定义dns">6.20 自定义DNS</h3>
+<p>--dns-address和--dns-ttl参数，用于自己指定proxy访问域名的时候使用的dns（--dns-address）<br>
+以及解析结果缓存时间（--dns-ttl）秒数，避免系统dns对proxy的干扰，另外缓存功能还能减少dns解析时间提高访问速度。<br>
+比如：<br>
+<code>proxy sps -p &quot;:33080&quot; --dns-address &quot;8.8.8.8:53&quot; --dns-ttl 300</code></p>
+<p>还可以用参数<code>--dns-interface</code>指定dns解析使用的网卡，比如：<code>--dns-interface eth0</code>，dns解析就会走eth0网卡，此参数必须设置<code>--dns-address</code>才有效。</p>
+<h3 id="6-21-嗅探域名">6.21 嗅探域名</h3>
+<p>当用户客户端使用socks5代理或http代理协议连接代理的时候，客户端如果连接的是域名，这个时候客户端可以决定是本地解析域名还是通过代理解析域名，
+如果客户端使用本地解析域名，然后让代理连接解析后的IP，那么“API认证”的参数里面拿到的连接目标就是IP或者空；
+为了避免这种情况，proxy提供了一个域名嗅探功能，当客户端连接SPS代理的时候，无论是通过 “HTTP代理” 还是 “SOCKS5代理”，当客户端访问的是 http
+或 https 网址的时候，proxy 都会嗅探传输数据中的域名，嗅探到的域名会放在“流量上报”接口的<code>sniff_domain</code>参数里面，这样就可以在“流量上报”接口获取域名。</p>
+<p>默认情况下，sps的域名嗅探功能是关闭的，如果需要开启，可以通过参数<code>--sniff-domain</code>开启。</p>
+<h3 id="6-22-通过api动态选择bridge-client">6.22 通过API动态选择bridge client</h3>
+<p><code>要求版本：SPS和bridge &gt;= v15.3</code>。</p>
+<p>SPS使用API认证时，认证API可以通过响应头<code>upstream</code>返回bridge地址和<code>client key</code>。SPS仍然负责解析客户端的HTTP(S)或SOCKS5代理协议，
+但不再连接传统上级代理，而是通过bridge把TCP流交给指定的client，由client直接连接目标地址。此功能只支持TCP业务流量，支持TCP和WS两种bridge传输；
+不支持UDP、TLS、WSS和KCP bridge传输。</p>
+<p>TCP格式：</p>
+<p><code>bridge://BRIDGE_HOST:BRIDGE_PORT?client-key=CLIENT_KEY</code></p>
+<p>WS格式：</p>
+<p><code>bridgews://BRIDGE_HOST:BRIDGE_PORT/PATH?client-key=CLIENT_KEY&amp;m=WS_METHOD&amp;k=WS_PASSWORD</code></p>
+<p><code>client-key</code>必填，必须与client的<code>--k</code>一致。也可以把它写在URL用户名位置，例如：
+<code>bridge://CLIENT_KEY@BRIDGE_HOST:BRIDGE_PORT</code>。TCP还兼容<code>bridgetcp://</code>和<code>bridge+tcp://</code>，WS还兼容<code>bridge+ws://</code>。
+WS的<code>PATH</code>可以省略；<code>m</code>和<code>k</code>省略时，默认分别为<code>aes-192-cfb</code>和<code>snail007/goproxy</code>，必须与bridge和client的WS配置一致。
+参数值包含保留字符时需要进行URL编码。</p>
+<p>返回URL支持的字段：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>TCP</th>
+<th>WS</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>scheme</td>
+<td>是</td>
+<td>是</td>
+<td>TCP：<code>bridge</code>、<code>bridgetcp</code>、<code>bridge+tcp</code>；WS：<code>bridgews</code>、<code>bridge+ws</code></td>
+</tr>
+<tr>
+<td>host、port</td>
+<td>是</td>
+<td>是</td>
+<td>两者都必填；IPv6地址使用方括号</td>
+</tr>
+<tr>
+<td>URL用户名</td>
+<td>可选</td>
+<td>可选</td>
+<td><code>client-key</code>的替代写法，非空查询参数优先</td>
+</tr>
+<tr>
+<td>path</td>
+<td>否</td>
+<td>可选</td>
+<td>WS握手路径，默认<code>/</code></td>
+</tr>
+<tr>
+<td><code>client-key</code></td>
+<td>必填</td>
+<td>必填</td>
+<td>目标client的<code>--k</code>；也可由URL用户名提供</td>
+</tr>
+<tr>
+<td><code>m</code></td>
+<td>无效</td>
+<td>可选</td>
+<td>WS加密方法，默认<code>aes-192-cfb</code></td>
+</tr>
+<tr>
+<td><code>k</code></td>
+<td>无效</td>
+<td>可选</td>
+<td>WS加密密码，默认<code>snail007/goproxy</code></td>
+</tr>
+<tr>
+<td>其它查询参数</td>
+<td>忽略</td>
+<td>可选</td>
+<td>WS握手原样携带，例如<code>edge=mobile</code></td>
+</tr>
+<tr>
+<td><code>weight</code></td>
+<td>可选</td>
+<td>可选</td>
+<td>多个<code>;</code>分隔的upstream使用；启用权重时每个upstream都要设置正整数</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>--server-key</code>、<code>--session-count</code>和<code>--timeout</code>属于SPS启动参数，不是返回URL字段。普通代理upstream的<code>parent-type</code>、<code>parent-ws-method</code>、<code>parent-ws-password</code>、<code>parent-tls-single</code>、<code>ca</code>、<code>cert</code>、<code>key</code>和<code>luminati</code>不会配置bridge连接；如果出现在WS URL中，只会作为普通查询参数传入握手。</p>
+<p>TCP使用示例：</p>
+<div class="code-card"><div class="code-card-bar"><span class="code-lang">SHELL</span><button type="button" class="code-copy-btn" data-copy-code>复制</button></div><pre><code class="language-shell"># bridge允许client key android接入
+proxy bridge -t tcp -p :33080 --client-keys &quot;str://android&quot;
+
+# client注册到bridge，client端负责直连目标
+proxy client -T tcp -P BRIDGE_HOST:33080 --k android
+
+# SPS通过认证API动态获取bridge upstream
+proxy sps -t tcp -p :18080 --auth-url http://AUTH_HOST/auth --auth-nouser --session-count 10
+</code></pre></div>
+<p>WS bridge与client使用示例：</p>
+<div class="code-card"><div class="code-card-bar"><span class="code-lang">SHELL</span><button type="button" class="code-copy-btn" data-copy-code>复制</button></div><pre><code class="language-shell"># WS bridge的加密参数必须与返回URL中的m、k一致
+proxy bridge -t ws -p :33081 \
+  --client-keys &quot;str://android&quot; \
+  --ws-method aes-192-cfb --ws-password ws-secret
+
+# client使用相同的WS路径、透传参数和加密配置
+proxy client -T ws -P &quot;BRIDGE_HOST:33081/bridge?edge=mobile&quot; \
+  --k android --ws-method aes-192-cfb --ws-password ws-secret
+</code></pre></div>
+<p>认证API成功时返回：</p>
+<div class="code-card"><div class="code-card-bar"><span class="code-lang">HTTP</span><button type="button" class="code-copy-btn" data-copy-code>复制</button></div><pre><code class="language-http">HTTP/1.1 204 No Content
+Upstream: bridge://BRIDGE_HOST:33080?client-key=android
+</code></pre></div>
+<p>WS bridge完整返回示例：</p>
+<div class="code-card"><div class="code-card-bar"><span class="code-lang">HTTP</span><button type="button" class="code-copy-btn" data-copy-code>复制</button></div><pre><code class="language-http">HTTP/1.1 204 No Content
+Upstream: bridgews://BRIDGE_HOST:33081/bridge?client-key=android&amp;m=aes-192-cfb&amp;k=ws-secret&amp;edge=mobile
+</code></pre></div>
+<p>一次返回多个TCP/WS bridge时用<code>;</code>分隔；不设置<code>weight</code>则随机选择，设置时每个URL都必须设置大于0的<code>weight</code>：</p>
+<div class="code-card"><div class="code-card-bar"><span class="code-lang">HTTP</span><button type="button" class="code-copy-btn" data-copy-code>复制</button></div><pre><code class="language-http">HTTP/1.1 204 No Content
+Upstream: bridge://bridge-a.example.com:33080?client-key=android&amp;weight=20;bridgews://bridge-b.example.com:33081/bridge?client-key=android&amp;m=aes-192-cfb&amp;k=ws-secret&amp;edge=mobile&amp;weight=10
+</code></pre></div>
+<p><code>--session-count</code>设置每个bridge物理接入配置的session池容量，默认值是10，非正数也按10处理。session按需创建并随机选择，
+同一bridge连接配置下不同的<code>client-key</code>共享这个池，每条stream单独携带<code>client-key</code>，避免把物理session绑定到具体业务client。
+session失效后对应槽位会自动重建。停止一个SPS实例会关闭该实例的bridge session、在途拨号和代理连接，不影响同一进程内的其它SPS实例。</p>
+<p>原有API返回的<code>http(s)</code>、<code>socks5</code>、<code>ss</code> upstream格式及命令行<code>-P</code>路径保持原有行为；只有识别到上述bridge协议时才进入bridge路由。
+现有client命令和注册协议不需要增加参数，bridge需要v15.3或更高版本来识别SPS的动态client路由。</p>
+<h3 id="6-23-查看帮助">6.23 查看帮助</h3>
+<p><code>proxy help sps</code></p>
+
+      </article>
+
+      <nav class="doc-pager" aria-label="Pagination">
+        
+        <a class="pager-card prev" href="/goproxy/services/socks5/">
+          <span class="pager-dir">← 上一页</span>
+          <span class="pager-title">5. SOCKS5 代理</span>
+        </a>
+        
+
+        
+        <a class="pager-card next" href="/goproxy/services/dns/">
+          <span class="pager-dir">下一页 →</span>
+          <span class="pager-title">8. 安全 DNS</span>
+        </a>
+        
+      </nav>
+    </div>
+  </main>
+
+  <aside class="toc-aside" aria-label="TOC">
+    <div class="toc-sticky">
+      <div class="toc-title">本页目录</div>
+      
+      <ul class="toc-list" id="tocList">
+        
+        <li class="toc-item level-3">
+          <a href="#6-1-%e5%8a%9f%e8%83%bd%e4%bb%8b%e7%bb%8d" data-toc-link="6-1-功能介绍">6.1 功能介绍</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#6-2-http-s-%e8%bd%achttp-s-socks5-ss" data-toc-link="6-2-http-s-转http-s-socks5-ss">6.2 HTTP(S)转HTTP(S)&#43;SOCKS5&#43;SS</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#6-3-socks5%e8%bd%achttp-s-socks5-ss" data-toc-link="6-3-socks5转http-s-socks5-ss">6.3 SOCKS5转HTTP(S)&#43;SOCKS5&#43;SS</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#6-4-ss%e8%bd%achttp-s-socks5-ss" data-toc-link="6-4-ss转http-s-socks5-ss">6.4 SS转HTTP(S)&#43;SOCKS5&#43;SS</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#6-5-%e9%93%be%e5%bc%8f%e8%bf%9e%e6%8e%a5" data-toc-link="6-5-链式连接">6.5 链式连接</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#6-6-%e8%ae%a4%e8%af%81%e5%8a%9f%e8%83%bd" data-toc-link="6-6-认证功能">6.6 认证功能</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#6-7-%e5%a4%9a%e4%b8%aa%e4%b8%8a%e7%ba%a7" data-toc-link="6-7-多个上级">6.7 多个上级</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#6-8-%e8%87%aa%e5%ae%9a%e4%b9%89%e5%8a%a0%e5%af%86" data-toc-link="6-8-自定义加密">6.8 自定义加密</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#6-9-%e5%8e%8b%e7%bc%a9%e4%bc%a0%e8%be%93" data-toc-link="6-9-压缩传输">6.9 压缩传输</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#6-10-%e7%a6%81%e7%94%a8%e5%8d%8f%e8%ae%ae" data-toc-link="6-10-禁用协议">6.10 禁用协议</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#6-11-%e9%99%90%e9%80%9f" data-toc-link="6-11-限速">6.11 限速</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#6-12-%e6%8c%87%e5%ae%9a%e5%87%ba%e5%8f%a3ip" data-toc-link="6-12-指定出口ip">6.12 指定出口IP</a>
+        </li>
+        
+        <li class="toc-item level-4">
+          <a href="#%e8%87%aa%e7%94%b1%e6%8c%87%e5%ae%9a%e5%87%ba%e5%8f%a3ip" data-toc-link="自由指定出口ip">自由指定出口IP</a>
+        </li>
+        
+        <li class="toc-item level-4">
+          <a href="#%e6%8f%90%e7%a4%ba" data-toc-link="提示">提示</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#6-13-%e8%af%81%e4%b9%a6%e5%8f%82%e6%95%b0%e4%bd%bf%e7%94%a8base64%e6%95%b0%e6%8d%ae" data-toc-link="6-13-证书参数使用base64数据">6.13 证书参数使用base64数据</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#6-14-%e7%8b%ac%e7%ab%8b%e6%9c%8d%e5%8a%a1" data-toc-link="6-14-独立服务">6.14 独立服务</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#6-15-%e7%9b%ae%e6%a0%87%e9%87%8d%e5%ae%9a%e5%90%91" data-toc-link="6-15-目标重定向">6.15 目标重定向</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#6-16-%e5%9b%ba%e5%ae%9audp%e5%8a%9f%e8%83%bd%e7%ab%af%e5%8f%a3" data-toc-link="6-16-固定udp功能端口">6.16 固定UDP功能端口</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#6-17-iptables-%e9%80%8f%e6%98%8e%e4%bb%a3%e7%90%86" data-toc-link="6-17-iptables-透明代理">6.17 iptables 透明代理</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#6-19-udp%e5%85%bc%e5%ae%b9%e6%a8%a1%e5%bc%8f" data-toc-link="6-19-udp兼容模式">6.19 UDP兼容模式</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#6-20-%e8%87%aa%e5%ae%9a%e4%b9%89dns" data-toc-link="6-20-自定义dns">6.20 自定义DNS</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#6-21-%e5%97%85%e6%8e%a2%e5%9f%9f%e5%90%8d" data-toc-link="6-21-嗅探域名">6.21 嗅探域名</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#6-22-%e9%80%9a%e8%bf%87api%e5%8a%a8%e6%80%81%e9%80%89%e6%8b%a9bridge-client" data-toc-link="6-22-通过api动态选择bridge-client">6.22 通过API动态选择bridge client</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#6-23-%e6%9f%a5%e7%9c%8b%e5%b8%ae%e5%8a%a9" data-toc-link="6-23-查看帮助">6.23 查看帮助</a>
+        </li>
+        
+      </ul>
+      
+    </div>
+  </aside>
+</div>
+
+
+  
+  <div class="search-modal" id="searchModal" aria-hidden="true">
+    <div class="search-backdrop" data-close-search></div>
+    <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search">
+      <div class="search-input-bar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" id="searchInput" placeholder="输入关键词或参数名（如 --server-keys、--auth-timeout、bridge、sps）" autocomplete="off" spellcheck="false">
+        <button type="button" class="search-clear" id="searchClearBtn" hidden>清空</button>
+        <button type="button" class="search-esc" data-close-search>ESC</button>
+      </div>
+      <div class="search-results" id="searchResults" data-empty-text="输入关键词或参数开始检索，支持参数名优先匹配。">
+        <div class="search-empty">输入关键词或参数开始检索，支持参数名优先匹配。</div>
+      </div>
+      <div class="search-footer">
+        <span><kbd>↑</kbd><kbd>↓</kbd> Navigate</span>
+        <span><kbd>Enter</kbd> Open</span>
+        <span><kbd>Esc</kbd> Close</span>
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close">✕</button>
+    <img id="lightboxImg" src="" alt="">
+  </div>
+
+  <button type="button" class="back-top" id="backTopBtn" aria-label="Back to top">↑</button>
+
+  <script src="/goproxy/assets/app.js"></script>
+</body>
+</html>

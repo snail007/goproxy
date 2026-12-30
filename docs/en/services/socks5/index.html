@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>5.SOCKS5 Proxies | GOPROXY Manual</title>
+  <meta name="description" content="Core Services - 5.SOCKS5 Proxies">
+  <link rel="icon" href="/goproxy/doc/images/logo2.png">
+  
+  <link rel="alternate" hreflang="zh-CN" href="/goproxy/services/socks5/">
+  <link rel="alternate" hreflang="en" href="/goproxy/en/services/socks5/">
+  <link rel="alternate" hreflang="x-default" href="/goproxy/services/socks5/">
+  
+  
+  <script>
+    (function () {
+      var saved = localStorage.getItem('goproxy-docs-theme');
+      var valid = ['light', 'dark', 'ocean', 'sepia'];
+      if (saved && valid.indexOf(saved) !== -1) {
+        document.documentElement.setAttribute('data-theme', saved);
+      } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="/goproxy/assets/style.css">
+</head>
+<body data-base-url="/goproxy/" data-search-index="/goproxy/en/search-index.json" data-lang="en">
+  <div class="read-progress" id="readProgress"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        
+        <button type="button" class="icon-btn mobile-only" id="mobileMenuBtn" aria-label="Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        
+        <a class="brand" href="/goproxy/en/">
+          <img src="/goproxy/doc/images/logo2.png" alt="GOPROXY" class="brand-logo">
+          <span class="brand-name">GOPROXY</span>
+          <span class="brand-badge">Manual</span>
+        </a>
+        <nav class="top-nav" aria-label="Main Navigation">
+          
+            
+            <a href="/goproxy/en/guide/install/" class="">Getting Started</a>
+            
+          
+            
+            <a href="/goproxy/en/services/http/" class="active">Core Services</a>
+            
+          
+            
+            <a href="/goproxy/en/features/kcp/" class="">Shared Features</a>
+            
+          
+          <a href="https://www.goproxy.win/" target="_blank" rel="noopener">Website ↗</a>
+          
+        </nav>
+      </div>
+
+      <div class="topbar-right">
+        <button type="button" class="search-trigger" id="openSearchBtn" aria-label="Search docs / flags...">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="search-trigger-text">Search docs / flags...</span>
+          <kbd class="search-kbd">⌘K</kbd>
+        </button>
+
+        
+        <a class="lang-switch-btn" href="/goproxy/services/socks5/" data-switch-lang="zh" title="Switch Language">中文</a>
+        
+
+        <div class="theme-switcher" id="themeSwitcher">
+          <button type="button" class="theme-btn" id="themeMenuBtn" aria-label="Theme" aria-haspopup="true" aria-expanded="false">
+            <span class="theme-dot" id="currentThemeDot"></span>
+            <span class="theme-label" id="currentThemeLabel">晴空</span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="theme-popover" id="themePopover" role="menu">
+            <button type="button" class="theme-opt" data-set-theme="light" role="menuitem">
+              <span class="swatch swatch-light"></span>
+              <span><strong>晴空 / Light</strong><small>Clean White</small></span>
+            </button>
+            <button type="button" class="theme-opt" data-set-theme="dark" role="menuitem">
+              <span class="swatch swatch-dark"></span>
+              <span><strong>暗夜 / Dark</strong><small>Deep Slate</small></span>
+            </button>
+            <button type="button" class="theme-opt" data-set-theme="ocean" role="menuitem">
+              <span class="swatch swatch-ocean"></span>
+              <span><strong>深海 / Ocean</strong><small>Nord Cyan</small></span>
+            </button>
+            <button type="button" class="theme-opt" data-set-theme="sepia" role="menuitem">
+              <span class="swatch swatch-sepia"></span>
+              <span><strong>暖纸 / Sepia</strong><small>Warm Paper</small></span>
+            </button>
+          </div>
+        </div>
+
+        <a class="icon-btn" href="https://github.com/snail007/goproxy" target="_blank" rel="noopener" aria-label="GitHub">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.18-.02-2.14-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.69 1.24 3.35.95.1-.74.4-1.24.73-1.53-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.66.79.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  
+<div class="doc-shell">
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <aside class="sidebar" id="sidebar" aria-label="Sidebar">
+    <div class="sidebar-scroll">
+      
+      <div class="side-group">
+        <div class="side-group-title">Getting Started</div>
+        <ul class="side-list">
+          
+          <li>
+            <a class="side-link " href="/goproxy/en/guide/install/">
+              How to Install
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/en/guide/editions/">
+              Purchase Commercial Edition
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/en/guide/first-start/">
+              First Start
+            </a>
+          </li>
+          
+        </ul>
+      </div>
+      
+      <div class="side-group">
+        <div class="side-group-title">Core Services</div>
+        <ul class="side-list">
+          
+          <li>
+            <a class="side-link " href="/goproxy/en/services/http/">
+              1. HTTP Proxies
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/en/services/tcp/">
+              2. TCP Proxies
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/en/services/udp/">
+              3. UDP Proxies
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/en/services/nat/">
+              4. Expose Intranet
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link active" href="/goproxy/en/services/socks5/">
+              5. SOCKS5 Proxies
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/en/services/sps/">
+              6. SPS Protocol Convert
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/en/services/dns/">
+              8. Security DNS
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/en/services/cluster/">
+              11. Cluster
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/en/services/reverse-proxy/">
+              12. HTTP/HTTPS Website Reverse Proxy
+            </a>
+          </li>
+          
+        </ul>
+      </div>
+      
+      <div class="side-group">
+        <div class="side-group-title">Shared Features</div>
+        <ul class="side-list">
+          
+          <li>
+            <a class="side-link " href="/goproxy/en/features/kcp/">
+              7. KCP Configuration
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/en/features/api-auth/">
+              9. API Authentication
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/en/features/local-auth/">
+              10. Authentication
+            </a>
+          </li>
+          
+        </ul>
+      </div>
+      
+    </div>
+  </aside>
+
+  <main class="doc-main">
+    <div class="doc-container">
+      <div class="doc-meta-bar">
+        <div class="breadcrumb">
+          <a href="/goproxy/en/">Home</a>
+          <span>/</span>
+          <span>Core Services</span>
+          <span>/</span>
+          <span class="current">5. SOCKS5 Proxies</span>
+        </div>
+        <div class="meta-pills">
+          <span class="meta-pill">~14652 chars</span>
+          <span class="meta-pill">34 min read</span>
+          
+        </div>
+      </div>
+
+      
+      <div class="flag-bar">
+        <span class="flag-bar-label">Flags on this page:</span>
+        <div class="flag-chips">
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="--udp">--udp</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="--udp-port">--udp-port</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="-t">-t</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="-p">-p</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="-T">-T</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="-P">-P</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="-b">-b</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="-d">-d</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="-C">-C</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="-K">-K</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="--always">--always</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="-u">-u</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="-D">-D</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="-S">-S</button>
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+        </div>
+      </div>
+      
+
+      <article class="prose" id="docContent">
+        <h1 id="5socks5-proxies">5.SOCKS5 Proxies</h1>
+<p>prompt:</p>
+<p>SOCKS5 proxy, support CONNECT, UDP protocol, does not support BIND, supports username and password authentication.</p>
+<p>***The udp function of socks5 is turned off by default, and can be turned on by <code>--udp</code>. The default is a random port for handshake, and performance can be improved by fixing a port.
+Set by parameter <code>--udp-port 0</code>, <code>0</code> represents a free port is randomly selected, or you can manually specify a specific port. ***</p>
+<h3 id="5-1-ordinary-socks5-agent">5.1. Ordinary SOCKS5 Agent</h3>
+<p><code>proxy socks -t tcp -p &quot;0.0.0.0:38080&quot;</code></p>
+<p>Listen port argument <code>-p</code> can be:</p>
+<div class="code-card"><div class="code-card-bar"><span class="code-lang">TEXT</span><button type="button" class="code-copy-btn" data-copy-code>Copy</button></div><pre><code class="language-text">  -p &quot;:8081&quot;  listen on 8081
+  -p &quot;:8081,:8082&quot;  listen on 8081 and 8082
+  -p &quot;:8081,:8082,:9000-9999&quot; listen on 8081 and 8082 and 9000 and 9001 to 9999, 1002 total ports  
+</code></pre></div>
+<h3 id="5-2-ordinary-secondary-socks5-agent">5.2. Ordinary secondary SOCKS5 agent</h3>
+<p><figure class="doc-figure"><img src="/goproxy/doc/images/socks-2.png" alt="5.2" loading="lazy" data-zoomable="true"><figcaption class="doc-fig-hint">Click to zoom</figcaption></figure><br>
+Use local port 8090, assuming the upstream SOCKS5 proxy is <code>22.22.22.22:8080</code><br>
+<code>proxy socks -t tcp -p &quot;0.0.0.0:8090&quot; -T tcp -P &quot;22.22.22.22:8080&quot; </code><br>
+We can also specify the black and white list file of the website domain name, one domain name and one domain name, the matching rule is the rightmost match, for example: baidu.com, the match is <em>.</em>.baidu.com, the blacklist domain name domain name goes directly to the upstream agent, white The domain name of the list does not go to the upstream agent; if the domain name is in the blacklist and in the whitelist, the blacklist works.<br>
+<code>proxy socks -p &quot;0.0.0.0:8090&quot; -T tcp -P &quot;22.22.22.22:8080&quot; -b blocked.txt -d direct.txt</code></p>
+<h3 id="5-3-socks-level-2-agent-encryption">5.3. SOCKS Level 2 Agent (Encryption)</h3>
+<p><figure class="doc-figure"><img src="/goproxy/doc/images/socks-tls-2.png" alt="5.3" loading="lazy" data-zoomable="true"><figcaption class="doc-fig-hint">Click to zoom</figcaption></figure><br>
+Level 1 SOCKS proxy (VPS, IP: 22.22.22.22)<br>
+<code>proxy socks -t tls -p &quot;:38080&quot; -C proxy.crt -K proxy.key</code></p>
+<p>Secondary SOCKS proxy (local Linux)<br>
+<code>proxy socks -t tcp -p &quot;:8080&quot; -T tls -P &quot;22.22.22.22:38080&quot; -C proxy.crt -K proxy.key</code><br>
+Then access the local port 8080 is to access the proxy port 38080 on the VPS.</p>
+<p>Secondary SOCKS proxy (local windows)<br>
+<code>proxy.exe socks -t tcp -p &quot;:8080&quot; -T tls -P &quot;22.22.22.22:38080&quot; -C proxy.crt -K proxy.key</code><br>
+Then set your windos system, the proxy that needs to go through the proxy Internet program is the socks5 mode, the address is: 127.0.0.1, the port is: 8080, the program can access the Internet through vps through the encrypted channel.</p>
+<h3 id="5-4-socks-level-3-agent-encryption">5.4. SOCKS Level 3 Agent (Encryption)</h3>
+<p><figure class="doc-figure"><img src="/goproxy/doc/images/socks-tls-3.png" alt="5.4" loading="lazy" data-zoomable="true"><figcaption class="doc-fig-hint">Click to zoom</figcaption></figure><br>
+Level 1 SOCKS proxy VPS_01, IP: 22.22.22.22<br>
+<code>proxy socks -t tls -p &quot;:38080&quot; -C proxy.crt -K proxy.key</code><br>
+Secondary SOCKS proxy VPS_02, IP: 33.33.33.33<br>
+<code>proxy socks -t tls -p &quot;:28080&quot; -T tls -P &quot;22.22.22.22:38080&quot; -C proxy.crt -K proxy.key</code><br>
+Level 3 SOCKS proxy (local)<br>
+<code>proxy socks -t tcp -p &quot;:8080&quot; -T tls -P &quot;33.33.33.33:28080&quot; -C proxy.crt -K proxy.key</code><br>
+Then accessing the local port 8080 is to access the proxy port 38080 on the first-level SOCKS proxy.</p>
+<h3 id="5-5-socks-proxy-traffic-is-forced-to-go-to-the-upper-level-socks-proxy">5.5. SOCKS proxy traffic is forced to go to the upper level SOCKS proxy</h3>
+<p>By default, the proxy will intelligently determine whether a website domain name is inaccessible. If it is not accessible, it will go to the upstream SOCKS proxy. With --always, all SOCKS proxy traffic can be forced to go to the upper SOCKS proxy.<br>
+<code>proxy socks --always -t tls -p &quot;:28080&quot; -T tls -P &quot;22.22.22.22:38080&quot; -C proxy.crt -K proxy.key</code></p>
+<h3 id="5-6-socks-via-ssh-relay">5.6. SOCKS via SSH relay</h3>
+<p><figure class="doc-figure"><img src="/goproxy/doc/images/socks-ssh.png" alt="5.6" loading="lazy" data-zoomable="true"><figcaption class="doc-fig-hint">Click to zoom</figcaption></figure><br>
+Description: The principle of ssh transfer is to use the forwarding function of ssh, that is, after you connect to ssh, you can access the target address through ssh proxy.<br>
+Suppose there is: vps</p>
+<ul>
+<li>IP is 2.2.2.2, ssh port is 22, ssh username is: user, ssh user password is: demo</li>
+<li>The user's ssh private key name is user.key</li>
+</ul>
+<h4 id="5-6-1-how-to-ssh-username-and-password"><em>5.6.1 How to ssh username and password</em></h4>
+<p>Local SOCKS5 proxy port 28080, execute:<br>
+<code>proxy socks -T ssh -P &quot;2.2.2.2:22&quot; -u user -D demo -t tcp -p &quot;:28080&quot;</code></p>
+<h4 id="5-6-2-how-to-ssh-username-and-key"><em>5.6.2 How to ssh username and key</em></h4>
+<p>Local SOCKS5 proxy port 28080, execute:<br>
+<code>proxy socks -T ssh -P &quot;2.2.2.2:22&quot; -u user -S user.key -t tcp -p &quot;:28080&quot;</code></p>
+<p>Then access the local port 28080 is to access the target address through the VPS.</p>
+<h3 id="5-7-certification">5.7. Certification</h3>
+<p>For the socks5 proxy protocol, we can perform username and password authentication. The authenticated username and password can be specified on the command line.<br>
+<code>proxy socks -t tcp -p &quot;:33080&quot; -a &quot;user1:pass1&quot; -a &quot;user2:pass2&quot;</code><br>
+For multiple users, repeat the -a parameter.<br>
+It can also be placed in a file in the format of a &quot;username:password&quot; and then specified with -F.<br>
+<code>proxy socks -t tcp -p &quot;:33080&quot; -F auth-file.txt</code></p>
+<p>In addition, the socks5 agent also integrates external HTTP API authentication. We can specify an http url interface address with the --auth-url parameter.<br>
+Then when there is a user connection, the proxy will request the url in GET mode, with the following three parameters. If the HTTP status code 204 is returned, the authentication is successful.<br>
+In other cases, the authentication failed.<br>
+For example:<br>
+<code>proxy socks -t tcp -p &quot;:33080&quot; --auth-url &quot;http://test.com/auth.php&quot;</code><br>
+When the user connects, the proxy will request the url (&quot;http://test.com/auth.php&quot;) in GET mode.<br>
+Bring four parameters: user, pass, ip, local_ip:<br>
+Http://test.com/auth.php?user={USER}&amp;pass={PASS}&amp;ip={IP}&amp;local_ip={LOCAL_IP}<br>
+User: username<br>
+Pass: password<br>
+Ip: User's IP, for example: 192.168.1.200<br>
+Local_ip: IP of the server accessed by the user, for example: 3.3.3.3</p>
+<p>If there is no -a or -F or --auth-url parameter, the authentication is turned off.</p>
+<h3 id="5-8-kcp-protocol-transmission">5.8.KCP protocol transmission</h3>
+<p>The KCP protocol requires the --kcp-key parameter to set a password for encrypting and decrypting data.</p>
+<p>Level 1 HTTP proxy (VPS, IP: 22.22.22.22)<br>
+<code>proxy socks -t kcp -p &quot;:38080&quot; --kcp-key mypassword</code></p>
+<p>Secondary HTTP proxy (local Linux)<br>
+<code>proxy socks -t tcp -p &quot;:8080&quot; -T kcp -P &quot;22.22.22.22:38080&quot; --kcp-key mypassword</code><br>
+Then access the local port 8080 is to access the proxy port 38080 on the VPS, the data is transmitted through the kcp protocol.</p>
+<h3 id="5-9-custom-dns">5.9. Custom DNS</h3>
+<p>--dns-address and --dns-ttl parameters, used to specify the dns (--dns-address) used by the proxy to access the domain name.<br>
+And the analysis result cache time (--dns-ttl) seconds, to avoid system dns interference to the proxy, in addition to the cache function can also reduce the dns resolution time to improve access speed.<br>
+For example:<br>
+<code>proxy socks -p &quot;:33080&quot; --dns-address &quot;8.8.8.8:53&quot; --dns-ttl 300</code></p>
+<p>You can also use the parameter <code>--dns-interface</code> to specify the bandwidth used for dns resolution,
+for example: <code>--dns-interface eth0</code>, dns resolution will use the eth0 bandwidth, this parameter must be set to <code>--dns-address</code> to be effective.</p>
+<h3 id="5-10-custom-encryption">5.10 Custom Encryption</h3>
+<p>The proxy's socks proxy can encrypt tcp data through tls standard encryption and kcp protocol on top of tcp. In addition, it supports custom encryption after tls and kcp, which means that custom encryption and tls|kcp can be used together. The internal use of AES256 encryption, you only need to define a password when you use it.<br>
+Encryption is divided into two parts, one is whether the local (-z) encryption and decryption, and the other is whether the transmission with the upstream (-Z) is encrypted or decrypted.</p>
+<p>Custom encryption requires both sides to be proxy.</p>
+<p>The following two levels, three levels for example:</p>
+<p>Secondary instance<br>
+Execute on level 1 vps (ip: 2.2.2.2):<br>
+<code>proxy socks -t tcp -z demo_password -p :7777</code><br>
+Local secondary execution:<br>
+<code>proxy socks -T tcp -P 2.2.2.2:777 -Z demo_password -t tcp -p :8080</code><br>
+In this way, when the website is accessed through the local agent 8080, the target website is accessed through encrypted transmission with the upstream.</p>
+<p>Three-level instance<br>
+Execute on level 1 vps (ip: 2.2.2.2):<br>
+<code>proxy socks -t tcp -z demo_password -p :7777</code><br>
+Execute on the secondary vps (ip: 3.3.3.3):<br>
+<code>proxy socks -T tcp -P 2.2.2.2:7777 -Z demo_password -t tcp -z other_password -p :8888</code><br>
+Local three-level execution:<br>
+<code>proxy socks -T tcp -P 3.3.3.3:8888 -Z other_password -t tcp -p :8080</code><br>
+In this way, when the website is accessed through the local agent 8080, the target website is accessed through encrypted transmission with the upstream.</p>
+<h3 id="5-11-compressed-transmission">5.11 Compressed transmission</h3>
+<p>The proxy's socks proxy can encrypt tcp data through custom encryption and tls standard encryption and kcp protocol on top of tcp. It can also be used before custom encryption.<br>
+Compress the data, that is, the compression function and the custom encryption and tls|kcp can be used in combination, and the compression is divided into two parts.<br>
+Part of it is local (-m) compression transmission, and part is whether the transmission with the upstream (-M) is compressed.</p>
+<p>Compression requires both sides to be proxy, and compression also protects (encrypts) data to some extent.</p>
+<p>The following two levels, three levels for example:</p>
+<p>Secondary instance</p>
+<p>Execute on level 1 vps (ip: 2.2.2.2):<br>
+<code>proxy socks -t tcp -m -p :7777</code><br>
+Local secondary execution:<br>
+<code>proxy socks -T tcp -P 2.2.2.2:777 -M -t tcp -p :8080</code><br>
+In this way, when the website is accessed through the local agent 8080, the target website is accessed through compression with the upstream.</p>
+<p>Three-level instance</p>
+<p>Execute on level 1 vps (ip: 2.2.2.2):<br>
+<code>proxy socks -t tcp -m -p :7777</code><br>
+Execute on the secondary vps (ip: 3.3.3.3):<br>
+<code>proxy socks -T tcp -P 2.2.2.2:7777 -M -t tcp -m -p :8888</code><br>
+Local three-level execution:<br>
+<code>proxy socks -T tcp -P 3.3.3.3:8888 -M -t tcp -p :8080</code><br>
+In this way, when the website is accessed through the local agent 8080, the target website is accessed through compression with the upstream.</p>
+<h3 id="5-12-load-balancing">5.12 Load Balancing</h3>
+<p>The SOCKS proxy supports the upper-level load balancing, and multiple upstream repeat-P parameters can be used.</p>
+<p><code>proxy socks --lb-method=hash -T tcp -P 1.1.1.1:33080 -P 2.1.1.1:33080 -P 3.1.1.1:33080 -p :33080 -t tcp</code></p>
+<h3 id="5-12-1-setting-the-retry-interval-and-timeout-time">5.12.1 Setting the retry interval and timeout time</h3>
+<p><code>proxy socks --lb-method=leastconn --lb-retrytime 300 --lb-timeout 300 -T tcp -P 1.1.1.1:33080 -P 2.1.1.1:33080 -P 3.1.1.1:33080 -p :33080 -t tcp</code></p>
+<h3 id="5-12-2-setting-weights">5.12.2 Setting weights</h3>
+<p><code>proxy socks --lb-method=weight -T tcp -P 1.1.1.1:33080?w=1 -P 2.1.1.1:33080?w=2 -P 3.1.1.1:33080?w=1 -p :33080 -t tcp</code></p>
+<h3 id="5-12-3-use-the-target-address-to-select-the-upstream">5.12.3 Use the target address to select the upstream</h3>
+<p><code>proxy socks --lb-hashtarget --lb-method=hash -T tcp -P 1.1.1.1:33080 -P 2.1.1.1:33080 -P 3.1.1.1:33080 -p :33080 -t tcp</code></p>
+<h3 id="5-13-speed-limit">5.13 Speed limit</h3>
+<p>The speed limit is 100K, which can be specified by the <code>-l</code> parameter, for example: 100K 2000K 1M . 0 means no limit.</p>
+<p><code>proxy socks -t tcp -p 2.2.2.2:33080 -l 100K</code></p>
+<h3 id="5-14-specifying-outgoing-ip">5.14 Specifying Outgoing IP</h3>
+<p>The <code>--bind-listen</code> parameter can be used to open the client connection with the portal IP, and use the portal IP as the outgoing IP to access the target website. If the ingress IP is an intranet IP, the egress IP does not use the ingress IP.</p>
+<p><code>proxy socks -t tcp -p 2.2.2.2:33080 --bind-listen</code></p>
+<h4 id="flexible-outgoing-ip">Flexible Outgoing IP</h4>
+<p>Although the above <code>--bind-listen</code> parameter can specify the  outgoing IP, the <code>entry IP</code> and <code> outgoing IP</code> cannot be interfered by humans. If you want the ingress IP to be different from the egress IP, you can use the <code>--bind-ip</code> parameter, format: <code>IP:port</code>, for example: <code>1.1.1.1:8080</code>
+, <code>[2000:0:0:0:0:0:0:1]:8080</code>. For multiple binding requirements, you can repeat the <code>--bind-ip</code> parameter.</p>
+<p>For example, the machine has IP <code>5.5.5.5</code>, <code>6.6.6.6</code>, and monitors two ports <code>8888</code> and <code>7777</code>, the command is as follows:</p>
+<p><code>proxy socks -t tcp -p :8888,:7777 --bind-ip 5.5.5.5:7777 --bind-ip 6.6.6.6:8888</code></p>
+<p>Then the client access port <code>7777</code>, the  outgoing IP is <code>5.5.5.5</code>, access port <code>8888</code>, the  outgoing IP is <code>6.6.6.6</code>, if both <code>--bind-ip</code> and <code>--bind- are set at the same time listen</code>,<code>--bind-ip</code> has higher priority.</p>
+<p>In addition, the <code>IP</code> part of the <code>--bind-ip</code> parameter supports specifying the <code>network interface name</code>, <code>wildcards</code>, and more than one. The details are as follows:</p>
+<ul>
+<li>Specify the network interface name, such as: <code>--bind-ip eth0:7777</code>, then the client accesses the <code>7777</code> port, and the egress IP is the IP of the eth0 network interface.</li>
+<li>The network interface name supports wildcards, for example: <code>--bind-ip eth0.*:7777</code>, then the client accesses
+the <code>7777</code> port, and the egress IP is a randomly selected one of the network interface IPs starting with <code>eth0.</code>.</li>
+<li>IP supports wildcards, such as: <code>--bind-ip 192.168.?.*:7777</code>, then the client accesses the <code>7777</code> port, and the
+outgoing IP is all the IPs of the machine, matching the IP of <code>192.168.?.*</code> A randomly selected one.</li>
+<li>It can also be multiple combinations of network interface name and IP, separated by half-width commas, such
+as: <code>--bind-ip pppoe??,192.168.?.*:7777</code>, then the client accesses the port <code>7777</code>, The outgoing IP is the machine's
+network interface name matching <code>pppoe??</code>
+It is a randomly selected one among all IPs of the machine that matches <code>192.168.?.*</code>.</li>
+<li>The wildcard character <code>*</code> represents 0 to any number of characters, and <code>?</code> represents 1 character.</li>
+<li>If the IP of the network interface changes, it will take effect in real time.</li>
+<li>You can use the <code>--bind-refresh</code> parameter to specify the interval to refresh the local network interface information, the default is <code>5</code>, the unit is second.</li>
+</ul>
+<h3 id="5-15-cascade-certification">5.15 Cascade Certification</h3>
+<p>SOCKS5 supports cascading authentication, and -A can set upstream authentication information.</p>
+<p>upstream:</p>
+<p><code>proxy socks -t tcp -p 2.2.2.2:33080 -a user:pass</code></p>
+<p>local:</p>
+<p><code>proxy socks -T tcp -P 2.2.2.2:33080 -A user:pass -t tcp -p :33080</code></p>
+<h3 id="5-16-certificate-parameters-use-base64-data">5.16 Certificate parameters use base64 data</h3>
+<p>By default, the -C, -K parameter is the path to the crt certificate and the key file.</p>
+<p>If it is the beginning of base64://, then the latter data is considered to be base64 encoded and will be used after decoding.</p>
+<h3 id="5-17-intelligent-mode">5.17 Intelligent mode</h3>
+<p>Intelligent mode setting, can be one of intelligent|direct|parent.<br>
+The default is: parent.<br>
+The meaning of each value is as follows:<br>
+<code>--intelligent=direct</code>, the targets in the blocked are not directly connected.<br>
+<code>--intelligent=parent</code>, the target that is not in the direct is going to the higher level.<br>
+<code>--intelligent=intelligent</code>, blocked and direct have no targets, intelligently determine whether to use the upstream
+access target.</p>
+<h3 id="5-18-fixed-udp-port">5.18 Fixed UDP PORT</h3>
+<p>By default, the port number of the UDP function of socks5, the proxy is installed in the <code>rfc1982 draft</code> request, which
+is randomly specified during the protocol handshake process and does not need to be specified in advance.</p>
+<p>However, in some cases, you need to fix the UDP function port. You can use the parameter <code>--udp-port port number</code> to fix
+the port number of the UDP function. For example:</p>
+<p><code>proxy socks -t tcp -p &quot;0.0.0.0:38080&quot; --udp-port 38080</code></p>
+<h3 id="5-19-udp-compatibility-mode">5.19 UDP Compatibility Mode</h3>
+<p>By default, the UDP functionality of the SOCKS5 proxy in the proxy operates in accordance with the SOCKS5 RFC 1928
+specification. However, there are certain SOCKS5 clients that do not adhere to the specified rules. To ensure
+compatibility with such clients, the <code>--udp-compat</code> parameter can be added to activate the compatibility mode for SOCKS5
+UDP functionality.</p>
+<p>Additionally, the <code>-udp-gc</code> parameter can be utilized to set the maximum idle time for UDP. When this time threshold is
+exceeded, UDP connections will be released.</p>
+<h3 id="5-20-help">5.20 Help</h3>
+<p><code>proxy help socks</code></p>
+
+      </article>
+
+      <nav class="doc-pager" aria-label="Pagination">
+        
+        <a class="pager-card prev" href="/goproxy/en/services/nat/">
+          <span class="pager-dir">← Previous</span>
+          <span class="pager-title">4. Expose Intranet</span>
+        </a>
+        
+
+        
+        <a class="pager-card next" href="/goproxy/en/services/sps/">
+          <span class="pager-dir">Next →</span>
+          <span class="pager-title">6. SPS Protocol Convert</span>
+        </a>
+        
+      </nav>
+    </div>
+  </main>
+
+  <aside class="toc-aside" aria-label="TOC">
+    <div class="toc-sticky">
+      <div class="toc-title">On this page</div>
+      
+      <ul class="toc-list" id="tocList">
+        
+        <li class="toc-item level-3">
+          <a href="#5-1-ordinary-socks5-agent" data-toc-link="5-1-ordinary-socks5-agent">5.1. Ordinary SOCKS5 Agent</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#5-2-ordinary-secondary-socks5-agent" data-toc-link="5-2-ordinary-secondary-socks5-agent">5.2. Ordinary secondary SOCKS5 agent</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#5-3-socks-level-2-agent-encryption" data-toc-link="5-3-socks-level-2-agent-encryption">5.3. SOCKS Level 2 Agent (Encryption)</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#5-4-socks-level-3-agent-encryption" data-toc-link="5-4-socks-level-3-agent-encryption">5.4. SOCKS Level 3 Agent (Encryption)</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#5-5-socks-proxy-traffic-is-forced-to-go-to-the-upper-level-socks-proxy" data-toc-link="5-5-socks-proxy-traffic-is-forced-to-go-to-the-upper-level-socks-proxy">5.5. SOCKS proxy traffic is forced to go to the upper level SOCKS proxy</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#5-6-socks-via-ssh-relay" data-toc-link="5-6-socks-via-ssh-relay">5.6. SOCKS via SSH relay</a>
+        </li>
+        
+        <li class="toc-item level-4">
+          <a href="#5-6-1-how-to-ssh-username-and-password" data-toc-link="5-6-1-how-to-ssh-username-and-password">5.6.1 How to ssh username and password</a>
+        </li>
+        
+        <li class="toc-item level-4">
+          <a href="#5-6-2-how-to-ssh-username-and-key" data-toc-link="5-6-2-how-to-ssh-username-and-key">5.6.2 How to ssh username and key</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#5-7-certification" data-toc-link="5-7-certification">5.7. Certification</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#5-8-kcp-protocol-transmission" data-toc-link="5-8-kcp-protocol-transmission">5.8.KCP protocol transmission</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#5-9-custom-dns" data-toc-link="5-9-custom-dns">5.9. Custom DNS</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#5-10-custom-encryption" data-toc-link="5-10-custom-encryption">5.10 Custom Encryption</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#5-11-compressed-transmission" data-toc-link="5-11-compressed-transmission">5.11 Compressed transmission</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#5-12-load-balancing" data-toc-link="5-12-load-balancing">5.12 Load Balancing</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#5-12-1-setting-the-retry-interval-and-timeout-time" data-toc-link="5-12-1-setting-the-retry-interval-and-timeout-time">5.12.1 Setting the retry interval and timeout time</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#5-12-2-setting-weights" data-toc-link="5-12-2-setting-weights">5.12.2 Setting weights</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#5-12-3-use-the-target-address-to-select-the-upstream" data-toc-link="5-12-3-use-the-target-address-to-select-the-upstream">5.12.3 Use the target address to select the upstream</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#5-13-speed-limit" data-toc-link="5-13-speed-limit">5.13 Speed limit</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#5-14-specifying-outgoing-ip" data-toc-link="5-14-specifying-outgoing-ip">5.14 Specifying Outgoing IP</a>
+        </li>
+        
+        <li class="toc-item level-4">
+          <a href="#flexible-outgoing-ip" data-toc-link="flexible-outgoing-ip">Flexible Outgoing IP</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#5-15-cascade-certification" data-toc-link="5-15-cascade-certification">5.15 Cascade Certification</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#5-16-certificate-parameters-use-base64-data" data-toc-link="5-16-certificate-parameters-use-base64-data">5.16 Certificate parameters use base64 data</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#5-17-intelligent-mode" data-toc-link="5-17-intelligent-mode">5.17 Intelligent mode</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#5-18-fixed-udp-port" data-toc-link="5-18-fixed-udp-port">5.18 Fixed UDP PORT</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#5-19-udp-compatibility-mode" data-toc-link="5-19-udp-compatibility-mode">5.19 UDP Compatibility Mode</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#5-20-help" data-toc-link="5-20-help">5.20 Help</a>
+        </li>
+        
+      </ul>
+      
+    </div>
+  </aside>
+</div>
+
+
+  
+  <div class="search-modal" id="searchModal" aria-hidden="true">
+    <div class="search-backdrop" data-close-search></div>
+    <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search">
+      <div class="search-input-bar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" id="searchInput" placeholder="Search keywords or CLI flags (e.g. --server-keys, --auth-timeout, bridge, sps)" autocomplete="off" spellcheck="false">
+        <button type="button" class="search-clear" id="searchClearBtn" hidden>Clear</button>
+        <button type="button" class="search-esc" data-close-search>ESC</button>
+      </div>
+      <div class="search-results" id="searchResults" data-empty-text="Type keywords or flags to search. CLI flags are ranked first.">
+        <div class="search-empty">Type keywords or flags to search. CLI flags are ranked first.</div>
+      </div>
+      <div class="search-footer">
+        <span><kbd>↑</kbd><kbd>↓</kbd> Navigate</span>
+        <span><kbd>Enter</kbd> Open</span>
+        <span><kbd>Esc</kbd> Close</span>
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close">✕</button>
+    <img id="lightboxImg" src="" alt="">
+  </div>
+
+  <button type="button" class="back-top" id="backTopBtn" aria-label="Back to top">↑</button>
+
+  <script src="/goproxy/assets/app.js"></script>
+</body>
+</html>

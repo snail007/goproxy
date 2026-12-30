@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>7.KCP Configuration | GOPROXY Manual</title>
+  <meta name="description" content="Shared Features - 7.KCP Configuration">
+  <link rel="icon" href="/goproxy/doc/images/logo2.png">
+  
+  <link rel="alternate" hreflang="zh-CN" href="/goproxy/features/kcp/">
+  <link rel="alternate" hreflang="en" href="/goproxy/en/features/kcp/">
+  <link rel="alternate" hreflang="x-default" href="/goproxy/features/kcp/">
+  
+  
+  <script>
+    (function () {
+      var saved = localStorage.getItem('goproxy-docs-theme');
+      var valid = ['light', 'dark', 'ocean', 'sepia'];
+      if (saved && valid.indexOf(saved) !== -1) {
+        document.documentElement.setAttribute('data-theme', saved);
+      } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="/goproxy/assets/style.css">
+</head>
+<body data-base-url="/goproxy/" data-search-index="/goproxy/en/search-index.json" data-lang="en">
+  <div class="read-progress" id="readProgress"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        
+        <button type="button" class="icon-btn mobile-only" id="mobileMenuBtn" aria-label="Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        
+        <a class="brand" href="/goproxy/en/">
+          <img src="/goproxy/doc/images/logo2.png" alt="GOPROXY" class="brand-logo">
+          <span class="brand-name">GOPROXY</span>
+          <span class="brand-badge">Manual</span>
+        </a>
+        <nav class="top-nav" aria-label="Main Navigation">
+          
+            
+            <a href="/goproxy/en/guide/install/" class="">Getting Started</a>
+            
+          
+            
+            <a href="/goproxy/en/services/http/" class="">Core Services</a>
+            
+          
+            
+            <a href="/goproxy/en/features/kcp/" class="active">Shared Features</a>
+            
+          
+          <a href="https://www.goproxy.win/" target="_blank" rel="noopener">Website ↗</a>
+          
+        </nav>
+      </div>
+
+      <div class="topbar-right">
+        <button type="button" class="search-trigger" id="openSearchBtn" aria-label="Search docs / flags...">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="search-trigger-text">Search docs / flags...</span>
+          <kbd class="search-kbd">⌘K</kbd>
+        </button>
+
+        
+        <a class="lang-switch-btn" href="/goproxy/features/kcp/" data-switch-lang="zh" title="Switch Language">中文</a>
+        
+
+        <div class="theme-switcher" id="themeSwitcher">
+          <button type="button" class="theme-btn" id="themeMenuBtn" aria-label="Theme" aria-haspopup="true" aria-expanded="false">
+            <span class="theme-dot" id="currentThemeDot"></span>
+            <span class="theme-label" id="currentThemeLabel">晴空</span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="theme-popover" id="themePopover" role="menu">
+            <button type="button" class="theme-opt" data-set-theme="light" role="menuitem">
+              <span class="swatch swatch-light"></span>
+              <span><strong>晴空 / Light</strong><small>Clean White</small></span>
+            </button>
+            <button type="button" class="theme-opt" data-set-theme="dark" role="menuitem">
+              <span class="swatch swatch-dark"></span>
+              <span><strong>暗夜 / Dark</strong><small>Deep Slate</small></span>
+            </button>
+            <button type="button" class="theme-opt" data-set-theme="ocean" role="menuitem">
+              <span class="swatch swatch-ocean"></span>
+              <span><strong>深海 / Ocean</strong><small>Nord Cyan</small></span>
+            </button>
+            <button type="button" class="theme-opt" data-set-theme="sepia" role="menuitem">
+              <span class="swatch swatch-sepia"></span>
+              <span><strong>暖纸 / Sepia</strong><small>Warm Paper</small></span>
+            </button>
+          </div>
+        </div>
+
+        <a class="icon-btn" href="https://github.com/snail007/goproxy" target="_blank" rel="noopener" aria-label="GitHub">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.18-.02-2.14-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.69 1.24 3.35.95.1-.74.4-1.24.73-1.53-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.66.79.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  
+<div class="doc-shell">
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <aside class="sidebar" id="sidebar" aria-label="Sidebar">
+    <div class="sidebar-scroll">
+      
+      <div class="side-group">
+        <div class="side-group-title">Getting Started</div>
+        <ul class="side-list">
+          
+          <li>
+            <a class="side-link " href="/goproxy/en/guide/install/">
+              How to Install
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/en/guide/editions/">
+              Purchase Commercial Edition
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/en/guide/first-start/">
+              First Start
+            </a>
+          </li>
+          
+        </ul>
+      </div>
+      
+      <div class="side-group">
+        <div class="side-group-title">Core Services</div>
+        <ul class="side-list">
+          
+          <li>
+            <a class="side-link " href="/goproxy/en/services/http/">
+              1. HTTP Proxies
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/en/services/tcp/">
+              2. TCP Proxies
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/en/services/udp/">
+              3. UDP Proxies
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/en/services/nat/">
+              4. Expose Intranet
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/en/services/socks5/">
+              5. SOCKS5 Proxies
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/en/services/sps/">
+              6. SPS Protocol Convert
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/en/services/dns/">
+              8. Security DNS
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/en/services/cluster/">
+              11. Cluster
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/en/services/reverse-proxy/">
+              12. HTTP/HTTPS Website Reverse Proxy
+            </a>
+          </li>
+          
+        </ul>
+      </div>
+      
+      <div class="side-group">
+        <div class="side-group-title">Shared Features</div>
+        <ul class="side-list">
+          
+          <li>
+            <a class="side-link active" href="/goproxy/en/features/kcp/">
+              7. KCP Configuration
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/en/features/api-auth/">
+              9. API Authentication
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/en/features/local-auth/">
+              10. Authentication
+            </a>
+          </li>
+          
+        </ul>
+      </div>
+      
+    </div>
+  </aside>
+
+  <main class="doc-main">
+    <div class="doc-container">
+      <div class="doc-meta-bar">
+        <div class="breadcrumb">
+          <a href="/goproxy/en/">Home</a>
+          <span>/</span>
+          <span>Shared Features</span>
+          <span>/</span>
+          <span class="current">7. KCP Configuration</span>
+        </div>
+        <div class="meta-pills">
+          <span class="meta-pill">~2033 chars</span>
+          <span class="meta-pill">4 min read</span>
+          
+        </div>
+      </div>
+
+      
+      <div class="flag-bar">
+        <span class="flag-bar-label">Flags on this page:</span>
+        <div class="flag-chips">
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="--kcp-key">--kcp-key</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="--kcp-method">--kcp-method</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="--kcp-mode">--kcp-mode</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="--kcp-mtu">--kcp-mtu</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="--kcp-sndwnd">--kcp-sndwnd</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="--kcp-rcvwnd">--kcp-rcvwnd</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="--kcp-ds">--kcp-ds</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="--kcp-ps">--kcp-ps</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="--kcp-dscp">--kcp-dscp</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="--kcp-nocomp">--kcp-nocomp</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="--kcp-acknodelay">--kcp-acknodelay</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="--kcp-nodelay">--kcp-nodelay</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="--kcp-interval">--kcp-interval</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="--kcp-resend">--kcp-resend</button>
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+        </div>
+      </div>
+      
+
+      <article class="prose" id="docContent">
+        <h1 id="7kcp-configuration">7.KCP Configuration</h1>
+<h3 id="7-1-configuration-introduction">7.1 Configuration Introduction</h3>
+<p>Many functions of the proxy support the kcp protocol. Any function that uses the kcp protocol supports the configuration
+parameters described here.<br>
+Therefore, the KCP configuration parameters are introduced here.</p>
+<h3 id="7-2-detailed-configuration">7.2 Detailed configuration</h3>
+<p>There are a total of 17 KCP configuration parameters, you can not set them, they have default values, if for the best effect,<br>
+You need to configure the parameters according to your own network conditions. Because the kcp configuration is complex, it requires a certain network basics.<br>
+If you want to get more detailed configuration and explanation of kcp parameters, please search for yourself. The command line name for each parameter, along with the default values and simple function descriptions are as follows:</p>
+<div class="code-card"><div class="code-card-bar"><span class="code-lang">TEXT</span><button type="button" class="code-copy-btn" data-copy-code>Copy</button></div><pre><code>--kcp-key=&quot;secrect&quot; pre-shared secret between client and server  
+--kcp-method=&quot;aes&quot; encrypt/decrypt method, can be: aes, aes-128, aes-192, salsa20, blowfish,  
+ Twofish, cast5, 3des, tea, xtea, xor, sm4, none  
+--kcp-mode=&quot;fast&quot; profiles: fast3, fast2, fast, normal, manual  
+--kcp-mtu=1350 set maximum transmission unit for UDP packets  
+--kcp-sndwnd=1024 set send window size(num of packets)  
+--kcp-rcvwnd=1024 set receive window size(num of packets)  
+--kcp-ds=10 set reed-solomon erasure coding - datashard  
+--kcp-ps=3 set reed-solomon erasure coding - parityshard  
+--kcp-dscp=0 set DSCP(6bit)  
+--kcp-nocomp disable compression  
+--kcp-acknodelay be carefull! flush ack immediately when a packet is received  
+--kcp-nodelay=0 be carefull!  
+--kcp-interval=50 be carefull!  
+--kcp-resend=0 be carefull!  
+--kcp-nc=0 be carefull! no congestion  
+--kcp-sockbuf=4194304 be carefull!  
+--kcp-keepalive=10 be carefull!  
+</code></pre></div>
+<p>Tip:<br>
+Parameters: -- four fast3, fast2, fast, normal modes in kcp-mode,<br>
+Equivalent to setting the following four parameters:<br>
+Normal:<code>--nodelay=0 --interval=40 --resend=2 --nc=1</code><br>
+Fast :<code>--nodelay=0 --interval=30 --resend=2 --nc=1</code><br>
+Fast2:<code>--nodelay=1 --interval=20 --resend=2 --nc=1</code><br>
+Fast3:<code>--nodelay=1 --interval=10 --resend=2 --nc=1</code></p>
+
+      </article>
+
+      <nav class="doc-pager" aria-label="Pagination">
+        
+        <a class="pager-card prev" href="/goproxy/en/services/reverse-proxy/">
+          <span class="pager-dir">← Previous</span>
+          <span class="pager-title">12. HTTP/HTTPS Website Reverse Proxy</span>
+        </a>
+        
+
+        
+        <a class="pager-card next" href="/goproxy/en/features/api-auth/">
+          <span class="pager-dir">Next →</span>
+          <span class="pager-title">9. API Authentication</span>
+        </a>
+        
+      </nav>
+    </div>
+  </main>
+
+  <aside class="toc-aside" aria-label="TOC">
+    <div class="toc-sticky">
+      <div class="toc-title">On this page</div>
+      
+      <ul class="toc-list" id="tocList">
+        
+        <li class="toc-item level-3">
+          <a href="#7-1-configuration-introduction" data-toc-link="7-1-configuration-introduction">7.1 Configuration Introduction</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#7-2-detailed-configuration" data-toc-link="7-2-detailed-configuration">7.2 Detailed configuration</a>
+        </li>
+        
+      </ul>
+      
+    </div>
+  </aside>
+</div>
+
+
+  
+  <div class="search-modal" id="searchModal" aria-hidden="true">
+    <div class="search-backdrop" data-close-search></div>
+    <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search">
+      <div class="search-input-bar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" id="searchInput" placeholder="Search keywords or CLI flags (e.g. --server-keys, --auth-timeout, bridge, sps)" autocomplete="off" spellcheck="false">
+        <button type="button" class="search-clear" id="searchClearBtn" hidden>Clear</button>
+        <button type="button" class="search-esc" data-close-search>ESC</button>
+      </div>
+      <div class="search-results" id="searchResults" data-empty-text="Type keywords or flags to search. CLI flags are ranked first.">
+        <div class="search-empty">Type keywords or flags to search. CLI flags are ranked first.</div>
+      </div>
+      <div class="search-footer">
+        <span><kbd>↑</kbd><kbd>↓</kbd> Navigate</span>
+        <span><kbd>Enter</kbd> Open</span>
+        <span><kbd>Esc</kbd> Close</span>
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close">✕</button>
+    <img id="lightboxImg" src="" alt="">
+  </div>
+
+  <button type="button" class="back-top" id="backTopBtn" aria-label="Back to top">↑</button>
+
+  <script src="/goproxy/assets/app.js"></script>
+</body>
+</html>

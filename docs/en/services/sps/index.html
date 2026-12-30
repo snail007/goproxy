@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>6.SPS Protocol Convert | GOPROXY Manual</title>
+  <meta name="description" content="Core Services - 6.SPS Protocol Convert">
+  <link rel="icon" href="/goproxy/doc/images/logo2.png">
+  
+  <link rel="alternate" hreflang="zh-CN" href="/goproxy/services/sps/">
+  <link rel="alternate" hreflang="en" href="/goproxy/en/services/sps/">
+  <link rel="alternate" hreflang="x-default" href="/goproxy/services/sps/">
+  
+  
+  <script>
+    (function () {
+      var saved = localStorage.getItem('goproxy-docs-theme');
+      var valid = ['light', 'dark', 'ocean', 'sepia'];
+      if (saved && valid.indexOf(saved) !== -1) {
+        document.documentElement.setAttribute('data-theme', saved);
+      } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="/goproxy/assets/style.css">
+</head>
+<body data-base-url="/goproxy/" data-search-index="/goproxy/en/search-index.json" data-lang="en">
+  <div class="read-progress" id="readProgress"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        
+        <button type="button" class="icon-btn mobile-only" id="mobileMenuBtn" aria-label="Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        
+        <a class="brand" href="/goproxy/en/">
+          <img src="/goproxy/doc/images/logo2.png" alt="GOPROXY" class="brand-logo">
+          <span class="brand-name">GOPROXY</span>
+          <span class="brand-badge">Manual</span>
+        </a>
+        <nav class="top-nav" aria-label="Main Navigation">
+          
+            
+            <a href="/goproxy/en/guide/install/" class="">Getting Started</a>
+            
+          
+            
+            <a href="/goproxy/en/services/http/" class="active">Core Services</a>
+            
+          
+            
+            <a href="/goproxy/en/features/kcp/" class="">Shared Features</a>
+            
+          
+          <a href="https://www.goproxy.win/" target="_blank" rel="noopener">Website ↗</a>
+          
+        </nav>
+      </div>
+
+      <div class="topbar-right">
+        <button type="button" class="search-trigger" id="openSearchBtn" aria-label="Search docs / flags...">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="search-trigger-text">Search docs / flags...</span>
+          <kbd class="search-kbd">⌘K</kbd>
+        </button>
+
+        
+        <a class="lang-switch-btn" href="/goproxy/services/sps/" data-switch-lang="zh" title="Switch Language">中文</a>
+        
+
+        <div class="theme-switcher" id="themeSwitcher">
+          <button type="button" class="theme-btn" id="themeMenuBtn" aria-label="Theme" aria-haspopup="true" aria-expanded="false">
+            <span class="theme-dot" id="currentThemeDot"></span>
+            <span class="theme-label" id="currentThemeLabel">晴空</span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="theme-popover" id="themePopover" role="menu">
+            <button type="button" class="theme-opt" data-set-theme="light" role="menuitem">
+              <span class="swatch swatch-light"></span>
+              <span><strong>晴空 / Light</strong><small>Clean White</small></span>
+            </button>
+            <button type="button" class="theme-opt" data-set-theme="dark" role="menuitem">
+              <span class="swatch swatch-dark"></span>
+              <span><strong>暗夜 / Dark</strong><small>Deep Slate</small></span>
+            </button>
+            <button type="button" class="theme-opt" data-set-theme="ocean" role="menuitem">
+              <span class="swatch swatch-ocean"></span>
+              <span><strong>深海 / Ocean</strong><small>Nord Cyan</small></span>
+            </button>
+            <button type="button" class="theme-opt" data-set-theme="sepia" role="menuitem">
+              <span class="swatch swatch-sepia"></span>
+              <span><strong>暖纸 / Sepia</strong><small>Warm Paper</small></span>
+            </button>
+          </div>
+        </div>
+
+        <a class="icon-btn" href="https://github.com/snail007/goproxy" target="_blank" rel="noopener" aria-label="GitHub">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.18-.02-2.14-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.69 1.24 3.35.95.1-.74.4-1.24.73-1.53-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.66.79.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  
+<div class="doc-shell">
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <aside class="sidebar" id="sidebar" aria-label="Sidebar">
+    <div class="sidebar-scroll">
+      
+      <div class="side-group">
+        <div class="side-group-title">Getting Started</div>
+        <ul class="side-list">
+          
+          <li>
+            <a class="side-link " href="/goproxy/en/guide/install/">
+              How to Install
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/en/guide/editions/">
+              Purchase Commercial Edition
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/en/guide/first-start/">
+              First Start
+            </a>
+          </li>
+          
+        </ul>
+      </div>
+      
+      <div class="side-group">
+        <div class="side-group-title">Core Services</div>
+        <ul class="side-list">
+          
+          <li>
+            <a class="side-link " href="/goproxy/en/services/http/">
+              1. HTTP Proxies
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/en/services/tcp/">
+              2. TCP Proxies
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/en/services/udp/">
+              3. UDP Proxies
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/en/services/nat/">
+              4. Expose Intranet
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/en/services/socks5/">
+              5. SOCKS5 Proxies
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link active" href="/goproxy/en/services/sps/">
+              6. SPS Protocol Convert
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/en/services/dns/">
+              8. Security DNS
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/en/services/cluster/">
+              11. Cluster
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/en/services/reverse-proxy/">
+              12. HTTP/HTTPS Website Reverse Proxy
+            </a>
+          </li>
+          
+        </ul>
+      </div>
+      
+      <div class="side-group">
+        <div class="side-group-title">Shared Features</div>
+        <ul class="side-list">
+          
+          <li>
+            <a class="side-link " href="/goproxy/en/features/kcp/">
+              7. KCP Configuration
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/en/features/api-auth/">
+              9. API Authentication
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/en/features/local-auth/">
+              10. Authentication
+            </a>
+          </li>
+          
+        </ul>
+      </div>
+      
+    </div>
+  </aside>
+
+  <main class="doc-main">
+    <div class="doc-container">
+      <div class="doc-meta-bar">
+        <div class="breadcrumb">
+          <a href="/goproxy/en/">Home</a>
+          <span>/</span>
+          <span>Core Services</span>
+          <span>/</span>
+          <span class="current">6. SPS Protocol Convert</span>
+        </div>
+        <div class="meta-pills">
+          <span class="meta-pill">~26440 chars</span>
+          <span class="meta-pill">62 min read</span>
+          
+        </div>
+      </div>
+
+      
+      <div class="flag-bar">
+        <span class="flag-bar-label">Flags on this page:</span>
+        <div class="flag-chips">
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="-p">-p</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="--ssudp">--ssudp</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="--udp">--udp</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="--udp-port">--udp-port</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="-S">-S</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="-T">-T</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="-P">-P</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="-t">-t</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="-h">-h</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="-j">-j</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="-C">-C</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="-K">-K</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="--kcp-key">--kcp-key</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="-H">-H</button>
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+        </div>
+      </div>
+      
+
+      <article class="prose" id="docContent">
+        <h1 id="6sps-protocol-convert">6.SPS Protocol Convert</h1>
+<h3 id="6-1-function-introduction">6.1 Function introduction</h3>
+<p>The proxy protocol conversion uses the sps subcommand. The sps itself does not provide the proxy function. It only
+accepts the proxy request to &quot;convert and forward&quot; to the existing http(s) proxy or the socks5 proxy or ss proxy; the
+sps can put the existing http(s) proxy or socks5 proxy or ss proxy is converted to a port that supports both http(s) and
+socks5 and ss proxies, and the http(s) proxy supports forward proxy and reverse proxy (SNI), converted SOCKS5 proxy, UDP
+function is still supported when the upper level is SOCKS5 or SS; in addition, for the existing http(s) proxy or socks5
+proxy, three modes of tls, tcp, and kcp are supported, and chain connection is supported, that is, multiple sps node
+levels can be supported. The connection builds an encrypted channel.</p>
+<p>The encryption methods supported by the <code>ss</code> function are: aes-128-cfb, aes-128-ctr, aes-128-gcm, aes-192-cfb,
+aes-192-ctr, aes-192-gcm, aes-256- Cfb , aes-256-ctr , aes-256-gcm , bf-cfb , cast5-cfb , chacha20 , chacha20-ietf ,
+chacha20-ietf-poly1305 , des-cfb , rc4-md5 , rc4-md5-6 , salsa20 , Xchacha20</p>
+<p>Listen port argument <code>-p</code> can be:</p>
+<div class="code-card"><div class="code-card-bar"><span class="code-lang">TEXT</span><button type="button" class="code-copy-btn" data-copy-code>Copy</button></div><pre><code class="language-text">  -p &quot;:8081&quot;  listen on 8081
+  -p &quot;:8081,:8082&quot;  listen on 8081 and 8082
+  -p &quot;:8081,:8082,:9000-9999&quot; listen on 8081 and 8082 and 9000 and 9001 to 9999, 1002 total ports  
+</code></pre></div>
+<p>The udp function of ss is turned off by default and can be turned on by <code>--ssudp</code>. The udp function of socks5 is turned off by default and can be turned on by <code>--udp</code>, The default is a random port for handshake, and performance can be improved by fixing a port.
+Set by parameter <code>--udp-port 0</code>, <code>0</code> represents a free port is randomly selected, or you can manually specify a specific port.</p>
+<h3 id="6-2-http-s-to-http-s-socks5-ss">6.2 HTTP(S) to HTTP(S)+SOCKS5+SS</h3>
+<p>Suppose there is already a normal http(s) proxy: 127.0.0.1:8080. Now we turn it into a common proxy that supports both http(s) and socks5 and ss. The converted local port is 18080, ss encryption: Aes-192-cfb, ss password: pass.<br>
+The command is as follows:<br>
+<code>proxy sps -S http -T tcp -P 127.0.0.1:8080 -t tcp -p :18080 -h aes-192-cfb -j pass</code></p>
+<p>Suppose there is already a tls http(s) proxy: 127.0.0.1:8080. Now we turn it into a normal proxy that supports both http(s) and socks5 and ss. The converted local port is 18080, and tls requires a certificate file. , ss encryption: aes-192-cfb, ss password: pass.<br>
+The command is as follows:<br>
+<code>proxy sps -S http -T tls -P 127.0.0.1:8080 -t tcp -p :18080 -C proxy.crt -K proxy.key -h aes-192-cfb -j pass</code></p>
+<p>Suppose there is already a kcp http(s) proxy (password is: demo123): 127.0.0.1:8080, now we turn it into a normal proxy that supports both http(s) and socks5 and ss. The converted local port is 18080, ss encryption: aes-192-cfb, ss password: pass.<br>
+The command is as follows:<br>
+<code>proxy sps -S http -T kcp -P 127.0.0.1:8080 -t tcp -p :18080 --kcp-key demo123 -h aes-192-cfb -j pass</code></p>
+<h3 id="6-3-socks5-to-http-s-socks5-ss">6.3 SOCKS5 to HTTP(S)+SOCKS5+SS</h3>
+<p>Suppose there is already a normal socks5 proxy: 127.0.0.1:8080, now we turn it into a common proxy that supports both http(s) and socks5 and ss. The converted local port is 18080, ss encryption: aes-192 -cfb, ss password: pass.<br>
+The command is as follows:<br>
+<code>proxy sps -S socks -T tcp -P 127.0.0.1:8080 -t tcp -p :18080 -h aes-192-cfb -j pass</code></p>
+<p>Suppose there is already a tls socks5 proxy: 127.0.0.1:8080, now we turn it into a common proxy that supports both http(s) and socks5 and ss. The converted local port is 18080, tls requires certificate file, ss encryption Mode: aes-192-cfb, ss password: pass.<br>
+The command is as follows:<br>
+<code>proxy sps -S socks -T tls -P 127.0.0.1:8080 -t tcp -p :18080 -C proxy.crt -K proxy.key -h aes-192-cfb -j pass</code></p>
+<p>Suppose there is already a kcp socks5 proxy (password: demo123): 127.0.0.1:8080, now we turn it into a common proxy that supports both http(s) and socks5 and ss. The converted local port is 18080, ss Encryption method: aes-192-cfb, ss password: pass.<br>
+The command is as follows:<br>
+<code>proxy sps -S socks -T kcp -P 127.0.0.1:8080 -t tcp -p :18080 --kcp-key demo123 -h aes-192-cfb -j pass</code></p>
+<h3 id="6-4-ss-to-http-s-socks5-ss">6.4 SS to HTTP(S)+SOCKS5+SS</h3>
+<p>SPS upstream and local support ss protocol, the upstream can be SPS or standard ss service.<br>
+SPS locally provides HTTP(S)\SOCKS5\SPS three defaults. When the upstream is SOCKS5, the converted SOCKS5 and SS support UDP.<br>
+Suppose there is already a normal SS or SPS proxy (ss is enabled, encryption: aes-256-cfb, password: demo): 127.0.0.1:8080, now we turn it to support both http(s) and socks5 and The ordinary proxy of ss, the converted local port is 18080, the converted ss encryption mode: aes-192-cfb, ss password: pass.<br>
+The command is as follows:<br>
+<code>proxy sps -S ss -H aes-256-cfb -J pass -T tcp -P 127.0.0.1:8080 -t tcp -p :18080 -h aes-192-cfb -j pass</code>.</p>
+<h3 id="6-5-chained-connection">6.5 Chained connection</h3>
+<p><figure class="doc-figure"><img src="/goproxy/doc/images/sps-tls.png" alt="6.4" loading="lazy" data-zoomable="true"><figcaption class="doc-fig-hint">Click to zoom</figcaption></figure><br>
+The above mentioned multiple sps nodes can be connected to build encrypted channels in a hierarchical connection, assuming the following vps and the home PC.<br>
+Vps01:2.2.2.2<br>
+Vps02:3.3.3.3<br>
+Now we want to use pc and vps01 and vps02 to build an encrypted channel. This example uses tls encryption or kcp. Accessing local 18080 port on the PC is to access the local 8080 port of vps01.<br>
+First on vps01 (2.2.2.2) we run a locally accessible http(s) proxy and execute:<br>
+<code>proxy http -t tcp -p 127.0.0.1:8080</code></p>
+<p>Then run a sps node on vps01 (2.2.2.2) and execute:<br>
+<code>proxy sps -S http -T tcp -P 127.0.0.1:8080 -t tls -p :8081 -C proxy.crt -K proxy.key</code></p>
+<p>Then run a sps node on vps02 (3.3.3.3) and execute:<br>
+<code>proxy sps -S http -T tls -P 2.2.2.2:8081 -t tls -p :8082 -C proxy.crt -K proxy.key</code></p>
+<p>Then run a sps node on the pc and execute:<br>
+<code>proxy sps -S http -T tls -P 3.3.3.3:8082 -t tcp -p :18080 -C proxy.crt -K proxy.key</code></p>
+<p>carry out.</p>
+<h3 id="6-6-authentication">6.6 Authentication</h3>
+<p>Sps supports http(s)\socks5 proxy authentication, which can be cascaded and has four important pieces of information:<br>
+1: The user sends the authentication information <code>user-auth</code>.<br>
+2: Set the local authentication information <code>local-auth</code>.<br>
+3: Set the connection authentication information 'parent-auth<code>used by the upstream.   4: The authentication information</code>auth-info-to-parent` that is finally sent to the upstream.<br>
+Their situation is as follows:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>User-auth</th>
+<th>local-auth</th>
+<th>parent-auth</th>
+<th>auth-info-to-paren</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Yes / No</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>From parent-auth</td>
+</tr>
+<tr>
+<td>Yes / No</td>
+<td>No</td>
+<td>Yes</td>
+<td>From parent-auth</td>
+</tr>
+<tr>
+<td>Yes / No</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td>No</td>
+<td>No</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+<td>From user-auth</td>
+</tr>
+</tbody>
+</table></div>
+<p>For the sps proxy we can perform username and password authentication. The authenticated username and password can be specified on the command line.<br>
+<code>proxy sps -S http -T tcp -P 127.0.0.1:8080 -t tcp -p &quot;:33080&quot; -a &quot;user1:pass1:0:0:&quot; -a &quot;user2:pass2:0:0: &quot;</code><br>
+For multiple users, repeat the -a parameter.<br>
+Can also be placed in a file, the format is one line a <code>username: password: number of connections: rate: upstream</code>, and then specified with -F.<br>
+<code>proxy sps -S http -T tcp -P 127.0.0.1:8080 -t tcp -p &quot;:33080&quot; -F auth-file.txt</code></p>
+<p>If the upstream has authentication, the lower level can set the authentication information with the -A parameter, for example:<br>
+upstream: <code>proxy sps -S http -T tcp -P 127.0.0.1:8080 -t tcp -p &quot;:33080&quot; -a &quot;user1:pass1:0:0:&quot; -a &quot;user2:pass2:0: 0:&quot;</code><br>
+Subordinate: <code>proxy sps -S http -T tcp -P 127.0.0.1:8080 -A &quot;user1:pass1&quot; -t tcp -p &quot;:33080&quot; </code></p>
+<p>For more details on certification, please refer to <code>9.API Certification</code> and <code>10.Local Certification</code></p>
+<h3 id="6-7-multiple-upstream">6.7 Multiple Upstream</h3>
+<p>If there are multiple upstreams, they can be specified by multiple -Ps.</p>
+<p>such as:</p>
+<p><code>proxy sps -P http://127.0.0.1:3100 -P socks5://127.0.0.1:3200</code></p>
+<p>The complete format of <code>-P</code> is as follows:</p>
+<p><code>protocol://a:b@2.2.2.2:33080#1</code></p>
+<p>Each section is explained below:</p>
+<p><code>protocol://</code> is the protocol type, possible types and contains the following:</p>
+<div class="code-card"><div class="code-card-bar"><span class="code-lang">TEXT</span><button type="button" class="code-copy-btn" data-copy-code>Copy</button></div><pre><code class="language-text">Http is equivalent to -S http -T tcp  
+Https is equivalent to -S http -T tls --parent-tls-single , which is http(s) proxy over TLS  
+Https2 is equivalent to -S http -T tls  
+Socks5 is equivalent to -S socks -T tcp  
+Socks5s is equivalent to -S socks -T tls --parent-tls-single , which is socks over TLS  
+Socks5s2 is equivalent to -S socks -T tls  
+Ss is equivalent to -S ss -T tcp  
+Httpws is equivalent to -S http -T ws  
+Httpwss is equivalent to -S http -T wss  
+Socks5ws is equivalent to -S socks -T ws  
+Socks5wss is equivalent to -S socks -T wss  
+</code></pre></div>
+<p><code>a:b</code> is the username and password of the proxy authentication. If it is ss, <code>a</code> is the encryption method, <code>b</code> is the password, and no username password can be left blank, for example: <code>http://2.2.2.2:33080</code> If the username and password are protected, special symbols can be encoded using urlencode.</p>
+<p><code>2.2.2.2:33080</code> is the upstream address, the format is: <code>IP (or domain name): port </code>, if the underlying is ws/wss protocol can also bring the path, such as: <code>2.2.2.2: 33080/ws</code>;<br>
+You can also set the <code>encryption method</code> and <code>password</code> of <code>ws\wss</code> by appending the query parameters <code>m</code> and <code>k</code>, for example: <code>2.2.2.2:33080/ws?m=aes-192-cfb&amp;k=password</code></p>
+<p><code>#1</code> When multiple upper-level load balancing is a weighting strategy, the weights are rarely used.</p>
+<h3 id="6-8-custom-encryption">6.8 Custom Encryption</h3>
+<p>The proxy sps proxy can encrypt tcp data through tls standard encryption and kcp protocol on top of tcp, in addition to support after tls and kcp<br>
+Custom encryption, that is, custom encryption and tls|kcp can be used in combination, internally using AES256 encryption, only need to define it when using<br>
+A password can be used, the encryption is divided into two parts, one part is whether the local (-z) encryption and decryption, and the part is the encryption and decryption with the upstream (-Z) transmission.</p>
+<p>Custom encryption requires both sides to be proxy.</p>
+<p>The following two levels, three levels for example:</p>
+<p>Suppose there is already an http(s) proxy: <code>6.6.6.6:6666</code></p>
+<p>Secondary instance</p>
+<p>Execute on level 1 vps (ip: 2.2.2.2):<br>
+<code>proxy sps -S http -T tcp -P 6.6.6.6:6666 -t tcp -z demo_password -p :7777</code><br>
+Local secondary execution:<br>
+<code>proxy sps -T tcp -P 2.2.2.2:777 -Z demo_password -t tcp -p :8080</code><br>
+In this way, when the website is accessed through the local agent 8080, the target website is accessed through encrypted transmission with the upstream.</p>
+<p>Three-level instance</p>
+<p>Execute on level 1 vps (ip: 2.2.2.2):<br>
+<code>proxy sps -S http -T tcp -P 6.6.6.6:6666 -t tcp -z demo_password -p :7777</code><br>
+Execute on the secondary vps (ip: 3.3.3.3):<br>
+<code>proxy sps -T tcp -P 2.2.2.2:7777 -Z demo_password -t tcp -z other_password -p :8888</code><br>
+Local three-level execution:<br>
+<code>proxy sps -T tcp -P 3.3.3.3:8888 -Z other_password -t tcp -p :8080</code><br>
+In this way, when the website is accessed through the local agent 8080, the target website is accessed through encrypted transmission with the upstream.</p>
+<h3 id="6-9-compressed-transmission">6.9 Compressed transmission</h3>
+<p>The proxy sps proxy can encrypt tcp data through custom encryption and tls standard encryption and kcp protocol on top of tcp. It can also be used before custom encryption.<br>
+Compress the data, that is, the compression function and the custom encryption and tls|kcp can be used in combination, and the compression is divided into two parts.<br>
+Part of it is local (-m) compression transmission, and part is whether the transmission with the upstream (-M) is compressed.</p>
+<p>Compression requires both sides to be proxy, and compression also protects (encrypts) data to some extent.</p>
+<p>The following two levels, three levels for example:</p>
+<p>Secondary instance</p>
+<p>Execute on level 1 vps (ip: 2.2.2.2):<br>
+<code>proxy sps -t tcp -m -p :7777</code><br>
+Local secondary execution:<br>
+<code>proxy sps -T tcp -P 2.2.2.2:777 -M -t tcp -p :8080</code><br>
+In this way, when the website is accessed through the local agent 8080, the target website is accessed through compression with the upstream.</p>
+<p>Three-level instance</p>
+<p>Execute on level 1 vps (ip: 2.2.2.2):<br>
+<code>proxy sps -t tcp -m -p :7777</code><br>
+Execute on the secondary vps (ip: 3.3.3.3):<br>
+<code>proxy sps -T tcp -P 2.2.2.2:7777 -M -t tcp -m -p :8888</code><br>
+Local three-level execution:<br>
+<code>proxy sps -T tcp -P 3.3.3.3:8888 -M -t tcp -p :8080</code><br>
+In this way, when the website is accessed through the local agent 8080, the target website is accessed through compression with the upstream.</p>
+<h3 id="6-10-disabling-the-protocol">6.10 Disabling the protocol</h3>
+<p>By default, SPS supports http(s) and socks5 two proxy protocols. We can disable a protocol by parameter.<br>
+For example:</p>
+<ol>
+<li>
+<p>Disable the HTTP(S) proxy function to retain only the SOCKS5 proxy function, parameter: <code>--disable-http</code>.<br>
+<code>proxy sps -T tcp -P 3.3.3.3:8888 -M -t tcp -p :8080 --disable-http</code></p>
+</li>
+<li>
+<p>Disable the SOCKS5 proxy function to retain only the HTTP(S) proxy function, parameter: <code>--disable-socks</code>.<br>
+<code>proxy sps -T tcp -P 3.3.3.3:8888 -M -t tcp -p :8080 --disable-socks</code></p>
+</li>
+</ol>
+<h3 id="6-11-speed-limit">6.11 Speed limit</h3>
+<p>Suppose there is a SOCKS5 upstream:</p>
+<p><code>proxy socks -p 2.2.2.2:33080 -z password -t tcp</code></p>
+<p>SPS lower level, speed limit 100K</p>
+<p><code>proxy sps -S socks -P 2.2.2.2:33080 -T tcp -Z password -l 100K -t tcp -p :33080</code></p>
+<p>It can be specified by the <code>-l</code> parameter, for example: 100K 2000K 1M . 0 means no limit.</p>
+<h3 id="6-12-specifying-outgoing-ip">6.12 Specifying Outgoing IP</h3>
+<p>The <code>--bind-listen</code> parameter can be used to open the client connection with the portal IP, and use the portal IP as the outgoing IP to access the target website. If the ingress IP is an intranet IP, the egress IP does not use the ingress IP.</p>
+<p><code>proxy sps -S socks -P 2.2.2.2:33080 -T tcp -Z password -l 100K -t tcp --bind-listen -p :33080</code></p>
+<h4 id="flexible-outgoing-ip">Flexible Outgoing IP</h4>
+<p>Although the above <code>--bind-listen</code> parameter can specify the  outgoing IP, the <code>entry IP</code> and <code> outgoing IP</code> cannot be interfered by humans. If you want the ingress IP to be different from the egress IP, you can use the <code>--bind-ip</code> parameter, format: <code>IP:port</code>, for example: <code>1.1.1.1:8080</code>
+, <code>[2000:0:0:0:0:0:0:1]:8080</code>. For multiple binding requirements, you can repeat the <code>--bind-ip</code> parameter.</p>
+<p>For example, the machine has IP <code>5.5.5.5</code>, <code>6.6.6.6</code>, and monitors two ports <code>8888</code> and <code>7777</code>, the command is as follows:</p>
+<p><code>proxy sps -t tcp -p :8888,:7777 --bind-ip 5.5.5.5:7777 --bind-ip 6.6.6.6:8888</code></p>
+<p>Then the client access port <code>7777</code>, the  outgoing IP is <code>5.5.5.5</code>, access port <code>8888</code>, the  outgoing IP is <code>6.6.6.6</code>, if both <code>--bind-ip</code> and <code>--bind- are set at the same time listen</code>,<code>--bind-ip</code> has higher priority.</p>
+<p>In addition, the <code>IP</code> part of the <code>--bind-ip</code> parameter supports specifying the <code>network interface name</code>, <code>wildcards</code>, and more than one. The details are as follows:</p>
+<ul>
+<li>Specify the network interface name, such as: <code>--bind-ip eth0:7777</code>, then the client accesses the <code>7777</code> port, and the egress IP is the IP of the eth0 network interface.</li>
+<li>The network interface name supports wildcards, for example: <code>--bind-ip eth0.*:7777</code>, then the client accesses
+the <code>7777</code> port, and the egress IP is a randomly selected one of the network interface IPs starting with <code>eth0.</code>.</li>
+<li>IP supports wildcards, such as: <code>--bind-ip 192.168.?.*:7777</code>, then the client accesses the <code>7777</code> port, and the
+outgoing IP is all the IPs of the machine, matching the IP of <code>192.168.?.*</code> A randomly selected one.</li>
+<li>It can also be multiple combinations of network interface name and IP, separated by half-width commas, such
+as: <code>--bind-ip pppoe??,192.168.?.*:7777</code>, then the client accesses the port <code>7777</code>, The outgoing IP is the machine's
+network interface name matching <code>pppoe??</code>
+It is a randomly selected one among all IPs of the machine that matches <code>192.168.?.*</code>.</li>
+<li>The wildcard character <code>*</code> represents 0 to any number of characters, and <code>?</code> represents 1 character.</li>
+<li>If the IP of the network interface changes, it will take effect in real time.</li>
+<li>You can use the <code>--bind-refresh</code> parameter to specify the interval to refresh the local network interface information, the default is <code>5</code>, the unit is second.</li>
+</ul>
+<h3 id="6-13-certificate-parameters-use-base64-data">6.13 Certificate parameters use base64 data</h3>
+<p>By default, the -C, -K parameter is the path to the crt certificate and the key file.</p>
+<p>If it is the beginning of base64://, then the latter data is considered to be base64 encoded and will be used after decoding.</p>
+<h3 id="6-14-independent-service">6.14 Independent Service</h3>
+<p>A sps port can complete the full-featured proxy <code>http\socks\ss</code> function.<br>
+The following command is to open the http(s)\ss\socks service with one click, and enable the udp of socks5 and the udp of ss at the same time.<br>
+<code>proxy sps -p: 33080 --ssudp --udp --udp-port 0</code></p>
+<h3 id="6-15-target-redirection">6.15 Target Redirection</h3>
+<p>The https(s)\socks5\ss proxy function provided by the sps function, the client connects to the specified &quot;target&quot; through the sps proxy. This &quot;target&quot; is generally a website or an arbitrary tcp address.<br>
+The website &quot;target&quot; is generally foo.com: 80, foo.com: 443, sps supports the use of the --rewrite parameter to specify a &quot;target&quot; redirection rule file, redirect the target, the client is non-perceived,<br>
+For example, if you redirect to &quot;target&quot;: demo.com:80 to 192.168.0.12:80, then the client visits the website demo.com, in fact, the website service provided by 192.168.0.12.<br>
+Example of a &quot;target&quot; redirection rule file:</p>
+<div class="code-card"><div class="code-card-bar"><span class="code-lang">TEXT</span><button type="button" class="code-copy-btn" data-copy-code>Copy</button></div><pre><code class="language-text"># example  
+Www.a.com:80 10.0.0.2:8080  
+**.b.com:80 10.0.0.2:80  
+192.168.0.11:80 10.0.0.2:8080  
+</code></pre></div>
+<p>When sps is an independent service, an additional local socks5 service will be opened to occupy a random port. Now the parameter <code>--self-port</code> can be manually specified when needed. The default is 0 to use random.</p>
+<h3 id="6-16-fixed-udp-port">6.16 Fixed UDP PORT</h3>
+<p>By default, the port number of the UDP function of ss's socks5 is specified by the <code>rfc1982 draft</code>. It is randomly specified during the protocol handshake process and does not need to be specified in advance.</p>
+<p>However, in some cases, you need to fix the UDP function port. You can fix the port number of the UDP function by the parameter <code>--udp-port port_number</code>, for example:</p>
+<p><code>proxy sps -t tcp -p &quot;0.0.0.0:38080&quot; --udp-port 38081</code></p>
+<p>It should be noted that the ss function of sps also has UDP function, and the UDP port of ss is the same as the tcp port, so avoid the conflict between the UDP port of socks5 and the UDP port of ss.</p>
+<p>To specify a port that is different from the tcp port.</p>
+<h3 id="6-17-iptables-transparent-proxy">6.17 Iptables Transparent Proxy</h3>
+<p>The sps mode supports the iptables transparent forwarding support of the Linux system, which is commonly referred to as the iptables transparent proxy. If a iptables transparent proxy is performed on the gateway device, the device that is connected through the gateway can realize a non-aware proxy.</p>
+<p>Example start command:</p>
+<p><code>proxy sps --redir -p :8888 -P httpws: //1.1.1.1:33080</code></p>
+<p>Here it is assumed that there is an http superior proxy 1.1.1.1:33080, which uses ws to transmit data.</p>
+<p>Then add iptables rules, here are the reference rules:</p>
+<div class="code-card"><div class="code-card-bar"><span class="code-lang">SHELL</span><button type="button" class="code-copy-btn" data-copy-code>Copy</button></div><pre><code class="language-shell">#upstream proxy server IP address:
+proxy_server_ip = 1.1.1.1
+
+#Router running proxy listening port:
+proxy_local_port = 33080
+
+#There is no need to modify the following
+#create a new chain named PROXY
+iptables -t nat -N PROXY
+
+#Ignore your PROXY server's addresses  
+#It's very IMPORTANT， just be careful。  
+
+iptables -t nat -A PROXY -d $proxy_server_ip -j RETURN  
+
+#Ignore LANs IP address  
+iptables -t nat -A PROXY -d 0.0.0.0/8 -j RETURN  
+iptables -t nat -A PROXY -d 10.0.0.0/8 -j RETURN  
+iptables -t nat -A PROXY -d 127.0.0.0/8 -j RETURN  
+iptables -t nat -A PROXY -d 169.254.0.0/16 -j RETURN  
+iptables -t nat -A PROXY -d 172.16.0.0/12 -j RETURN  
+iptables -t nat -A PROXY -d 192.168.0.0/16 -j RETURN  
+iptables -t nat -A PROXY -d 224.0.0.0/4 -j RETURN  
+iptables -t nat -A PROXY -d 240.0.0.0/4 -j RETURN  
+
+#Anything to port 80 443 should be redirected to PROXY's local port  
+iptables -t nat -A PROXY -p tcp  -j REDIRECT --to-ports $proxy_local_port
+#Apply the rules to nat client  
+iptables -t nat -A PREROUTING -p tcp -j PROXY  
+#Apply the rules to localhost  
+iptables -t nat -A OUTPUT -p tcp -j PROXY  
+</code></pre></div>
+<ul>
+<li>Clear the entire chain iptables -F chain name such as iptables -t nat -F PROXY</li>
+<li>Delete the specified user-defined chain iptables -X chain name e.g. iptables -t nat -X PROXY</li>
+<li>Delete rule from selected chain iptables -D chain name rule details e.g. iptables -t nat -D PROXY -d
+223.223.192.0/255.255.240.0 -j RETURN</li>
+</ul>
+<h3 id="6-19-udp-compatibility-mode">6.19 UDP Compatibility Mode</h3>
+<p>By default, the UDP functionality of the SOCKS5 proxy in the proxy operates in accordance with the SOCKS5 RFC 1928
+specification. However, there are certain SOCKS5 clients that do not adhere to the specified rules. To ensure
+compatibility with such clients, the <code>--udp-compat</code> parameter can be added to activate the compatibility mode for SOCKS5
+UDP functionality.</p>
+<p>Additionally, the <code>-udp-gc</code> parameter can be utilized to set the maximum idle time for UDP. When this time threshold is
+exceeded, UDP connections will be released.</p>
+<h3 id="6-20-custom-dns">6.20 Custom DNS</h3>
+<p>The <code>--dns-address</code> and <code>--dns-ttl</code> parameters are used to specify the dns used by the proxy to access the domain name (<code>--dns-address</code>)
+As well as the number of seconds for caching the parsing results (--dns-ttl) to avoid the interference of the system dns on the proxy.
+The additional caching function can also reduce the dns parsing time and improve the access speed.
+Translation:
+<code>Agent sps -p &quot;:33080&quot; --dns-address &quot;8.8.8.8:53&quot; --dns-ttl 300</code></p>
+<p>You can also use the parameter <code>--dns-interface</code> to specify the bandwidth used for dns resolution,
+for example: <code>--dns-interface eth0</code>, dns resolution will use the eth0 bandwidth, this parameter must be set to <code>--dns-address</code> to be effective.</p>
+<h3 id="6-21-domain-name-sniffing">6.21 Domain Name Sniffing</h3>
+<p>When a user client connects to the proxy using the SOCKS5 or HTTP proxy protocol, if the client connects with a domain name,
+the client can choose to resolve the domain name locally or through the proxy. If the client resolves the domain name locally
+and lets the proxy connect to the resolved IP, then the connection target obtained in the &quot;API authentication&quot; parameters will
+be the IP or empty.</p>
+<p>To avoid this situation, proxy provides a domain name sniffing feature. When the client connects to the SPS proxy, whether
+through &quot;HTTP proxy&quot; or &quot;SOCKS5 proxy&quot;, if the client accesses an http or https website, proxy will sniff the domain name
+from the transmitted data. The sniffed domain name will be placed in the <code>sniff_domain</code> parameter of the &quot;traffic reporting&quot;
+API, so the domain name can be obtained through the &quot;traffic reporting&quot; API.</p>
+<p>To enable domain name sniffing, you can use the <code>--sniff-domain</code> parameter.</p>
+<h3 id="6-22-dynamically-selecting-a-bridge-client-through-the-api">6.22 Dynamically Selecting a Bridge Client Through the API</h3>
+<p><code>Required version: SPS and bridge &gt;= v15.3</code>.</p>
+<p>When SPS uses API authentication, the authentication API can return a bridge address and <code>client key</code> in the <code>upstream</code>
+response header. SPS still parses the client's HTTP(S) or SOCKS5 proxy protocol. Instead of connecting to a traditional
+upstream proxy, it sends the TCP stream through the bridge to the selected client, and that client connects directly to the
+target. This feature supports TCP application traffic over TCP or WS bridge transports. UDP, TLS, WSS, and KCP bridge
+transports are not supported.</p>
+<p>TCP format:</p>
+<p><code>bridge://BRIDGE_HOST:BRIDGE_PORT?client-key=CLIENT_KEY</code></p>
+<p>WS format:</p>
+<p><code>bridgews://BRIDGE_HOST:BRIDGE_PORT/PATH?client-key=CLIENT_KEY&amp;m=WS_METHOD&amp;k=WS_PASSWORD</code></p>
+<p><code>client-key</code> is required and must match the client's <code>--k</code> value. It can also be supplied as the URL username, for example:
+<code>bridge://CLIENT_KEY@BRIDGE_HOST:BRIDGE_PORT</code>. TCP also accepts <code>bridgetcp://</code> and <code>bridge+tcp://</code>; WS also accepts
+<code>bridge+ws://</code>. <code>PATH</code> is optional for WS. If <code>m</code> and <code>k</code> are omitted, they default to <code>aes-192-cfb</code> and
+<code>snail007/goproxy</code>, respectively, and must match the bridge and client WS settings. URL-encode reserved characters in values.</p>
+<p>Supported fields in the returned URL:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>TCP</th>
+<th>WS</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scheme</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>TCP: <code>bridge</code>, <code>bridgetcp</code>, <code>bridge+tcp</code>; WS: <code>bridgews</code>, <code>bridge+ws</code></td>
+</tr>
+<tr>
+<td>Host and port</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Both are required; wrap IPv6 addresses in brackets</td>
+</tr>
+<tr>
+<td>URL username</td>
+<td>Optional</td>
+<td>Optional</td>
+<td>Alternative source for <code>client-key</code>; a non-empty query parameter takes precedence</td>
+</tr>
+<tr>
+<td>Path</td>
+<td>No</td>
+<td>Optional</td>
+<td>WS handshake path; defaults to <code>/</code></td>
+</tr>
+<tr>
+<td><code>client-key</code></td>
+<td>Required</td>
+<td>Required</td>
+<td>Target client's <code>--k</code>; it may instead come from the URL username</td>
+</tr>
+<tr>
+<td><code>m</code></td>
+<td>Ignored</td>
+<td>Optional</td>
+<td>WS cipher; defaults to <code>aes-192-cfb</code></td>
+</tr>
+<tr>
+<td><code>k</code></td>
+<td>Ignored</td>
+<td>Optional</td>
+<td>WS password; defaults to <code>snail007/goproxy</code></td>
+</tr>
+<tr>
+<td>Other query parameters</td>
+<td>Ignored</td>
+<td>Optional</td>
+<td>Forwarded unchanged in the WS handshake, for example <code>edge=mobile</code></td>
+</tr>
+<tr>
+<td><code>weight</code></td>
+<td>Optional</td>
+<td>Optional</td>
+<td>Used with multiple <code>;</code>-separated upstreams; when enabled, every upstream requires a positive integer</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>--server-key</code>, <code>--session-count</code>, and <code>--timeout</code> are SPS startup options, not fields in the returned URL. The ordinary proxy-upstream parameters <code>parent-type</code>, <code>parent-ws-method</code>, <code>parent-ws-password</code>, <code>parent-tls-single</code>, <code>ca</code>, <code>cert</code>, <code>key</code>, and <code>luminati</code> do not configure a bridge connection; if present in a WS URL, they are only forwarded as ordinary handshake query parameters.</p>
+<p>TCP example:</p>
+<div class="code-card"><div class="code-card-bar"><span class="code-lang">SHELL</span><button type="button" class="code-copy-btn" data-copy-code>Copy</button></div><pre><code class="language-shell"># Allow the android client key on the bridge.
+proxy bridge -t tcp -p :33080 --client-keys &quot;str://android&quot;
+
+# Register the client; this endpoint connects directly to each target.
+proxy client -T tcp -P BRIDGE_HOST:33080 --k android
+
+# Let the authentication API select a bridge upstream for SPS.
+proxy sps -t tcp -p :18080 --auth-url http://AUTH_HOST/auth --auth-nouser --session-count 10
+</code></pre></div>
+<p>WS bridge and client example:</p>
+<div class="code-card"><div class="code-card-bar"><span class="code-lang">SHELL</span><button type="button" class="code-copy-btn" data-copy-code>Copy</button></div><pre><code class="language-shell"># The WS bridge cipher must match m and k in the returned URL.
+proxy bridge -t ws -p :33081 \
+  --client-keys &quot;str://android&quot; \
+  --ws-method aes-192-cfb --ws-password ws-secret
+
+# Use the same WS path, forwarded query, and cipher configuration on the client.
+proxy client -T ws -P &quot;BRIDGE_HOST:33081/bridge?edge=mobile&quot; \
+  --k android --ws-method aes-192-cfb --ws-password ws-secret
+</code></pre></div>
+<p>Successful authentication API response:</p>
+<div class="code-card"><div class="code-card-bar"><span class="code-lang">HTTP</span><button type="button" class="code-copy-btn" data-copy-code>Copy</button></div><pre><code class="language-http">HTTP/1.1 204 No Content
+Upstream: bridge://BRIDGE_HOST:33080?client-key=android
+</code></pre></div>
+<p>Complete WS bridge response:</p>
+<div class="code-card"><div class="code-card-bar"><span class="code-lang">HTTP</span><button type="button" class="code-copy-btn" data-copy-code>Copy</button></div><pre><code class="language-http">HTTP/1.1 204 No Content
+Upstream: bridgews://BRIDGE_HOST:33081/bridge?client-key=android&amp;m=aes-192-cfb&amp;k=ws-secret&amp;edge=mobile
+</code></pre></div>
+<p>Separate multiple TCP/WS bridges with <code>;</code>. Selection is random without <code>weight</code>; when weighting is enabled, every URL must have a positive <code>weight</code>:</p>
+<div class="code-card"><div class="code-card-bar"><span class="code-lang">HTTP</span><button type="button" class="code-copy-btn" data-copy-code>Copy</button></div><pre><code class="language-http">HTTP/1.1 204 No Content
+Upstream: bridge://bridge-a.example.com:33080?client-key=android&amp;weight=20;bridgews://bridge-b.example.com:33081/bridge?client-key=android&amp;m=aes-192-cfb&amp;k=ws-secret&amp;edge=mobile&amp;weight=10
+</code></pre></div>
+<p><code>--session-count</code> controls the session pool capacity for each physical bridge connection configuration. It defaults to 10,
+and non-positive values are normalized to 10. Sessions are created lazily and selected randomly. Different <code>client-key</code>
+values using the same bridge connection configuration share the pool; each stream carries its own <code>client-key</code>, so physical
+sessions are not tied to a business client. A failed session slot is rebuilt automatically. Stopping one SPS instance closes
+that instance's bridge sessions, in-progress dials, and proxy connections without affecting other SPS instances in the process.</p>
+<p>Existing API <code>http(s)</code>, <code>socks5</code>, and <code>ss</code> upstream formats and the command-line <code>-P</code> path retain their existing behavior.
+Only the bridge schemes above activate bridge routing. Existing client commands and registration protocol need no additional
+parameters; the bridge must be v15.3 or later to recognize dynamic SPS client routing.</p>
+<h3 id="6-23-help">6.23 Help</h3>
+<p><code>proxy help sps</code></p>
+
+      </article>
+
+      <nav class="doc-pager" aria-label="Pagination">
+        
+        <a class="pager-card prev" href="/goproxy/en/services/socks5/">
+          <span class="pager-dir">← Previous</span>
+          <span class="pager-title">5. SOCKS5 Proxies</span>
+        </a>
+        
+
+        
+        <a class="pager-card next" href="/goproxy/en/services/dns/">
+          <span class="pager-dir">Next →</span>
+          <span class="pager-title">8. Security DNS</span>
+        </a>
+        
+      </nav>
+    </div>
+  </main>
+
+  <aside class="toc-aside" aria-label="TOC">
+    <div class="toc-sticky">
+      <div class="toc-title">On this page</div>
+      
+      <ul class="toc-list" id="tocList">
+        
+        <li class="toc-item level-3">
+          <a href="#6-1-function-introduction" data-toc-link="6-1-function-introduction">6.1 Function introduction</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#6-2-http-s-to-http-s-socks5-ss" data-toc-link="6-2-http-s-to-http-s-socks5-ss">6.2 HTTP(S) to HTTP(S)&#43;SOCKS5&#43;SS</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#6-3-socks5-to-http-s-socks5-ss" data-toc-link="6-3-socks5-to-http-s-socks5-ss">6.3 SOCKS5 to HTTP(S)&#43;SOCKS5&#43;SS</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#6-4-ss-to-http-s-socks5-ss" data-toc-link="6-4-ss-to-http-s-socks5-ss">6.4 SS to HTTP(S)&#43;SOCKS5&#43;SS</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#6-5-chained-connection" data-toc-link="6-5-chained-connection">6.5 Chained connection</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#6-6-authentication" data-toc-link="6-6-authentication">6.6 Authentication</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#6-7-multiple-upstream" data-toc-link="6-7-multiple-upstream">6.7 Multiple Upstream</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#6-8-custom-encryption" data-toc-link="6-8-custom-encryption">6.8 Custom Encryption</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#6-9-compressed-transmission" data-toc-link="6-9-compressed-transmission">6.9 Compressed transmission</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#6-10-disabling-the-protocol" data-toc-link="6-10-disabling-the-protocol">6.10 Disabling the protocol</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#6-11-speed-limit" data-toc-link="6-11-speed-limit">6.11 Speed limit</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#6-12-specifying-outgoing-ip" data-toc-link="6-12-specifying-outgoing-ip">6.12 Specifying Outgoing IP</a>
+        </li>
+        
+        <li class="toc-item level-4">
+          <a href="#flexible-outgoing-ip" data-toc-link="flexible-outgoing-ip">Flexible Outgoing IP</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#6-13-certificate-parameters-use-base64-data" data-toc-link="6-13-certificate-parameters-use-base64-data">6.13 Certificate parameters use base64 data</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#6-14-independent-service" data-toc-link="6-14-independent-service">6.14 Independent Service</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#6-15-target-redirection" data-toc-link="6-15-target-redirection">6.15 Target Redirection</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#6-16-fixed-udp-port" data-toc-link="6-16-fixed-udp-port">6.16 Fixed UDP PORT</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#6-17-iptables-transparent-proxy" data-toc-link="6-17-iptables-transparent-proxy">6.17 Iptables Transparent Proxy</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#6-19-udp-compatibility-mode" data-toc-link="6-19-udp-compatibility-mode">6.19 UDP Compatibility Mode</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#6-20-custom-dns" data-toc-link="6-20-custom-dns">6.20 Custom DNS</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#6-21-domain-name-sniffing" data-toc-link="6-21-domain-name-sniffing">6.21 Domain Name Sniffing</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#6-22-dynamically-selecting-a-bridge-client-through-the-api" data-toc-link="6-22-dynamically-selecting-a-bridge-client-through-the-api">6.22 Dynamically Selecting a Bridge Client Through the API</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#6-23-help" data-toc-link="6-23-help">6.23 Help</a>
+        </li>
+        
+      </ul>
+      
+    </div>
+  </aside>
+</div>
+
+
+  
+  <div class="search-modal" id="searchModal" aria-hidden="true">
+    <div class="search-backdrop" data-close-search></div>
+    <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search">
+      <div class="search-input-bar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" id="searchInput" placeholder="Search keywords or CLI flags (e.g. --server-keys, --auth-timeout, bridge, sps)" autocomplete="off" spellcheck="false">
+        <button type="button" class="search-clear" id="searchClearBtn" hidden>Clear</button>
+        <button type="button" class="search-esc" data-close-search>ESC</button>
+      </div>
+      <div class="search-results" id="searchResults" data-empty-text="Type keywords or flags to search. CLI flags are ranked first.">
+        <div class="search-empty">Type keywords or flags to search. CLI flags are ranked first.</div>
+      </div>
+      <div class="search-footer">
+        <span><kbd>↑</kbd><kbd>↓</kbd> Navigate</span>
+        <span><kbd>Enter</kbd> Open</span>
+        <span><kbd>Esc</kbd> Close</span>
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close">✕</button>
+    <img id="lightboxImg" src="" alt="">
+  </div>
+
+  <button type="button" class="back-top" id="backTopBtn" aria-label="Back to top">↑</button>
+
+  <script src="/goproxy/assets/app.js"></script>
+</body>
+</html>

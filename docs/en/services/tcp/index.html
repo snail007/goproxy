@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2.TCP Proxies | GOPROXY Manual</title>
+  <meta name="description" content="Core Services - 2.TCP Proxies">
+  <link rel="icon" href="/goproxy/doc/images/logo2.png">
+  
+  <link rel="alternate" hreflang="zh-CN" href="/goproxy/services/tcp/">
+  <link rel="alternate" hreflang="en" href="/goproxy/en/services/tcp/">
+  <link rel="alternate" hreflang="x-default" href="/goproxy/services/tcp/">
+  
+  
+  <script>
+    (function () {
+      var saved = localStorage.getItem('goproxy-docs-theme');
+      var valid = ['light', 'dark', 'ocean', 'sepia'];
+      if (saved && valid.indexOf(saved) !== -1) {
+        document.documentElement.setAttribute('data-theme', saved);
+      } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="/goproxy/assets/style.css">
+</head>
+<body data-base-url="/goproxy/" data-search-index="/goproxy/en/search-index.json" data-lang="en">
+  <div class="read-progress" id="readProgress"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        
+        <button type="button" class="icon-btn mobile-only" id="mobileMenuBtn" aria-label="Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        
+        <a class="brand" href="/goproxy/en/">
+          <img src="/goproxy/doc/images/logo2.png" alt="GOPROXY" class="brand-logo">
+          <span class="brand-name">GOPROXY</span>
+          <span class="brand-badge">Manual</span>
+        </a>
+        <nav class="top-nav" aria-label="Main Navigation">
+          
+            
+            <a href="/goproxy/en/guide/install/" class="">Getting Started</a>
+            
+          
+            
+            <a href="/goproxy/en/services/http/" class="active">Core Services</a>
+            
+          
+            
+            <a href="/goproxy/en/features/kcp/" class="">Shared Features</a>
+            
+          
+          <a href="https://www.goproxy.win/" target="_blank" rel="noopener">Website ↗</a>
+          
+        </nav>
+      </div>
+
+      <div class="topbar-right">
+        <button type="button" class="search-trigger" id="openSearchBtn" aria-label="Search docs / flags...">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="search-trigger-text">Search docs / flags...</span>
+          <kbd class="search-kbd">⌘K</kbd>
+        </button>
+
+        
+        <a class="lang-switch-btn" href="/goproxy/services/tcp/" data-switch-lang="zh" title="Switch Language">中文</a>
+        
+
+        <div class="theme-switcher" id="themeSwitcher">
+          <button type="button" class="theme-btn" id="themeMenuBtn" aria-label="Theme" aria-haspopup="true" aria-expanded="false">
+            <span class="theme-dot" id="currentThemeDot"></span>
+            <span class="theme-label" id="currentThemeLabel">晴空</span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="theme-popover" id="themePopover" role="menu">
+            <button type="button" class="theme-opt" data-set-theme="light" role="menuitem">
+              <span class="swatch swatch-light"></span>
+              <span><strong>晴空 / Light</strong><small>Clean White</small></span>
+            </button>
+            <button type="button" class="theme-opt" data-set-theme="dark" role="menuitem">
+              <span class="swatch swatch-dark"></span>
+              <span><strong>暗夜 / Dark</strong><small>Deep Slate</small></span>
+            </button>
+            <button type="button" class="theme-opt" data-set-theme="ocean" role="menuitem">
+              <span class="swatch swatch-ocean"></span>
+              <span><strong>深海 / Ocean</strong><small>Nord Cyan</small></span>
+            </button>
+            <button type="button" class="theme-opt" data-set-theme="sepia" role="menuitem">
+              <span class="swatch swatch-sepia"></span>
+              <span><strong>暖纸 / Sepia</strong><small>Warm Paper</small></span>
+            </button>
+          </div>
+        </div>
+
+        <a class="icon-btn" href="https://github.com/snail007/goproxy" target="_blank" rel="noopener" aria-label="GitHub">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.18-.02-2.14-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.69 1.24 3.35.95.1-.74.4-1.24.73-1.53-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.66.79.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  
+<div class="doc-shell">
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <aside class="sidebar" id="sidebar" aria-label="Sidebar">
+    <div class="sidebar-scroll">
+      
+      <div class="side-group">
+        <div class="side-group-title">Getting Started</div>
+        <ul class="side-list">
+          
+          <li>
+            <a class="side-link " href="/goproxy/en/guide/install/">
+              How to Install
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/en/guide/editions/">
+              Purchase Commercial Edition
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/en/guide/first-start/">
+              First Start
+            </a>
+          </li>
+          
+        </ul>
+      </div>
+      
+      <div class="side-group">
+        <div class="side-group-title">Core Services</div>
+        <ul class="side-list">
+          
+          <li>
+            <a class="side-link " href="/goproxy/en/services/http/">
+              1. HTTP Proxies
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link active" href="/goproxy/en/services/tcp/">
+              2. TCP Proxies
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/en/services/udp/">
+              3. UDP Proxies
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/en/services/nat/">
+              4. Expose Intranet
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/en/services/socks5/">
+              5. SOCKS5 Proxies
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/en/services/sps/">
+              6. SPS Protocol Convert
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/en/services/dns/">
+              8. Security DNS
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/en/services/cluster/">
+              11. Cluster
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/en/services/reverse-proxy/">
+              12. HTTP/HTTPS Website Reverse Proxy
+            </a>
+          </li>
+          
+        </ul>
+      </div>
+      
+      <div class="side-group">
+        <div class="side-group-title">Shared Features</div>
+        <ul class="side-list">
+          
+          <li>
+            <a class="side-link " href="/goproxy/en/features/kcp/">
+              7. KCP Configuration
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/en/features/api-auth/">
+              9. API Authentication
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/en/features/local-auth/">
+              10. Authentication
+            </a>
+          </li>
+          
+        </ul>
+      </div>
+      
+    </div>
+  </aside>
+
+  <main class="doc-main">
+    <div class="doc-container">
+      <div class="doc-meta-bar">
+        <div class="breadcrumb">
+          <a href="/goproxy/en/">Home</a>
+          <span>/</span>
+          <span>Core Services</span>
+          <span>/</span>
+          <span class="current">2. TCP Proxies</span>
+        </div>
+        <div class="meta-pills">
+          <span class="meta-pill">~7923 chars</span>
+          <span class="meta-pill">18 min read</span>
+          
+        </div>
+      </div>
+
+      
+      <div class="flag-bar">
+        <span class="flag-bar-label">Flags on this page:</span>
+        <div class="flag-chips">
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="-p">-p</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="-T">-T</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="-P">-P</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="--lock-port">--lock-port</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="-t">-t</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="-C">-C</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="-K">-K</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="-J">-J</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="--bind-listen">--bind-listen</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="-B">-B</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="--bind-ip">--bind-ip</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="--bind-">--bind-</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="--bind-refresh">--bind-refresh</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="--max-conns">--max-conns</button>
+            
+          
+            
+          
+            
+          
+            
+          
+        </div>
+      </div>
+      
+
+      <article class="prose" id="docContent">
+        <h1 id="2tcp-proxies">2.TCP Proxies</h1>
+<h3 id="2-1-ordinary-level-tcp-proxy">2.1. Ordinary level TCP proxy</h3>
+<p><figure class="doc-figure"><img src="/goproxy/doc/images/tcp-1.png" alt="2.1" loading="lazy" data-zoomable="true"><figcaption class="doc-fig-hint">Click to zoom</figcaption></figure><br>
+Local execution:<br>
+<code>proxy tcp -p &quot;:33080&quot; -T tcp -P &quot;192.168.22.33:22&quot;</code><br>
+Then access the local port 33080 is to access port 22 of 192.168.22.33.</p>
+<p>The <code>-p</code> parameter supports :</p>
+<div class="code-card"><div class="code-card-bar"><span class="code-lang">TEXT</span><button type="button" class="code-copy-btn" data-copy-code>Copy</button></div><pre><code class="language-text">-p &quot;:8081&quot; listen on 8081
+-p &quot;:8081,:8082&quot; listen on 8081 and 8082
+-p &quot;:8081,:8082,:9000-9999&quot; listen on 8081 and 8082 and 9000, 9001 to 9999 for a total of 1002 ports
+</code></pre></div>
+<p>If the number of local listening ports is greater than 1, the corresponding upper port corresponding to the local port will be connected, and the port in <code>-P</code> will be ignored.</p>
+<p>If you need a connection from all ports, connect to the upper specified port, you can add the parameter <code>--lock-port</code>.</p>
+<p>such as:</p>
+<p><code>proxy tcp -p &quot;:33080-33085&quot; -T tcp -P &quot;192.168.22.33:0&quot;</code></p>
+<p>Then the connection of the <code>33080</code> port will connect to the <code>33080</code> port of 192.168.22.33, and the other ports are similar. The local and upper ports are the same. At this time, the port in the parameter <code>-P</code> uses <code>0</code>.</p>
+<p>If you want to connect the ports of <code>33080</code>, <code>33081</code>, etc. to the <code>22</code> port of 192.168.22.33, you can add the parameter <code>--lock-port</code>.</p>
+<p><code>proxy tcp -p &quot;:33080-33085&quot; -T tcp -P &quot;192.168.22.33:22&quot; --lock-port</code></p>
+<h3 id="2-2-ordinary-secondary-tcp-proxy">2.2. Ordinary secondary TCP proxy</h3>
+<p><figure class="doc-figure"><img src="/goproxy/doc/images/tcp-2.png" alt="2.2" loading="lazy" data-zoomable="true"><figcaption class="doc-fig-hint">Click to zoom</figcaption></figure><br>
+VPS (IP: 22.22.2.33) is executed:<br>
+<code>proxy tcp -p &quot;:33080&quot; -T tcp -P &quot;127.0.0.1:8080&quot;</code><br>
+Local execution:<br>
+<code>proxy tcp -p &quot;:23080&quot; -T tcp -P &quot;22.22.22.33:33080&quot;</code><br>
+Then access the local port 23080 is to access port 8020 of 22.22.22.33.</p>
+<h3 id="2-3-ordinary-three-level-tcp-proxy">2.3. Ordinary three-level TCP proxy</h3>
+<p><figure class="doc-figure"><img src="/goproxy/doc/images/tcp-3.png" alt="2.3" loading="lazy" data-zoomable="true"><figcaption class="doc-fig-hint">Click to zoom</figcaption></figure><br>
+Primary TCP proxy VPS_01, IP: 22.22.22.22<br>
+<code>proxy tcp -p &quot;:38080&quot; -T tcp -P &quot;66.66.66.66:8080&quot;</code><br>
+Secondary TCP proxy VPS_02, IP: 33.33.33.33<br>
+<code>proxy tcp -p &quot;:28080&quot; -T tcp -P &quot;22.22.22.22:38080&quot;</code><br>
+Level 3 TCP proxy (local)<br>
+<code>proxy tcp -p &quot;:8080&quot; -T tcp -P &quot;33.33.33.33:28080&quot;</code><br>
+Then access the local port 8080 is to access the port 8080 of 66.66.66.66 through the encrypted TCP tunnel.</p>
+<h3 id="2-4-encrypting-secondary-tcp-proxy">2.4. Encrypting secondary TCP proxy</h3>
+<p><figure class="doc-figure"><img src="/goproxy/doc/images/tcp-tls-2.png" alt="2.4" loading="lazy" data-zoomable="true"><figcaption class="doc-fig-hint">Click to zoom</figcaption></figure><br>
+VPS (IP: 22.22.2.33) is executed:<br>
+<code>proxy tcp -t tls -p &quot;:33080&quot; -T tcp -P &quot;127.0.0.1:8080&quot; -C proxy.crt -K proxy.key</code><br>
+Local execution:<br>
+<code>proxy tcp -p &quot;:23080&quot; -T tls -P &quot;22.22.22.33:33080&quot; -C proxy.crt -K proxy.key</code><br>
+Then access the local port 23080 is to access the port 8080 of 22.22.22.33 through the encrypted TCP tunnel.</p>
+<h3 id="2-5-encrypting-level-3-tcp-agent">2.5.Encrypting Level 3 TCP Agent</h3>
+<p><figure class="doc-figure"><img src="/goproxy/doc/images/tcp-tls-3.png" alt="2.5" loading="lazy" data-zoomable="true"><figcaption class="doc-fig-hint">Click to zoom</figcaption></figure><br>
+Primary TCP proxy VPS_01, IP: 22.22.22.22<br>
+<code>proxy tcp -t tls -p &quot;:38080&quot; -T tcp -P &quot;66.66.66.66:8080&quot; -C proxy.crt -K proxy.key</code><br>
+Secondary TCP proxy VPS_02, IP: 33.33.33.33<br>
+<code>proxy tcp -t tls -p &quot;:28080&quot; -T tls -P &quot;22.22.22.22:38080&quot; -C proxy.crt -K proxy.key</code><br>
+Level 3 TCP proxy (local)<br>
+<code>proxy tcp -p &quot;:8080&quot; -T tls -P &quot;33.33.33.33:28080&quot; -C proxy.crt -K proxy.key</code><br>
+Then access the local port 8080 is to access the port 8080 of 66.66.66.66 through the encrypted TCP tunnel.</p>
+<h3 id="2-6-connecting-to-a-upstream-through-a-proxy">2.6 Connecting to a upstream through a proxy</h3>
+<p>Sometimes the network where the proxy is located cannot directly access the external network. You need to use an https or socks5 proxy to access the Internet. Then this time<br>
+The -J parameter can help you to connect the proxy to the peer-P through the https or socks5 proxy when mapping the proxy tcp port, mapping the external port to the local.<br>
+The -J parameter format is as follows:</p>
+<p>Https proxy writing:<br>
+The proxy needs authentication, username: username password: password<br>
+Https://username:password@host:port<br>
+Agent does not require authentication<br>
+Https://host:port</p>
+<p>Socks5 proxy writing:<br>
+The proxy needs authentication, username: username password: password<br>
+Socks5://username:password@host:port<br>
+Agent does not require authentication<br>
+Socks5://host:port</p>
+<p>Host: the IP or domain name of the proxy<br>
+Port: the port of the proxy</p>
+<h3 id="2-7-specify-outgoing-ip">2.7 Specify Outgoing IP</h3>
+<p>When the TCP proxy is a superior type (parameter: -T) is tcp, it supports the specified outgoing IP. Using
+the <code>--bind-listen</code> parameter, you can open the client to connect with the portal IP, and use the portal IP as the
+outgoing IP to access the target website. If an incorrect IP is bound, the proxy will not work, the proxy will try to
+bind the target without binding the IP, and the log will prompt.</p>
+<p><code>proxy tcp -p &quot;:33080&quot; -T tcp -P&quot; 192.168.22.33:22&quot; -B</code></p>
+<h4 id="flexible-outgoing-ip">Flexible Outgoing IP</h4>
+<p>Although the above <code>--bind-listen</code> parameter can specify the  outgoing IP, the <code>entry IP</code> and the <code> outgoing IP</code> cannot be referenced artificially. If you want the ingress IP to be different from the egress IP, you can use the <code>--bind-ip</code> parameter, format: <code>IP:port</code>, for example: <code>1.1.1.1:8080</code>
+, <code>[2000:0:0:0:0:0:0:1]:8080</code>. For multiple binding requirements, you can repeat the <code>--bind-ip</code> parameter identification.</p>
+<p>For example, this machine has IP <code>5.5.5.5</code>, <code>6.6.6.6</code>, and monitors two ports <code>8888</code> and <code>7777</code>, the command is as follows:</p>
+<p><code>Proxy tcp -t tcp -p :8888,:7777 --bind-ip 5.5.5.5:7777 --bind-ip 6.6.6.6:8888 -T tcp -P 2.2.2.2:3322</code></p>
+<p>Then the client access port <code>7777</code>, the  outgoing IP is <code>5.5.5.5</code>, access port <code>8888</code>, the  outgoing IP is <code>6.6.6.6</code>, if both <code>--bind-ip</code> and <code>--bind- are set at the same time listen</code>,<code>--bind-ip</code> has higher priority.</p>
+<p>In addition, the <code>IP</code> part of the <code>--bind-ip</code> parameter supports specifying the <code>network interface name</code>, <code>wildcards</code>, and more than one can be specified. The detailed description is as follows:</p>
+<ul>
+<li>Specify the network interface name, such as: <code>--bind-ip eth0:7777</code>, then the client accesses the <code>7777</code> port, and the egress IP is the IP of the eth0 network interface.</li>
+<li>The network interface name supports wildcards, for example: <code>--bind-ip eth0.*:7777</code>, then the client accesses
+the <code>7777</code> port, and the egress IP is a randomly selected one of the network interface IPs starting with <code>eth0.</code>.</li>
+<li>IP supports wildcards, such as: <code>--bind-ip 192.168.?.*:7777</code>, then the client accesses the <code>7777</code> port, and the
+outgoing IP is all the IPs of the machine, matching the IP of <code>192.168.?.*</code> A randomly selected one.</li>
+<li>It can also be multiple combinations of network interface name and IP, separated by half-width commas, such
+as: <code>--bind-ip pppoe??,192.168.?.*:7777</code>, then the client accesses the port <code>7777</code>, The outgoing IP is the machine's
+network interface name matching <code>pppoe??</code>
+It is a randomly selected one among all IPs of the machine that matches <code>192.168.?.*</code>.</li>
+<li>The wildcard character <code>*</code> represents 0 to any number of characters, and <code>?</code> represents 1 character.</li>
+<li>If the IP of the network interface changes, it will take effect in real time.</li>
+<li>You can use the <code>--bind-refresh</code> parameter to specify the interval to refresh the local network interface information, the default is <code>5</code>, the unit is second.</li>
+</ul>
+<h3 id="2-8-speed-limit-connections-limit">2.8 Speed limit, connections limit</h3>
+<ul>
+<li><strong>Limit count of connections</strong>
+The parameter <code>--max-conns</code> can limit the maximum number of connections per port.
+For example, limit the maximum number of connections per port to 1000:
+<code>proxy tcp -p &quot;:33080&quot; -T tcp -P &quot;192.168.22.33:22&quot; --max-conns 1000</code></li>
+<li><strong>Limit tcp connection rate</strong>
+The parameter <code>--rate-limit</code> can limit the rate of each tcp connection.
+For example, limit the rate of each tcp connection to 100k/s:
+<code>proxy tcp -p &quot;:33080&quot; -T tcp -P &quot;192.168.22.33:22&quot; --rate-limit 100k</code></li>
+<li><strong>Limit client IP total rate</strong>
+The parameter <code>--ip-rate</code> limit the total rate of each client IP.
+For example, limit the total IP rate of each client to 1M/s:
+<code>proxy tcp -p &quot;:33080&quot; -T tcp -P &quot;192.168.22.33:22&quot; --ip-rate 1M</code></li>
+<li><strong>Limit port total rate</strong>
+The parameter <code>--port-rate</code> limit the total rate of each service port.
+For example, limit the total rate of each port to 10M/s:
+<code>proxy tcp -p &quot;:33080&quot; -T tcp -P &quot;192.168.22.33:22&quot; --port-rate 10M</code></li>
+<li><strong>Joint Speed Limit</strong>
+<code>--rate-limit</code> and (<code>--ip-rate</code> or <code>--port-rate</code>) can be used together.
+Both limit the total rate and limit the rate of a single tcp.</li>
+</ul>
+<h3 id="2-9-compressed-transmission">2.9 Compressed transmission</h3>
+<p><code>--c</code> controls whether to compress transmission between local and client, default false;<code> --C</code> controls whether to compress transmission between local and upstream, default false.</p>
+<p>Examples:</p>
+<p>VPS (IP: 22.22.22.33) implementation:
+<code>proxy tcp -t tcp --c -p &quot;:33080&quot; -T tcp -P &quot;127.0.0.1:8080&quot;</code>
+Local execution:
+<code>proxy tcp -t tcp -p &quot;:23080&quot; -T tcp -P &quot;22.22.22.33:33080&quot; --C</code></p>
+<h3 id="2-10-view-help">2.10 View Help</h3>
+<p><code>proxy help tcp</code></p>
+
+      </article>
+
+      <nav class="doc-pager" aria-label="Pagination">
+        
+        <a class="pager-card prev" href="/goproxy/en/services/http/">
+          <span class="pager-dir">← Previous</span>
+          <span class="pager-title">1. HTTP Proxies</span>
+        </a>
+        
+
+        
+        <a class="pager-card next" href="/goproxy/en/services/udp/">
+          <span class="pager-dir">Next →</span>
+          <span class="pager-title">3. UDP Proxies</span>
+        </a>
+        
+      </nav>
+    </div>
+  </main>
+
+  <aside class="toc-aside" aria-label="TOC">
+    <div class="toc-sticky">
+      <div class="toc-title">On this page</div>
+      
+      <ul class="toc-list" id="tocList">
+        
+        <li class="toc-item level-3">
+          <a href="#2-1-ordinary-level-tcp-proxy" data-toc-link="2-1-ordinary-level-tcp-proxy">2.1. Ordinary level TCP proxy</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#2-2-ordinary-secondary-tcp-proxy" data-toc-link="2-2-ordinary-secondary-tcp-proxy">2.2. Ordinary secondary TCP proxy</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#2-3-ordinary-three-level-tcp-proxy" data-toc-link="2-3-ordinary-three-level-tcp-proxy">2.3. Ordinary three-level TCP proxy</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#2-4-encrypting-secondary-tcp-proxy" data-toc-link="2-4-encrypting-secondary-tcp-proxy">2.4. Encrypting secondary TCP proxy</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#2-5-encrypting-level-3-tcp-agent" data-toc-link="2-5-encrypting-level-3-tcp-agent">2.5.Encrypting Level 3 TCP Agent</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#2-6-connecting-to-a-upstream-through-a-proxy" data-toc-link="2-6-connecting-to-a-upstream-through-a-proxy">2.6 Connecting to a upstream through a proxy</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#2-7-specify-outgoing-ip" data-toc-link="2-7-specify-outgoing-ip">2.7 Specify Outgoing IP</a>
+        </li>
+        
+        <li class="toc-item level-4">
+          <a href="#flexible-outgoing-ip" data-toc-link="flexible-outgoing-ip">Flexible Outgoing IP</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#2-8-speed-limit-connections-limit" data-toc-link="2-8-speed-limit-connections-limit">2.8 Speed limit, connections limit</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#2-9-compressed-transmission" data-toc-link="2-9-compressed-transmission">2.9 Compressed transmission</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#2-10-view-help" data-toc-link="2-10-view-help">2.10 View Help</a>
+        </li>
+        
+      </ul>
+      
+    </div>
+  </aside>
+</div>
+
+
+  
+  <div class="search-modal" id="searchModal" aria-hidden="true">
+    <div class="search-backdrop" data-close-search></div>
+    <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search">
+      <div class="search-input-bar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" id="searchInput" placeholder="Search keywords or CLI flags (e.g. --server-keys, --auth-timeout, bridge, sps)" autocomplete="off" spellcheck="false">
+        <button type="button" class="search-clear" id="searchClearBtn" hidden>Clear</button>
+        <button type="button" class="search-esc" data-close-search>ESC</button>
+      </div>
+      <div class="search-results" id="searchResults" data-empty-text="Type keywords or flags to search. CLI flags are ranked first.">
+        <div class="search-empty">Type keywords or flags to search. CLI flags are ranked first.</div>
+      </div>
+      <div class="search-footer">
+        <span><kbd>↑</kbd><kbd>↓</kbd> Navigate</span>
+        <span><kbd>Enter</kbd> Open</span>
+        <span><kbd>Esc</kbd> Close</span>
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close">✕</button>
+    <img id="lightboxImg" src="" alt="">
+  </div>
+
+  <button type="button" class="back-top" id="backTopBtn" aria-label="Back to top">↑</button>
+
+  <script src="/goproxy/assets/app.js"></script>
+</body>
+</html>

@@ -1,419 +1,415 @@
 <!DOCTYPE html>
-<html>
-  <head>
-    <meta charset="utf-8">
-<meta name="pinterest" content="nopin">
-<meta name="viewport" content="width=device-width,minimum-scale=1,initial-scale=1">
-<meta name="generator" content="Hugo 0.56.3" />
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GOPROXY 使用手册</title>
+  <meta name="description" content="完整保留官方中文手册全部章节、参数与实战示例，按核心服务与能力重组，支持全站参数秒级检索、多主题切换与拓扑图灯箱浏览。">
+  <link rel="icon" href="/goproxy/doc/images/logo2.png">
+  
+  <link rel="alternate" hreflang="zh-CN" href="/goproxy/">
+  <link rel="alternate" hreflang="en" href="/goproxy/en/">
+  <link rel="alternate" hreflang="x-default" href="/goproxy/">
+  
+  
+  <script>
+    (function () {
+      var saved = localStorage.getItem('goproxy-docs-lang');
+      if (saved === 'zh') return;
+      if (saved === 'en') {
+        window.location.replace('\/goproxy\/en\/');
+        return;
+      }
+      var langs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ''];
+      var primary = String(langs[0] || '').toLowerCase();
+      if (primary && primary.indexOf('zh') !== 0) {
+        window.location.replace('\/goproxy\/en\/');
+      }
+    })();
+  </script>
+  
+  <script>
+    (function () {
+      var saved = localStorage.getItem('goproxy-docs-theme');
+      var valid = ['light', 'dark', 'ocean', 'sepia'];
+      if (saved && valid.indexOf(saved) !== -1) {
+        document.documentElement.setAttribute('data-theme', saved);
+      } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="/goproxy/assets/style.css">
+</head>
+<body data-base-url="/goproxy/" data-search-index="/goproxy/search-index.json" data-lang="zh">
+  <div class="read-progress" id="readProgress"></div>
 
-<link rel="alternate" type="application/rss+xml" title="RSS" href="https://snail007.goproxyauth.com/goproxy/index.xml">
-
-<link rel="canonical" href="https://snail007.goproxyauth.com/goproxy/">
-
-
-    <link href="//maxcdn.bootstrapcdn.com/font-awesome/4.5.0/css/font-awesome.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
-    <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/highlight.js/8.4/styles/solarized_dark.min.css">
-    <title>GOPROXY IN ACTION</title>
-    
-    <link href="https://snail007.goproxyauth.com/goproxy/css/styles.css" rel="stylesheet">
-    
-
-  </head>
-
-  <body>
-    
-    
-    
-
-    <header class="l-header">
-      <nav class="navbar navbar-default">
-        <div class="container">
-          <div class="navbar-header">
-            <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false">
-              <span class="sr-only">Toggle navigation</span>
-              <span class="icon-bar"></span>
-              <span class="icon-bar"></span>
-              <span class="icon-bar"></span>
-            </button>
-            <a class="navbar-brand" href="https://snail007.goproxyauth.com/goproxy/">GOPROXY IN ACTION</a>
-          </div>
-
-          
-          <div id="navbar" class="collapse navbar-collapse">
-            
-            <ul class="nav navbar-nav navbar-right">
-              
-              
-              <li><a href="https://github.com/snail007/goproxy/releases/">下载</a></li>
-              
-              
-              
-              <li><a href="https://snail007.goproxyauth.com/goproxy/categories/goproxy%E6%89%8B%E5%86%8C/">实战</a></li>
-              
-              
-              
-              <li><a href="https://snail007.goproxyauth.com/goproxy/manual/zh/#/">手册</a></li>
-              
-              
-              
-              <li><a href="/goproxy/about/">关于</a></li>
-              
-              
-            </ul>
-            
-          </div>
-          
-
-        </div>
-      </nav>
-    </header>
-
-    <main>
-      <div class="container">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
         
-<div class="row">
-  <div class="col-md-8">
-
-    
-
-    <ul class="p-articles">
-      
-      <li><article class="li">
-  <header>
-    <ul class="p-facts">
-      <li><i class="fa fa-calendar" aria-hidden="true"></i><time datetime="2019-07-04T11:00:50JST">Jul 4, 2019</time></li>
-      <li><i class="fa fa-bookmark" aria-hidden="true"></i><a href="https://snail007.goproxyauth.com/goproxy/usage/">usage</a></li>
-      
-    </ul>
-    <h2 class="title"><a href="https://snail007.goproxyauth.com/goproxy/usage/first/">手册前言（使用必读）</a></h2>
-  </header>
-
-  
-  <div class="summary">前言 GOPROXY使用必读 手册和项目中使用了一部分的名词，它们本身的含义和在goproxy的专有含义是不一样的，所以前言中对这些名词做了解释</div>
-
-  
-  <footer>
-    <a href="https://snail007.goproxyauth.com/goproxy/usage/first/" title="手册前言（使用必读）">Read More…</a>
-  </footer>
-  
-</article>
-</li>
-      
-      <li><article class="li">
-  <header>
-    <ul class="p-facts">
-      <li><i class="fa fa-calendar" aria-hidden="true"></i><time datetime="2019-06-26T13:19:15JST">Jun 26, 2019</time></li>
-      <li><i class="fa fa-bookmark" aria-hidden="true"></i><a href="https://snail007.goproxyauth.com/goproxy/page/">page</a></li>
-      
-    </ul>
-    <h2 class="title"><a href="https://snail007.goproxyauth.com/goproxy/page/free_vs_commercial/">GOPROXY免费版VS商业版</a></h2>
-  </header>
-
-  
-  <div class="summary">目前，GOPROXY 和 SDK 提供免费版和商业版，功能对比如下。 免费版 商业版 TCP转发 √ √ UDP转发 √ √ HTTP(S)代理 √ √ Socks5代理 √ √</div>
-
-  
-  <footer>
-    <a href="https://snail007.goproxyauth.com/goproxy/page/free_vs_commercial/" title="GOPROXY免费版VS商业版">Read More…</a>
-  </footer>
-  
-</article>
-</li>
-      
-      <li><article class="li">
-  <header>
-    <ul class="p-facts">
-      <li><i class="fa fa-calendar" aria-hidden="true"></i><time datetime="2019-06-14T16:29:13JST">Jun 14, 2019</time></li>
-      <li><i class="fa fa-bookmark" aria-hidden="true"></i><a href="https://snail007.goproxyauth.com/goproxy/page/">page</a></li>
-      
-    </ul>
-    <h2 class="title"><a href="https://snail007.goproxyauth.com/goproxy/page/faq/goproxy%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98%E8%A7%A3%E7%AD%94/">常见问题解答</a></h2>
-  </header>
-
-  
-  <div class="summary">问：http代理支持https网站吗？ 答：goproxy的http代理同时支持http和https网站。 问：socks5代理支持UDP吗？ 答</div>
-
-  
-  <footer>
-    <a href="https://snail007.goproxyauth.com/goproxy/page/faq/goproxy%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98%E8%A7%A3%E7%AD%94/" title="常见问题解答">Read More…</a>
-  </footer>
-  
-</article>
-</li>
-      
-      <li><article class="li">
-  <header>
-    <ul class="p-facts">
-      <li><i class="fa fa-calendar" aria-hidden="true"></i><time datetime="2019-07-05T08:20:48JST">Jul 5, 2019</time></li>
-      <li><i class="fa fa-bookmark" aria-hidden="true"></i><a href="https://snail007.goproxyauth.com/goproxy/posts/">posts</a></li>
-      
-    </ul>
-    <h2 class="title"><a href="https://snail007.goproxyauth.com/goproxy/posts/domain-cf/">域名解析 域名控制台&#43;极客&#43;cloudflare 的配置方法</a></h2>
-  </header>
-
-  
-  <div class="summary">准备工作 本文综合的介绍了cloudflare注册使用，从域名解析到回源，完成了一个二级域使用cloudflare的CDN加速的配置过程。 首先</div>
-
-  
-  <footer>
-    <a href="https://snail007.goproxyauth.com/goproxy/posts/domain-cf/" title="域名解析 域名控制台&#43;极客&#43;cloudflare 的配置方法">Read More…</a>
-  </footer>
-  
-</article>
-</li>
-      
-      <li><article class="li">
-  <header>
-    <ul class="p-facts">
-      <li><i class="fa fa-calendar" aria-hidden="true"></i><time datetime="2019-07-04T17:54:31JST">Jul 4, 2019</time></li>
-      <li><i class="fa fa-bookmark" aria-hidden="true"></i><a href="https://snail007.goproxyauth.com/goproxy/posts/">posts</a></li>
-      
-    </ul>
-    <h2 class="title"><a href="https://snail007.goproxyauth.com/goproxy/posts/windows-global-proxy-using-dns/">在windows下实现基于dns的自动全局代理</a></h2>
-  </header>
-
-  
-  <div class="summary">在windows下实现基于dns的自动全局代理。 本方法需要监听本地80和443端口，所以如果你有程序占用了这两个端口，请关闭相应的程序。 本文</div>
-
-  
-  <footer>
-    <a href="https://snail007.goproxyauth.com/goproxy/posts/windows-global-proxy-using-dns/" title="在windows下实现基于dns的自动全局代理">Read More…</a>
-  </footer>
-  
-</article>
-</li>
-      
-      <li><article class="li">
-  <header>
-    <ul class="p-facts">
-      <li><i class="fa fa-calendar" aria-hidden="true"></i><time datetime="2019-07-04T11:00:50JST">Jul 4, 2019</time></li>
-      <li><i class="fa fa-bookmark" aria-hidden="true"></i><a href="https://snail007.goproxyauth.com/goproxy/usage/">usage</a></li>
-      
-    </ul>
-    <h2 class="title"><a href="https://snail007.goproxyauth.com/goproxy/usage/tcp/">TCP代理</a></h2>
-  </header>
-
-  
-  <div class="summary">工作原理 tcp代理，也称为tcp端口转发，工作原理就是，把proxy监听端口进来的tcp连接的数据原样转发到上级监听的一个端口。 上级可以是p</div>
-
-  
-  <footer>
-    <a href="https://snail007.goproxyauth.com/goproxy/usage/tcp/" title="TCP代理">Read More…</a>
-  </footer>
-  
-</article>
-</li>
-      
-      <li><article class="li">
-  <header>
-    <ul class="p-facts">
-      <li><i class="fa fa-calendar" aria-hidden="true"></i><time datetime="2019-06-28T17:37:30JST">Jun 28, 2019</time></li>
-      <li><i class="fa fa-bookmark" aria-hidden="true"></i><a href="https://snail007.goproxyauth.com/goproxy/posts/">posts</a></li>
-      
-    </ul>
-    <h2 class="title"><a href="https://snail007.goproxyauth.com/goproxy/posts/cloudflare/">Cloudflare使用简明教程</a></h2>
-  </header>
-
-  
-  <div class="summary">前言 GOPROXY底层传输协议支持ws，可以利用cdn加速，使用cdn需要域名解析知识以及cdn的一些知识，那么很多小伙伴对cdn不是很熟悉</div>
-
-  
-  <footer>
-    <a href="https://snail007.goproxyauth.com/goproxy/posts/cloudflare/" title="Cloudflare使用简明教程">Read More…</a>
-  </footer>
-  
-</article>
-</li>
-      
-      <li><article class="li">
-  <header>
-    <ul class="p-facts">
-      <li><i class="fa fa-calendar" aria-hidden="true"></i><time datetime="2019-06-28T17:02:57JST">Jun 28, 2019</time></li>
-      <li><i class="fa fa-bookmark" aria-hidden="true"></i><a href="https://snail007.goproxyauth.com/goproxy/posts/">posts</a></li>
-      
-    </ul>
-    <h2 class="title"><a href="https://snail007.goproxyauth.com/goproxy/posts/http-nat-cdn/">内网穿透也能用CDN？？？！</a></h2>
-  </header>
-
-  
-  <div class="summary">内网穿透之套CDN 好处就不用说了吧，两个字稳！ 假如在windows上配置了可以访问的连接 http://127.0.0.1:801/abc/index.php , 如何能使用VPS+CDN做内网穿透呢？ 配置如下：</div>
-
-  
-  <footer>
-    <a href="https://snail007.goproxyauth.com/goproxy/posts/http-nat-cdn/" title="内网穿透也能用CDN？？？！">Read More…</a>
-  </footer>
-  
-</article>
-</li>
-      
-      <li><article class="li">
-  <header>
-    <ul class="p-facts">
-      <li><i class="fa fa-calendar" aria-hidden="true"></i><time datetime="2019-06-26T13:19:15JST">Jun 26, 2019</time></li>
-      <li><i class="fa fa-bookmark" aria-hidden="true"></i><a href="https://snail007.goproxyauth.com/goproxy/page/">page</a></li>
-      
-    </ul>
-    <h2 class="title"><a href="https://snail007.goproxyauth.com/goproxy/page/free_vs_commercial_en/">GOPROXY Free Version VS Commercial Version</a></h2>
-  </header>
-
-  
-  <div class="summary">Currently, GOPROXY and SDK are available in both free and commercial versions. Function Free |Commercial TCP forwarding √ √ UDP forwarding √ √ HTTP(S)Agent √ √ Socks5 Agent √ √ Socks5 proxy UDP support √ √ SPS Integrated Agent √ √ SPS superior certification √ √ Intranet penetration √ √ DNS proxy, anti-pollution, independent DNS service √ √ HTTP(S) proxy authentication, authentication API, load balancing × √ SOCKS5 proxy authentication,</div>
-
-  
-  <footer>
-    <a href="https://snail007.goproxyauth.com/goproxy/page/free_vs_commercial_en/" title="GOPROXY Free Version VS Commercial Version">Read More…</a>
-  </footer>
-  
-</article>
-</li>
-      
-      <li><article class="li">
-  <header>
-    <ul class="p-facts">
-      <li><i class="fa fa-calendar" aria-hidden="true"></i><time datetime="2019-06-14T16:25:06JST">Jun 14, 2019</time></li>
-      <li><i class="fa fa-bookmark" aria-hidden="true"></i><a href="https://snail007.goproxyauth.com/goproxy/posts/">posts</a></li>
-      
-    </ul>
-    <h2 class="title"><a href="https://snail007.goproxyauth.com/goproxy/posts/http_cdn_ws/">代理之套用CDN</a></h2>
-  </header>
-
-  
-  <div class="summary">goproxy代理之套用CDN 准备 在VPS上下载对应平台的执行文件，这里以Linux为例。 在电脑上下载对应平台的执行文件，这里以Window</div>
-
-  
-  <footer>
-    <a href="https://snail007.goproxyauth.com/goproxy/posts/http_cdn_ws/" title="代理之套用CDN">Read More…</a>
-  </footer>
-  
-</article>
-</li>
-      
-    </ul>
-
-    
-<nav>
-  <ul class="pager">
-
-    
-    <li class="disabled"><a href="#">Previous</a></li>
-    
-
-    
-    <li><a href="/goproxy/page/2/">Next</a></li>
-    
-
-  </ul>
-</nav>
-
-
-
-  </div>
-  <div class="col-md-4">
-    
-<aside class="l-sidebar">
-
-  <section class="panel panel-default">
-    <div class="panel-heading">
-      <div class="panel-title">LATESTS</div>
-    </div>
-    <div class="list-group">
-      
-      <a href="https://snail007.goproxyauth.com/goproxy/usage/first/" class="list-group-item">手册前言（使用必读）</a>
-      
-      <a href="https://snail007.goproxyauth.com/goproxy/page/free_vs_commercial/" class="list-group-item">GOPROXY免费版VS商业版</a>
-      
-      <a href="https://snail007.goproxyauth.com/goproxy/page/faq/goproxy%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98%E8%A7%A3%E7%AD%94/" class="list-group-item">常见问题解答</a>
-      
-      <a href="https://snail007.goproxyauth.com/goproxy/posts/domain-cf/" class="list-group-item">域名解析 域名控制台&#43;极客&#43;cloudflare 的配置方法</a>
-      
-      <a href="https://snail007.goproxyauth.com/goproxy/posts/windows-global-proxy-using-dns/" class="list-group-item">在windows下实现基于dns的自动全局代理</a>
-      
-      <a href="https://snail007.goproxyauth.com/goproxy/usage/tcp/" class="list-group-item">TCP代理</a>
-      
-      <a href="https://snail007.goproxyauth.com/goproxy/posts/cloudflare/" class="list-group-item">Cloudflare使用简明教程</a>
-      
-      <a href="https://snail007.goproxyauth.com/goproxy/posts/http-nat-cdn/" class="list-group-item">内网穿透也能用CDN？？？！</a>
-      
-      <a href="https://snail007.goproxyauth.com/goproxy/page/free_vs_commercial_en/" class="list-group-item">GOPROXY Free Version VS Commercial Version</a>
-      
-      <a href="https://snail007.goproxyauth.com/goproxy/posts/http_cdn_ws/" class="list-group-item">代理之套用CDN</a>
-      
-    </div>
-  </section>
-
-  
-  <section class="panel panel-default">
-    <div class="panel-heading">
-      <div class="panel-title">CATEGORY</div>
-    </div>
-    <div class="list-group">
-      
-      <a href="https://snail007.goproxyauth.com/goproxy/categories/%E9%BB%98%E8%AE%A4%E5%88%86%E7%B1%BB" class="list-group-item">默认分类</a>
-      
-      <a href="https://snail007.goproxyauth.com/goproxy/categories/goproxy%E6%89%8B%E5%86%8C" class="list-group-item">goproxy手册</a>
-      
-      <a href="https://snail007.goproxyauth.com/goproxy/categories/%E6%9E%B6%E6%9E%84%E8%A7%A3%E8%AF%B4" class="list-group-item">架构解说</a>
-      
-      <a href="https://snail007.goproxyauth.com/goproxy/categories/%E7%BB%86%E8%AF%B4%E5%B1%82%E7%BA%A7" class="list-group-item">细说层级</a>
-      
-    </div>
-  </section>
-  
-  <section class="panel panel-default">
-    <div class="panel-heading">
-      <div class="panel-title">TAG</div>
-    </div>
-    <div class="list-group">
-      
-      <a href="https://snail007.goproxyauth.com/goproxy/tags/cdn" class="list-group-item">cdn</a>
-      
-      <a href="https://snail007.goproxyauth.com/goproxy/tags/ws" class="list-group-item">ws</a>
-      
-      <a href="https://snail007.goproxyauth.com/goproxy/tags/cloudflare" class="list-group-item">cloudflare</a>
-      
-      <a href="https://snail007.goproxyauth.com/goproxy/tags/%E5%95%86%E4%B8%9A%E7%89%88" class="list-group-item">商业版</a>
-      
-      <a href="https://snail007.goproxyauth.com/goproxy/tags/commercial" class="list-group-item">commercial</a>
-      
-      <a href="https://snail007.goproxyauth.com/goproxy/tags/domain" class="list-group-item">domain</a>
-      
-      <a href="https://snail007.goproxyauth.com/goproxy/tags/tcp" class="list-group-item">tcp</a>
-      
-      <a href="https://snail007.goproxyauth.com/goproxy/tags/%E5%85%A8%E5%B1%80%E4%BB%A3%E7%90%86" class="list-group-item">全局代理</a>
-      
-      <a href="https://snail007.goproxyauth.com/goproxy/tags/%E5%86%85%E7%BD%91%E7%A9%BF%E9%80%8F" class="list-group-item">内网穿透</a>
-      
-    </div>
-  </section>
-  
-
-</aside>
-
-
-  </div>
-</div>
-
+        <a class="brand" href="/goproxy/">
+          <img src="/goproxy/doc/images/logo2.png" alt="GOPROXY" class="brand-logo">
+          <span class="brand-name">GOPROXY</span>
+          <span class="brand-badge">手册</span>
+        </a>
+        <nav class="top-nav" aria-label="Main Navigation">
+          
+            
+            <a href="/goproxy/guide/install/" class="">快速开始</a>
+            
+          
+            
+            <a href="/goproxy/services/http/" class="">核心服务</a>
+            
+          
+            
+            <a href="/goproxy/features/kcp/" class="">通用能力</a>
+            
+          
+            
+            <a href="/goproxy/scenarios/dial-vps/" class="">典型用法</a>
+            
+          
+          <a href="https://www.goproxy.win/" target="_blank" rel="noopener">官网 ↗</a>
+          
+        </nav>
       </div>
-    </main>
 
-    <footer class="l-footer">
-      <div class="container">
-        <p><span class="h-logo">&copy; GOPROXY IN ACTION</span></p>
+      <div class="topbar-right">
+        <button type="button" class="search-trigger" id="openSearchBtn" aria-label="搜索手册 / 参数...">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="search-trigger-text">搜索手册 / 参数...</span>
+          <kbd class="search-kbd">⌘K</kbd>
+        </button>
+
+        
+        <a class="lang-switch-btn" href="/goproxy/en/" data-switch-lang="en" title="Switch Language">EN</a>
+        
+
+        <div class="theme-switcher" id="themeSwitcher">
+          <button type="button" class="theme-btn" id="themeMenuBtn" aria-label="Theme" aria-haspopup="true" aria-expanded="false">
+            <span class="theme-dot" id="currentThemeDot"></span>
+            <span class="theme-label" id="currentThemeLabel">晴空</span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="theme-popover" id="themePopover" role="menu">
+            <button type="button" class="theme-opt" data-set-theme="light" role="menuitem">
+              <span class="swatch swatch-light"></span>
+              <span><strong>晴空 / Light</strong><small>Clean White</small></span>
+            </button>
+            <button type="button" class="theme-opt" data-set-theme="dark" role="menuitem">
+              <span class="swatch swatch-dark"></span>
+              <span><strong>暗夜 / Dark</strong><small>Deep Slate</small></span>
+            </button>
+            <button type="button" class="theme-opt" data-set-theme="ocean" role="menuitem">
+              <span class="swatch swatch-ocean"></span>
+              <span><strong>深海 / Ocean</strong><small>Nord Cyan</small></span>
+            </button>
+            <button type="button" class="theme-opt" data-set-theme="sepia" role="menuitem">
+              <span class="swatch swatch-sepia"></span>
+              <span><strong>暖纸 / Sepia</strong><small>Warm Paper</small></span>
+            </button>
+          </div>
+        </div>
+
+        <a class="icon-btn" href="https://github.com/snail007/goproxy" target="_blank" rel="noopener" aria-label="GitHub">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.18-.02-2.14-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.69 1.24 3.35.95.1-.74.4-1.24.73-1.53-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.66.79.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+        </a>
       </div>
-    </footer>
+    </div>
+  </header>
 
-    <script src="//code.jquery.com/jquery-3.1.1.min.js"></script>
-    <script src="//maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
-    <script src="//cdnjs.cloudflare.com/ajax/libs/highlight.js/8.4/highlight.min.js"></script>
-    <script>hljs.initHighlightingOnLoad();</script>
-    <script>
-    $(function(){
-      $("img[css]").each(function(){
-        $(this).attr("style",$(this).attr("css"));
-      });
-    });
-    </script>
-  </body>
+  
+<main class="home-page">
+  <section class="hero">
+    <div class="hero-glow"></div>
+    <div class="hero-inner">
+      <div class="hero-pill">
+        <span class="hero-pill-dot"></span>
+        <span>原汁原味 · 模块化结构 · 纯静态高可用</span>
+      </div>
+      <h1 class="hero-title">GOPROXY <span>使用手册</span></h1>
+      <p class="hero-subtitle">完整保留官方中文手册全部章节、参数与实战示例，按核心服务与能力重组，支持全站参数秒级检索、多主题切换与拓扑图灯箱浏览。</p>
+
+      <div class="hero-actions">
+        <a class="btn-primary" href="/goproxy/guide/install/">开始阅读 →</a>
+        <a class="btn-secondary" href="https://www.goproxy.win/" target="_blank" rel="noopener">访问官网 ↗</a>
+      </div>
+
+      <button type="button" class="hero-search-bar" data-open-search>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <span>直接搜索参数或场景，例如：--server-keys、--auth-timeout、bridge://、kcp...</span>
+        <kbd>⌘K</kbd>
+      </button>
+
+      <div class="hero-stats">
+        <div class="stat-item"><strong>4</strong><span>大核心板块</span></div>
+        <div class="stat-item"><strong>22</strong><span>独立专题页</span></div>
+        <div class="stat-item"><strong>4</strong><span>套阅读主题</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="catalog-section">
+    <div class="catalog-header">
+      <h2>手册全景目录</h2>
+      <p>点击任意章节一步直达，无需层层翻找</p>
+    </div>
+
+    <div class="catalog-grid">
+      
+      <article class="catalog-card">
+        <div class="catalog-card-head">
+          <div class="catalog-title-row">
+            <h3>快速开始</h3>
+            <span class="catalog-count">4 篇</span>
+          </div>
+          <p class="catalog-desc">各平台安装引导、免费版与商业版说明、首次使用必看及 @config 配置文件写法。</p>
+        </div>
+        <ul class="catalog-links">
+          
+          <li>
+            <a href="/goproxy/guide/install/">
+              <span>如何安装</span>
+              <span class="arrow">→</span>
+            </a>
+          </li>
+          
+          <li>
+            <a href="/goproxy/guide/editions/">
+              <span>免费版、商业版说明与 FAQ</span>
+              <span class="arrow">→</span>
+            </a>
+          </li>
+          
+          <li>
+            <a href="/goproxy/guide/faq/">
+              <span>常见问题解答（FAQ）</span>
+              <span class="arrow">→</span>
+            </a>
+          </li>
+          
+          <li>
+            <a href="/goproxy/guide/first-start/">
+              <span>首次使用必看</span>
+              <span class="arrow">→</span>
+            </a>
+          </li>
+          
+        </ul>
+      </article>
+      
+      <article class="catalog-card">
+        <div class="catalog-card-head">
+          <div class="catalog-title-row">
+            <h3>核心服务</h3>
+            <span class="catalog-count">9 篇</span>
+          </div>
+          <p class="catalog-desc">HTTP(S)、TCP、UDP、内网穿透、SOCKS5、SPS 协议转换、安全 DNS、集群管理与网站反向代理。</p>
+        </div>
+        <ul class="catalog-links">
+          
+          <li>
+            <a href="/goproxy/services/http/">
+              <span>1. HTTP 代理</span>
+              <span class="arrow">→</span>
+            </a>
+          </li>
+          
+          <li>
+            <a href="/goproxy/services/tcp/">
+              <span>2. TCP 代理</span>
+              <span class="arrow">→</span>
+            </a>
+          </li>
+          
+          <li>
+            <a href="/goproxy/services/udp/">
+              <span>3. UDP 代理</span>
+              <span class="arrow">→</span>
+            </a>
+          </li>
+          
+          <li>
+            <a href="/goproxy/services/nat/">
+              <span>4. 内网穿透</span>
+              <span class="arrow">→</span>
+            </a>
+          </li>
+          
+          <li>
+            <a href="/goproxy/services/socks5/">
+              <span>5. SOCKS5 代理</span>
+              <span class="arrow">→</span>
+            </a>
+          </li>
+          
+          <li>
+            <a href="/goproxy/services/sps/">
+              <span>6. SPS 协议转换</span>
+              <span class="arrow">→</span>
+            </a>
+          </li>
+          
+          <li>
+            <a href="/goproxy/services/dns/">
+              <span>8. 安全 DNS</span>
+              <span class="arrow">→</span>
+            </a>
+          </li>
+          
+          <li>
+            <a href="/goproxy/services/cluster/">
+              <span>11. 集群管理</span>
+              <span class="arrow">→</span>
+            </a>
+          </li>
+          
+          <li>
+            <a href="/goproxy/services/reverse-proxy/">
+              <span>12. HTTP/HTTPS 网站反向代理</span>
+              <span class="arrow">→</span>
+            </a>
+          </li>
+          
+        </ul>
+      </article>
+      
+      <article class="catalog-card">
+        <div class="catalog-card-head">
+          <div class="catalog-title-row">
+            <h3>通用能力</h3>
+            <span class="catalog-count">3 篇</span>
+          </div>
+          <p class="catalog-desc">KCP 传输配置、HTTP API 认证（限速、控并发、限流量）与本地认证。</p>
+        </div>
+        <ul class="catalog-links">
+          
+          <li>
+            <a href="/goproxy/features/kcp/">
+              <span>7. KCP 配置</span>
+              <span class="arrow">→</span>
+            </a>
+          </li>
+          
+          <li>
+            <a href="/goproxy/features/api-auth/">
+              <span>9. API 认证、限速与限流</span>
+              <span class="arrow">→</span>
+            </a>
+          </li>
+          
+          <li>
+            <a href="/goproxy/features/local-auth/">
+              <span>10. 本地认证、限速与控并发</span>
+              <span class="arrow">→</span>
+            </a>
+          </li>
+          
+        </ul>
+      </article>
+      
+      <article class="catalog-card">
+        <div class="catalog-card-head">
+          <div class="catalog-title-row">
+            <h3>典型用法</h3>
+            <span class="catalog-count">6 篇</span>
+          </div>
+          <p class="catalog-desc">拨号 VPS、多 IP VPS、拨号 VPS 集群、对接 Luminati、认证转无认证与镜像网站。</p>
+        </div>
+        <ul class="catalog-links">
+          
+          <li>
+            <a href="/goproxy/scenarios/dial-vps/">
+              <span>13. 拨号 VPS</span>
+              <span class="arrow">→</span>
+            </a>
+          </li>
+          
+          <li>
+            <a href="/goproxy/scenarios/multi-ip-vps/">
+              <span>14. 多 IP 的 VPS</span>
+              <span class="arrow">→</span>
+            </a>
+          </li>
+          
+          <li>
+            <a href="/goproxy/scenarios/dial-vps-cluster/">
+              <span>15. 拨号的 VPS 集群</span>
+              <span class="arrow">→</span>
+            </a>
+          </li>
+          
+          <li>
+            <a href="/goproxy/scenarios/luminati/">
+              <span>16. 对接 Luminati</span>
+              <span class="arrow">→</span>
+            </a>
+          </li>
+          
+          <li>
+            <a href="/goproxy/scenarios/auth-to-noauth/">
+              <span>17. 认证转为无认证</span>
+              <span class="arrow">→</span>
+            </a>
+          </li>
+          
+          <li>
+            <a href="/goproxy/scenarios/mirror-site/">
+              <span>18. 镜像网站</span>
+              <span class="arrow">→</span>
+            </a>
+          </li>
+          
+        </ul>
+      </article>
+      
+    </div>
+  </section>
+
+  <footer class="home-footer">
+    <div class="home-footer-inner">
+      <span>GOPROXY 官方中文手册 · 由纯 Go 引擎静态生成</span>
+      <div class="home-footer-links">
+        <a href="https://www.goproxy.win/" target="_blank" rel="noopener">官方网站</a>
+        <a href="https://github.com/snail007/goproxy" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/snail007/goproxy/releases" target="_blank" rel="noopener">版本下载</a>
+      </div>
+    </div>
+  </footer>
+</main>
+
+
+  
+  <div class="search-modal" id="searchModal" aria-hidden="true">
+    <div class="search-backdrop" data-close-search></div>
+    <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search">
+      <div class="search-input-bar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" id="searchInput" placeholder="输入关键词或参数名（如 --server-keys、--auth-timeout、bridge、sps）" autocomplete="off" spellcheck="false">
+        <button type="button" class="search-clear" id="searchClearBtn" hidden>清空</button>
+        <button type="button" class="search-esc" data-close-search>ESC</button>
+      </div>
+      <div class="search-results" id="searchResults" data-empty-text="输入关键词或参数开始检索，支持参数名优先匹配。">
+        <div class="search-empty">输入关键词或参数开始检索，支持参数名优先匹配。</div>
+      </div>
+      <div class="search-footer">
+        <span><kbd>↑</kbd><kbd>↓</kbd> Navigate</span>
+        <span><kbd>Enter</kbd> Open</span>
+        <span><kbd>Esc</kbd> Close</span>
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close">✕</button>
+    <img id="lightboxImg" src="" alt="">
+  </div>
+
+  <button type="button" class="back-top" id="backTopBtn" aria-label="Back to top">↑</button>
+
+  <script src="/goproxy/assets/app.js"></script>
+</body>
 </html>
-

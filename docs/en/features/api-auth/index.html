@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>9.API Authentication | GOPROXY Manual</title>
+  <meta name="description" content="Shared Features - 9.API Authentication">
+  <link rel="icon" href="/goproxy/doc/images/logo2.png">
+  
+  <link rel="alternate" hreflang="zh-CN" href="/goproxy/features/api-auth/">
+  <link rel="alternate" hreflang="en" href="/goproxy/en/features/api-auth/">
+  <link rel="alternate" hreflang="x-default" href="/goproxy/features/api-auth/">
+  
+  
+  <script>
+    (function () {
+      var saved = localStorage.getItem('goproxy-docs-theme');
+      var valid = ['light', 'dark', 'ocean', 'sepia'];
+      if (saved && valid.indexOf(saved) !== -1) {
+        document.documentElement.setAttribute('data-theme', saved);
+      } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="/goproxy/assets/style.css">
+</head>
+<body data-base-url="/goproxy/" data-search-index="/goproxy/en/search-index.json" data-lang="en">
+  <div class="read-progress" id="readProgress"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        
+        <button type="button" class="icon-btn mobile-only" id="mobileMenuBtn" aria-label="Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        
+        <a class="brand" href="/goproxy/en/">
+          <img src="/goproxy/doc/images/logo2.png" alt="GOPROXY" class="brand-logo">
+          <span class="brand-name">GOPROXY</span>
+          <span class="brand-badge">Manual</span>
+        </a>
+        <nav class="top-nav" aria-label="Main Navigation">
+          
+            
+            <a href="/goproxy/en/guide/install/" class="">Getting Started</a>
+            
+          
+            
+            <a href="/goproxy/en/services/http/" class="">Core Services</a>
+            
+          
+            
+            <a href="/goproxy/en/features/kcp/" class="active">Shared Features</a>
+            
+          
+          <a href="https://www.goproxy.win/" target="_blank" rel="noopener">Website ↗</a>
+          
+        </nav>
+      </div>
+
+      <div class="topbar-right">
+        <button type="button" class="search-trigger" id="openSearchBtn" aria-label="Search docs / flags...">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="search-trigger-text">Search docs / flags...</span>
+          <kbd class="search-kbd">⌘K</kbd>
+        </button>
+
+        
+        <a class="lang-switch-btn" href="/goproxy/features/api-auth/" data-switch-lang="zh" title="Switch Language">中文</a>
+        
+
+        <div class="theme-switcher" id="themeSwitcher">
+          <button type="button" class="theme-btn" id="themeMenuBtn" aria-label="Theme" aria-haspopup="true" aria-expanded="false">
+            <span class="theme-dot" id="currentThemeDot"></span>
+            <span class="theme-label" id="currentThemeLabel">晴空</span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="theme-popover" id="themePopover" role="menu">
+            <button type="button" class="theme-opt" data-set-theme="light" role="menuitem">
+              <span class="swatch swatch-light"></span>
+              <span><strong>晴空 / Light</strong><small>Clean White</small></span>
+            </button>
+            <button type="button" class="theme-opt" data-set-theme="dark" role="menuitem">
+              <span class="swatch swatch-dark"></span>
+              <span><strong>暗夜 / Dark</strong><small>Deep Slate</small></span>
+            </button>
+            <button type="button" class="theme-opt" data-set-theme="ocean" role="menuitem">
+              <span class="swatch swatch-ocean"></span>
+              <span><strong>深海 / Ocean</strong><small>Nord Cyan</small></span>
+            </button>
+            <button type="button" class="theme-opt" data-set-theme="sepia" role="menuitem">
+              <span class="swatch swatch-sepia"></span>
+              <span><strong>暖纸 / Sepia</strong><small>Warm Paper</small></span>
+            </button>
+          </div>
+        </div>
+
+        <a class="icon-btn" href="https://github.com/snail007/goproxy" target="_blank" rel="noopener" aria-label="GitHub">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.18-.02-2.14-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.69 1.24 3.35.95.1-.74.4-1.24.73-1.53-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.66.79.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  
+<div class="doc-shell">
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <aside class="sidebar" id="sidebar" aria-label="Sidebar">
+    <div class="sidebar-scroll">
+      
+      <div class="side-group">
+        <div class="side-group-title">Getting Started</div>
+        <ul class="side-list">
+          
+          <li>
+            <a class="side-link " href="/goproxy/en/guide/install/">
+              How to Install
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/en/guide/editions/">
+              Purchase Commercial Edition
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/en/guide/first-start/">
+              First Start
+            </a>
+          </li>
+          
+        </ul>
+      </div>
+      
+      <div class="side-group">
+        <div class="side-group-title">Core Services</div>
+        <ul class="side-list">
+          
+          <li>
+            <a class="side-link " href="/goproxy/en/services/http/">
+              1. HTTP Proxies
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/en/services/tcp/">
+              2. TCP Proxies
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/en/services/udp/">
+              3. UDP Proxies
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/en/services/nat/">
+              4. Expose Intranet
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/en/services/socks5/">
+              5. SOCKS5 Proxies
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/en/services/sps/">
+              6. SPS Protocol Convert
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/en/services/dns/">
+              8. Security DNS
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/en/services/cluster/">
+              11. Cluster
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/en/services/reverse-proxy/">
+              12. HTTP/HTTPS Website Reverse Proxy
+            </a>
+          </li>
+          
+        </ul>
+      </div>
+      
+      <div class="side-group">
+        <div class="side-group-title">Shared Features</div>
+        <ul class="side-list">
+          
+          <li>
+            <a class="side-link " href="/goproxy/en/features/kcp/">
+              7. KCP Configuration
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link active" href="/goproxy/en/features/api-auth/">
+              9. API Authentication
+            </a>
+          </li>
+          
+          <li>
+            <a class="side-link " href="/goproxy/en/features/local-auth/">
+              10. Authentication
+            </a>
+          </li>
+          
+        </ul>
+      </div>
+      
+    </div>
+  </aside>
+
+  <main class="doc-main">
+    <div class="doc-container">
+      <div class="doc-meta-bar">
+        <div class="breadcrumb">
+          <a href="/goproxy/en/">Home</a>
+          <span>/</span>
+          <span>Shared Features</span>
+          <span>/</span>
+          <span class="current">9. API Authentication</span>
+        </div>
+        <div class="meta-pills">
+          <span class="meta-pill">~19348 chars</span>
+          <span class="meta-pill">46 min read</span>
+          
+        </div>
+      </div>
+
+      
+      <div class="flag-bar">
+        <span class="flag-bar-label">Flags on this page:</span>
+        <div class="flag-chips">
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="--auth-url">--auth-url</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="--auth-nouser">--auth-nouser</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="--auth-cache">--auth-cache</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="--auth-fail-cache">--auth-fail-cache</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="-P">-P</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="--traffic-url">--traffic-url</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="--traffic-mode">--traffic-mode</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="--traffic-interval">--traffic-interval</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="--fast-global">--fast-global</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="--sniff-domain">--sniff-domain</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="--control-url">--control-url</button>
+            
+          
+            
+            <button type="button" class="flag-chip" data-search-flag="--control-sleep">--control-sleep</button>
+            
+          
+        </div>
+      </div>
+      
+
+      <article class="prose" id="docContent">
+        <h1 id="9api-authentication">9.API Authentication</h1>
+<p>The proxy's http(s)/socks5/sps proxy function supports user-to-agent access via the API.</p>
+<h3 id="what-can-i-do-through-the-api">What can I do through the API?</h3>
+<ul>
+<li>User dimension, which controls the single connection rate and controls the maximum number of connections, max connections count per seconds (QPS).</li>
+<li>IP dimension, which controls the single connection rate and controls the maximum number of connections, max connections count per seconds (QPS).</li>
+<li>Dynamic upstream, can dynamically obtain its upstream from the API according to the user or client IP, and support http(s)/socks5/ss upstream.</li>
+<li>Authenticate every connection, regardless of whether client authentication is required.</li>
+<li>Cache authentication results, time can be set to reduce API pressure.</li>
+<li>Limit the total bandwidth speed by <code>user</code> or <code>client ip</code> or <code>server port</code>.</li>
+</ul>
+<h4 id="specific-use">Specific use</h4>
+<p>The proxy's http(s)/socks5/sps proxy API function is controlled by three parameters: <code>--auth-url</code> and <code>--auth-nouser</code> and <code>--auth-cache</code>.<br>
+The parameter <code>--auth-url</code> is the HTTP API interface address. When the client connects, the proxy will request the url in GET mode, with the following parameters. If the HTTP status code 204 is returned, the authentication is successful. In other cases, the authentication fails.</p>
+<p>An example of a complete request API:<br>
+<code>http://test.com/auth.php?user=a&amp;pass=b&amp;client_addr=127.0.0.1:49892&amp;local_addr=127.0.0.1:8100&amp;target=http%3A%2F%2Fwww.baidu.com&amp;service=http&amp;sps=0</code></p>
+<h4 id="parameter-description">Parameter Description</h4>
+<p><code>user and pass</code> When the proxy turns on authentication, here is the username and password provided by the client.<br>
+<code>client_addr</code> The address used by the client to access the proxy, format IP: port.<br>
+<code>local_addr</code> The proxy address accessed by the client, format IP: port.<br>
+<code>service</code> Proxy type, divided into: http, socks.<br>
+Whether the <code>sps</code> proxy is provided by sps, 1: yes, 0: no.<br>
+<code>target</code> The target to be accessed by the client. If it is an http(s) proxy, the target is the specific url accessed; if it is a socks5 proxy, the target is empty.</p>
+<h4 id="example">Example</h4>
+<p>Suppose --auth-url http://127.0.0.1:333/auth.php points to a php interface address.<br>
+The contents of auth.php are as follows:</p>
+<div class="code-card"><div class="code-card-bar"><span class="code-lang">PHP</span><button type="button" class="code-copy-btn" data-copy-code>Copy</button></div><pre><code class="language-php">&lt;?php  
+#all users and password  
+$alluser=[
+    &quot;user1&quot;=&gt;&quot;pass1&quot;,
+    &quot;user2&quot;=&gt;&quot;pass2&quot;,
+    &quot;user3&quot;=&gt;&quot;pass3&quot;,
+    &quot;user4&quot;=&gt;&quot;pass4&quot;,
+];
+$proxy_ip=$_GET['local_addr'];  
+$user_ip=$_GET['client_addr'];  
+$service=$_GET['service'];  
+$is_sps=$_GET['sps']=='1';  
+$user=$_GET['user'];  
+$pass=$_GET['pass'];  
+$target=$_GET['target'];  
+
+//business checking
+//....  
+$ok=false;
+foreach ($alluser as $dbuser =&gt; $dbpass) {
+    if ($user==$dbuser&amp;&amp;$pass==$dbpass){
+        $ok=true;
+        break;
+    }
+}
+
+//set the authentication result  
+if($ok){
+    header(&quot;userconns:1000&quot;);  
+    header(&quot;ipconns:2000&quot;);  
+    header(&quot;userrate:3000&quot;);  
+    header(&quot;iprate:8000&quot;);  
+    header(&quot;userqps:5&quot;);
+    header(&quot;ipqps:2&quot;);
+    header(&quot;upstream:http://127.0.0.1:3500?parent-type=tcp&quot;);  
+    header(&quot;outgoing:1.1.1.1&quot;);  
+    header(&quot;userTotalRate:1024000&quot;);  
+    //header(&quot;ipTotalRate:10240&quot;);  
+    //header(&quot;portTotalRate:10240&quot;);  
+    //header(&quot;RotationTime:60&quot;);  
+    header(&quot;HTTP/1.1 204 No Content&quot;);  
+}
+</code></pre></div>
+<h4 id="http-header-explanation">HTTP HEADER Explanation</h4>
+<p><code>userconns</code>: The maximum number of connections for the user, not limited to 0 or not set this header.<br>
+<code>ipconns</code>: The maximum number of connections for the user IP, not limited to 0 or not set this header.<br>
+<code>userrate</code>: User's single TCP connection rate limit, in bytes/second, is not limited to 0 or does not set this header.<br>
+<code>iprate</code>: The single TCP connection rate limit of the client IP, in bytes/second, not limited to 0 or not set this
+header.<br>
+<code>userqps</code>: The maximum number of connections per second (QPS) for the user, not limited to 0 or not set this header.<br>
+<code>ipqps</code>: The maximum number of connections per second (QPS) for the client IP, not limited to 0 or not set this
+header.<br>
+<code>upstream</code>: The upstream used; leave it empty or omit this header when no upstream is needed. Starting with <code>v15.3</code>, SPS can receive a bridge URL and send TCP traffic through a selected intranet client. See &quot;upstream detailed description&quot; below.
+<code>outgoing</code>: The outgoing IP used. This setting is only effective when the upstream is empty.
+The IP set here must be owned by the machine where the proxy is located, otherwise, the proxy will not function
+properly.
+Starting from version <code>v13.2</code>, <code>outgoing</code> supports multiple subnet formats separated by commas. The proxy will randomly
+select an IP from the subnet as the outgoing IP. This randomness will also be keep when authentication cache is
+enabled.
+The following formats are supported for subnets:</p>
+<ol>
+<li>Format: <code>192.168.1.1</code>, Description: Single IP, IPv4</li>
+<li>Format: <code>3001:cb2::</code>, Description: Single IP, IPv6</li>
+<li>Format: <code>192.168.1.1/24</code>, Description: CIDR format subnet, IPv4</li>
+<li>Format: <code>3001:cb2::/126</code>, Description: CIDR format subnet, IPv6</li>
+<li>Format: <code>192.168.1.1-192.168.1.200</code>, Description: IP range, IPv4</li>
+<li>Format: <code>2311:ca2::-2311:ca2::10</code>, Description: IP range, IPv6</li>
+</ol>
+<p>Example: <code>192.16.1.1,192.161.1.2,192.168.1.2-192.168.1.255</code></p>
+<p><code>userTotalRate</code>： Limit the <code>user</code> total bandwidth speed (bytes per second), unit is byte, not limited to 0 or not set
+this header.<br>
+<code>ipTotalRate</code>：Limit the <code>client ip</code> total bandwidth speed (bytes per second), unit is byte, not limited to 0 or not set
+this header. <br>
+<code>portTotalRate</code>：Limit the <code>server port</code> total bandwidth speed (bytes per second), unit is byte, not limited to 0 or not
+set this header.<br>
+<code>RotationTime</code>: <code>(requires version &gt;= v13.2)</code> Controls the time interval, in seconds, for randomly selecting the
+outgoing IP.
+Leave it blank or unset this header if not needed.When the outgoing returned by the API is a subnet, and if you don't
+want the proxy
+to randomly select a new IP for each client connection, you can use this parameter to control the time interval for
+random IP selection.
+If within the interval period, the previously selected IP will be used. If the API does not return the <code>RotationTime</code>
+header
+or if <code>RotationTime</code> is set to 0, the proxy will randomly select an IP from the outgoing subnet as the outgoing IP for
+each client connection.</p>
+<h4 id="details-of-total-bandwidth-speed-limitation">Details of total bandwidth speed limitation</h4>
+<ol>
+<li><code>userrate</code>、<code>iprate</code> and <code>userTotalRate</code>、<code>ipTotalRate</code>、<code>portTotalRate</code> can be set at same time,
+for example: set <code>userrate</code> with 1024000 to limit the user's total bandwidth speed to 1M/s of user's all tcp connections. And set <code>userrate</code> with 102400 to limit the user one tcp connection speed to 100K/s.</li>
+<li>if <code>userTotalRate</code>、<code>ipTotalRate</code> 、<code>portTotalRate</code> set at same time, the valid order is : <code>userTotalRate</code> -&gt; <code>ipTotalRate</code> -&gt; <code>portTotalRate</code></li>
+<li>if <code>userTotalRate</code>、<code>portTotalRate</code> set at same time, and set <code>--auth-nouser</code>，all clients that not send username will be as an &quot;empty username&quot; user，they are using a same limiter.</li>
+</ol>
+<h4 id="tips">Tips</h4>
+<ol>
+<li>By default, <code>--auth-url</code> is required to provide the user name and password. If you do not need the client to provide the username and password, and authenticate, you can add <code>--auth-nouser</code>. The visit will still access the authentication address <code>--auth-url</code> for authentication. Only the $user authentication username and the $pass authentication password received in the php interface are empty when client didn't send username and password.</li>
+<li>Connection limit priority: User authentication file limit - &quot;File ip.limit limit -&quot; API user limit - &quot;API IP limit -&quot; command line global connection limit.</li>
+<li>Rate Limit Priority: User Authentication File Rate Limit - &quot;File ip.limit Rate Limit -&quot; API User Rate Limit - &quot;API IP Rate Limit - &quot;Command Line Global Rate Limit.</li>
+<li>The upstream obtains the priority: the upstream of the user authentication file - the file ip.limit upstream-&quot;API
+upstream-&quot; command line specifies the upstream.</li>
+<li><code>--auth-cache</code> authentication cache, cache the authentication result for a certain period of time, improve
+performance, reduce the pressure on the authentication interface, --auth-cache unit seconds, default 0, set 0 to
+close the cache.</li>
+<li>By default, <code>--auth-cache</code> only caches the results of successful authentication and does not cache the results of
+failed authentication. If you need to cache the failed authentication results for a certain period of time,
+It can be set through the parameter <code>-auth-fail-cache</code> to improve performance and reduce the pressure on the
+authentication interface. The unit of --auth-fail-cache is seconds. The default is 0. Setting 0 turns off the cache.</li>
+</ol>
+<h4 id="upstream-detailed-description">upstream detailed description</h4>
+<ol>
+<li>When the parameter <code>sps</code> is 0.<br>
+When the service is http, upstream only supports http(s) proxy, and does not support authentication.
+If authentication is required, it can be replaced by sps. Format:<br>
+<code>http://127.0.0.1:3100?argk=argv</code><br>
+When the service is a socks, the upstream only supports the socks5 proxy. The format is:<br>
+<code>socks5://127.0.0.1:3100?argk=argv</code></li>
+</ol>
+<p>Explanation: <code>http://</code>,<code>socks5://</code> is fixed, <code>127.0.0.1:3100</code> is the address of the upstream</p>
+<ol start="2">
+<li>
+<p>When <code>sps</code> is 1.<br>
+Upstream supports socks5, http(s) proxy, support authentication, format: <code>protocol://a:b@2.2.2.2:33080?argk=argv</code>, please refer to SPS chapter for details, <strong>multiple upstreams</strong> , the description of the <code>-P</code> parameter.
+Starting with <code>v15.3</code>, bridge routing is also supported and requires both SPS and bridge version <code>v15.3</code> or later:</p>
+<ol>
+<li>TCP: <code>bridge://BRIDGE_HOST:BRIDGE_PORT?client-key=CLIENT_KEY</code></li>
+<li>WS: <code>bridgews://BRIDGE_HOST:BRIDGE_PORT/PATH?client-key=CLIENT_KEY&amp;m=WS_METHOD&amp;k=WS_PASSWORD</code></li>
+</ol>
+<p><code>client-key</code> is required and corresponds to the client's <code>--k</code>; <code>bridge://CLIENT_KEY@BRIDGE_HOST:BRIDGE_PORT</code> is also accepted.
+TCP aliases are <code>bridgetcp://</code> and <code>bridge+tcp://</code>; the WS alias is <code>bridge+ws://</code>. When WS parameters <code>m</code> and <code>k</code> are
+omitted, they default to <code>aes-192-cfb</code> and <code>snail007/goproxy</code>. This route supports TCP connections from SPS HTTP(S) and
+SOCKS5 services, but not UDP. A bridge URL is not treated as a traditional proxy upstream: SPS selects a client through
+the bridge, and that client connects directly to the requested target. Existing upstream formats and selection behavior
+remain unchanged. See &quot;Dynamically Selecting a Bridge Client Through the API&quot; in the SPS chapter for deployment, session
+pool, and compatibility details.</p>
+</li>
+<li>
+<p>Parameters, <code>?</code> followed by <code>argk=argv</code> are parameters: parameter name = parameter value, multiple parameters are connected with <code>&amp;</code>.<br>
+All the supported parameters are as follows, and the meaning of the command line with the same name is the same.</p>
+<ol>
+<li>parent-type : upper-level transport type, support tcp, tls, ws, wss</li>
+<li>parent-ws-method: The encryption method of the upper-level ws transmission type, the supported value is the same as the value range supported by the command line.</li>
+<li>parent-ws-password: The upper-level ws transmission type encryption password, the alphanumeric password</li>
+<li>parent-tls-single : Whether the upper-level tls transport type is a one-way tls, which can be: true | false</li>
+<li>timeout : timeout for establishing tcp connection, number, in milliseconds</li>
+<li>ca : The base64-encoded string of the upper-level tls transport type ca certificate file.</li>
+<li>cert : The base64 encoded string of the higher level tls transport type certificate file.</li>
+<li>key : The base64 encoded string of the higher-level tls transport type certificate key file.</li>
+<li>luminati:if upstram is luminati proxies，value can be: true or false。</li>
+</ol>
+</li>
+</ol>
+<p>4.Upstream supports multiple instances, regardless of whether SPS is 1 or 0, and they are separated by semicolons ;.
+When connecting to an upstream, by default, one upstream is randomly chosen. However, it supports setting the weight
+parameter for each upstream.
+If the weight is set for any upstream, all upstreams must have the weight parameter set. The weight must be greater than
+0;
+otherwise, the weight is considered invalid, and random selection is applied.
+This selection logic is also working after the authentication cache is enabled.</p>
+<p>Examples of multiple upstreams:</p>
+<ol>
+<li>Example without weight settings: <code>http://127.0.0.1:3100?argk=argv;http://127.0.0.2:3100?argk=argv</code></li>
+<li>Example with weight settings: <code>http://127.0.0.1:3100?argk=argv&amp;weight=10;http://127.0.0.2:3100?argk=argv&amp;weight=20</code></li>
+</ol>
+<p>Weight selection logic:<br>
+When a weight is set for an upstream, it divides the total weight among the upstreams based on their order.
+For example, if there are two upstreams with weights 10 and 20 respectively, the total weight is 30.
+The first upstream's weight range is 1-10, and the second upstream's weight range is 11-30.
+This logic extends to more upstreams. Each time, a random number within the total weight range is chosen,
+and the corresponding upstream is selected based on this number's range.</p>
+<h3 id="traffic-report-traffic-limit-traffic-statistics">Traffic report / Traffic limit / Traffic statistics</h3>
+<p>The proxy's http (s) / socks5 / sps / tcp / udp proxy function supports traffic reporting. You can set an http interface address through the parameter <code>--traffic-url</code>.
+The proxy will report the traffic used for this connection to this address.Specifically, the proxy sends an HTTP to GET request to the HTTP URL address set by <code>--traffic-url</code>.
+There are two reporting modes, which can be specified by the <code>--traffic-mode</code> parameter. It can be reported in the normal mode or in the fast mode.</p>
+<ol>
+<li>
+<p>Report in <code>normal</code> normal mode<br>
+When the connection is released, the proxy will report the traffic used for this connection to this <code>--traffic-url</code>
+address.</p>
+</li>
+<li>
+<p>Report in <code>fast</code> mode <br>
+For each connection that has been established, the proxy will <code>timely</code> report the traffic generated by this
+connection to this<code> --traffic-url</code> address.<br>
+<code>Timing</code> defaults to 5 seconds, and you can modify<code> Timing</code> to the appropriate number of seconds via the
+parameter <code>--traffic-interval</code>.</p>
+</li>
+<li>
+<p>Report in <code>fast</code> global mode<br>
+By default, if the API can't handle high concurrency report access, you can use the fast global mode,
+Use the parameter <code>--fast-global</code> to open, this parameter is only valid when <code>--traffic-mode=fast</code>. In fast global
+mode, for a <code>--traffic-url</code>,
+no matter how many concurrent connections there are, only have one reporter, and the reporting interval is 5 seconds.
+In this mode, the reporting request method is <code>POST</code>, <code>Content-Type</code> is <code>application/json</code>, the post body data
+is <code>JSON Array</code>, example: <code>[{},{}]</code>, the keys of object in the array are same with the
+following <code>Reqeust parameter description</code>.</p>
+</li>
+<li>
+<p>The traffic reporting function combined with the above API authentication function can control the user's traffic
+usage in real time. The traffic is reported to the interface. The interface writes the traffic data to the database,
+and then the authentication API queries the database to determine the traffic usage and determine whether the user
+can be successfully authenticated.</p>
+</li>
+</ol>
+<p>The following is a complete URL request example:</p>
+<p><code>http://127.0.0.1:33088/user/traffic?bytes=337&amp;client_addr=127.0.0.1%3A51035&amp;id=http&amp;server_addr =127.0.0.1%3A33088&amp;target_addr=myip.ipip.net%3A80&amp;username=a&amp;sniff_domain=myip.ipip.net</code></p>
+<p><strong>Request parameter description:</strong><br>
+<code>id</code>: service id flag.<br>
+<code>server_addr</code>: proxies's address requested by the client, format: IP: port.<br>
+<code>client_addr</code>: client address, format: IP: port.<br>
+<code>target_addr</code>: target address, format: &quot;IP: port&quot;, when tcp / udp proxy, this is empty.<br>
+<code>username</code>: proxy authentication user name, this is empty when tcp / udp proxy.<br>
+<code>bytes</code>: the number of traffic bytes used by the user.<br>
+<code>out_local_addr</code>: outgoing tcp connection's local address,format: IP: port.<br>
+<code>out_remote_addr</code>: outgoing tcp connection's remote address,format: IP: port.<br>
+<code>upstream</code>: upstream used by outgoing tcp connection, if none upstream be used, it's empty.<br>
+<code>sniff_domain</code>: This parameter is only available when the SPS function is enabled and the <code>--sniff-domain</code> option is used. The &quot;sniff_domain&quot; parameter is the sniffed domain name, in the format: domain or domain:port; this parameter only has a value when the client accesses an http/https URL, otherwise it is empty.</p>
+<h4 id="tips-2">Tips</h4>
+<p>The <code>--traffic-url</code> URL must response the HTTP status code<code> 204</code>. Only when the traffic is reported will the report be considered successful, and if it response other status codes, it will be considered that the reported traffic failed, and the log will be output.</p>
+<h4 id="traffic-flow">traffic flow</h4>
+<p><figure class="doc-figure"><img src="/goproxy/doc/images/traffic.png" alt="traffic" loading="lazy" data-zoomable="true"><figcaption class="doc-fig-hint">Click to zoom</figcaption></figure></p>
+<h3 id="disconnect-the-user-s-connection">Disconnect the user's connection</h3>
+<p>The proxy's http (s) / socks5 / sps proxy function supports a control interface, which can be specified by the parameter --control-url http interface address,
+Then the proxy will interval send all the usernames or client IPs currently connected to the proxy to this URL. Specifically, the proxy sends an HTTP to POST request to the HTTP URL address set by --control-url.</p>
+<p><code>interval</code> defaults to 30 seconds, this value can be modified via the --control-sleep parameter.</p>
+<p>When the user expires, or the user's traffic has been used up, the authentication API can only control the user cannot create a new connection, but the connection with the proxy has been established and the connection cannot be immediately disconnected.
+Then this problem can be solved through the control interface. The control interface will return the content through the control interface in the slowest <code>interval</code> time, and the end is invalid when the user establishes the connection.</p>
+<h4 id="request-description">Request Description</h4>
+<p>An HTTP POST request will be sent to the control. The interface <code>form</code> has three fields: interface, ip, conns, and the <code>conns</code> field requires a user whose proxy version is greater than proxy <code>12.2</code>.</p>
+<p><code>user</code> The username currently connected to the agent, multiple separated by commas, for example: user1, user2</p>
+<p><code>ip</code>  The client IP is connected to the proxy, and multiple clients using English are split addresses, for example: 1.1.1.1, 2.2.2.2</p>
+<p><code>conns</code> The tcp connection information currently connecting to the proxy port to transmit data. The conns value is a json string, the format is a sequence of connections, the element is an object, the object contains the details of the connection,
+conns format: <code>[{&quot;id&quot;:&quot;ab7bf1f10501d6f7&quot;,&quot;client&quot;:&quot;127.0.0.1:62112&quot;,&quot;server&quot;:&quot;127.0.0.1:9092&quot;,&quot;user&quot;:&quot;&quot;}]</code>
+Object field description: id: connection id, client: client's unique IP address and port, server: client's IP and no port access, user's connection authentication (null if any)</p>
+<h4 id="response-data-description">Response Data Description</h4>
+<p>The data returned by the control interface is invalid user and IP or connection. The format is a json object data. There are three fields user, ip, and conns. The <code>conns</code> field requires the proxy version greater than or equal to <code>12.2</code>.
+Format: <code>{&quot;user&quot;:&quot;a,b&quot;,&quot;ip&quot;:&quot;&quot;,conns:[&quot;ab7bf1f10501d6f7&quot;,&quot;cb7bf1f10501d6f7&quot;]}</code></p>
+<p><code>user</code>: The username currently connected to the proxy, multiple separated by commas, not left blank, for example: user1, user2</p>
+<p><code>ip</code>: The ip address of the client currently connected to the proxy, multiple separated by commas, not left blank, for example: 1.1.1.1, 2.2.2.2</p>
+<p><code>conns</code>: is an array, the element is a connection id, this id is the id field of the connection object in conns in the above <code>Request Description</code>.</p>
+<p>Introduce:</p>
+<ul>
+<li>The connection established by the returned user and ip will be disconnected by the proxy.</li>
+<li>Connections matching the returned conns will be disconnected by the proxy.</li>
+<li>If the returned data contains both: user or ip, and conns, then the user or ip will be ignored, and only the connection matching conns will be disconnected.</li>
+<li>When the connection is closed, if the authentication cache is enabled, the <code>user</code> or <code>IP</code> authentication cache will be cleared.</li>
+</ul>
+<h4 id="example-2">Example</h4>
+<p>Suppose --control-url <code>http://127.0.0.1:33088/user/control.php</code> points to a PHP interface address.
+The content of control.php is as follows:</p>
+<div class="code-card"><div class="code-card-bar"><span class="code-lang">PHP</span><button type="button" class="code-copy-btn" data-copy-code>Copy</button></div><pre><code class="language-php">&lt;?php  
+#revcieve proxy post data
+$userArr=explode(&quot;,&quot;,$_POST['user']);   
+$ipArr=$_GET['ip'];  
+
+//invalid users array
+$badUsers=[]; 
+
+foreach ($userArr as $user) {  
+    //logic business, push invalid user into $badUsers
+    $badUsers[]=$user;
+}  
+$data=[&quot;user&quot;=&gt;implode(&quot;,&quot;$badUsers),&quot;ip&quot;=&gt;&quot;&quot;,&quot;conns&quot;=&gt;[]];
+
+echo json_encode($data);
+</code></pre></div>
+
+      </article>
+
+      <nav class="doc-pager" aria-label="Pagination">
+        
+        <a class="pager-card prev" href="/goproxy/en/features/kcp/">
+          <span class="pager-dir">← Previous</span>
+          <span class="pager-title">7. KCP Configuration</span>
+        </a>
+        
+
+        
+        <a class="pager-card next" href="/goproxy/en/features/local-auth/">
+          <span class="pager-dir">Next →</span>
+          <span class="pager-title">10. Authentication</span>
+        </a>
+        
+      </nav>
+    </div>
+  </main>
+
+  <aside class="toc-aside" aria-label="TOC">
+    <div class="toc-sticky">
+      <div class="toc-title">On this page</div>
+      
+      <ul class="toc-list" id="tocList">
+        
+        <li class="toc-item level-3">
+          <a href="#what-can-i-do-through-the-api" data-toc-link="what-can-i-do-through-the-api">What can I do through the API?</a>
+        </li>
+        
+        <li class="toc-item level-4">
+          <a href="#specific-use" data-toc-link="specific-use">Specific use</a>
+        </li>
+        
+        <li class="toc-item level-4">
+          <a href="#parameter-description" data-toc-link="parameter-description">Parameter Description</a>
+        </li>
+        
+        <li class="toc-item level-4">
+          <a href="#example" data-toc-link="example">Example</a>
+        </li>
+        
+        <li class="toc-item level-4">
+          <a href="#http-header-explanation" data-toc-link="http-header-explanation">HTTP HEADER Explanation</a>
+        </li>
+        
+        <li class="toc-item level-4">
+          <a href="#details-of-total-bandwidth-speed-limitation" data-toc-link="details-of-total-bandwidth-speed-limitation">Details of total bandwidth speed limitation</a>
+        </li>
+        
+        <li class="toc-item level-4">
+          <a href="#tips" data-toc-link="tips">Tips</a>
+        </li>
+        
+        <li class="toc-item level-4">
+          <a href="#upstream-detailed-description" data-toc-link="upstream-detailed-description">upstream detailed description</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#traffic-report-traffic-limit-traffic-statistics" data-toc-link="traffic-report-traffic-limit-traffic-statistics">Traffic report / Traffic limit / Traffic statistics</a>
+        </li>
+        
+        <li class="toc-item level-4">
+          <a href="#tips-2" data-toc-link="tips-2">Tips</a>
+        </li>
+        
+        <li class="toc-item level-4">
+          <a href="#traffic-flow" data-toc-link="traffic-flow">traffic flow</a>
+        </li>
+        
+        <li class="toc-item level-3">
+          <a href="#disconnect-the-user-s-connection" data-toc-link="disconnect-the-user-s-connection">Disconnect the user&#39;s connection</a>
+        </li>
+        
+        <li class="toc-item level-4">
+          <a href="#request-description" data-toc-link="request-description">Request Description</a>
+        </li>
+        
+        <li class="toc-item level-4">
+          <a href="#response-data-description" data-toc-link="response-data-description">Response Data Description</a>
+        </li>
+        
+        <li class="toc-item level-4">
+          <a href="#example-2" data-toc-link="example-2">Example</a>
+        </li>
+        
+      </ul>
+      
+    </div>
+  </aside>
+</div>
+
+
+  
+  <div class="search-modal" id="searchModal" aria-hidden="true">
+    <div class="search-backdrop" data-close-search></div>
+    <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search">
+      <div class="search-input-bar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" id="searchInput" placeholder="Search keywords or CLI flags (e.g. --server-keys, --auth-timeout, bridge, sps)" autocomplete="off" spellcheck="false">
+        <button type="button" class="search-clear" id="searchClearBtn" hidden>Clear</button>
+        <button type="button" class="search-esc" data-close-search>ESC</button>
+      </div>
+      <div class="search-results" id="searchResults" data-empty-text="Type keywords or flags to search. CLI flags are ranked first.">
+        <div class="search-empty">Type keywords or flags to search. CLI flags are ranked first.</div>
+      </div>
+      <div class="search-footer">
+        <span><kbd>↑</kbd><kbd>↓</kbd> Navigate</span>
+        <span><kbd>Enter</kbd> Open</span>
+        <span><kbd>Esc</kbd> Close</span>
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close">✕</button>
+    <img id="lightboxImg" src="" alt="">
+  </div>
+
+  <button type="button" class="back-top" id="backTopBtn" aria-label="Back to top">↑</button>
+
+  <script src="/goproxy/assets/app.js"></script>
+</body>
+</html>
